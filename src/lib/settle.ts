@@ -39,6 +39,15 @@ export function paidSentence(fromName: string, toName: string, amountMinor: numb
   return m.settle.paidSentence(fromName, formatMoney(amountMinor, currency), toName, m.settle.methodInSentence[method]);
 }
 
+/**
+ * Whether delete_settlement refused because the payment is already undone: the partner undid it first, or this phone's
+ * list hadn't refreshed yet. The undo has then already happened, so the app treats it as done, not as an error.
+ */
+export function alreadyUndone(error: unknown): boolean {
+  const message = (error as { message?: string } | null)?.message ?? '';
+  return message.includes('settlement_not_found');
+}
+
 /** Spanish message for what record_settlement can refuse. */
 export function settleErrorMessage(error: unknown, m: Messages = es): string {
   const message = (error as { message?: string } | null)?.message ?? '';

@@ -1,22 +1,27 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useMyBalance } from '@/api/balance';
 import { useCouple } from '@/api/expenses';
 import { balanceHeadline } from '@/lib/balance';
 import { formatMoney } from '@/lib/money';
 import { paidSentence, type SettleMethod } from '@/lib/settle';
+import { TextLink } from '@/ui/Auth';
 import { Icon } from '@/ui/Icon';
 import { NavButton, Screen } from '@/ui/Screen';
+import { UndoPaymentSheet } from '@/ui/UndoPayment';
 import { radius, space } from '@/ui/tokens';
 import { makeStyles, useTheme } from '@/ui/theme';
 import { useI18n } from '@/i18n';
 
-// 10 · Pago registrado: the payment just recorded and the balance after it.
+// 10 · Pago registrado: the payment just recorded and the balance after it. "Deshacer este pago" takes it back at once
+// (a wrong amount, a double tap), then returns to Inicio.
 export default function SettleDone() {
   const { m } = useI18n();
   const { color, type } = useTheme();
   const styles = useStyles();
-  const params = useLocalSearchParams<{ amount: string; method: SettleMethod; from: string; to: string }>();
+  const params = useLocalSearchParams<{ id?: string; amount: string; method: SettleMethod; from: string; to: string }>();
+  const [undoing, setUndoing] = useState(false);
   const couple = useCouple().data;
   const balance = useMyBalance();
 
@@ -61,6 +66,21 @@ export default function SettleDone() {
           </Text>
         )}
       </View>
+
+      {couple && params.id && (
+        <>
+          <View style={{ alignItems: 'center' }}>
+            <TextLink label={m.undoPayment.link} onPress={() => setUndoing(true)} />
+          </View>
+          <UndoPaymentSheet
+            payment={{ id: params.id, fromUser: params.from, toUser: params.to, amountMinor: Number(params.amount) }}
+            couple={couple}
+            visible={undoing}
+            onClose={() => setUndoing(false)}
+            onUndone={() => router.dismissTo('/')}
+          />
+        </>
+      )}
     </Screen>
   );
 }

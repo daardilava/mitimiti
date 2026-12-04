@@ -1,6 +1,7 @@
 // "Filas de movimientos" from the UI kit: total on the right, and under it how the balance changes for me.
 // Used by Home (Recientes) and Movimientos.
 import { Link } from 'expo-router';
+import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Settlement } from '@/api/balance';
 import type { Couple, Expense } from '@/api/expenses';
@@ -8,6 +9,7 @@ import { paymentTitle } from '@/lib/activity';
 import { expenseEffectLabel, type Tone } from '@/lib/balance';
 import { formatMoney } from '@/lib/money';
 import { Icon, type IconName } from './Icon';
+import { UndoPaymentSheet } from './UndoPayment';
 import { font, radius, space, touch, type Palette } from './tokens';
 import { useI18n } from '@/i18n';
 import { makeStyles, useTheme } from './theme';
@@ -59,25 +61,36 @@ export function PaymentRow({ payment: p, couple }: { payment: Settlement; couple
   const title = paymentTitle(p, names, m);
   const amount = formatMoney(p.amountMinor, couple.currency);
   const detail = `${m.activity.methods[p.method]} · ${d.shortDate(p.paidOn)}`;
+  // Tapping a payment offers to undo it, for one recorded by mistake.
+  const [undoing, setUndoing] = useState(false);
 
   return (
-    <View style={styles.row} accessible accessibilityLabel={m.rows.paymentA11y(title, amount, detail)}>
-      <View style={StyleSheet.flatten([styles.tile, { backgroundColor: color.positiveTint }])}>
-        <Icon name="swap" size={22} color={color.positive} />
-      </View>
-      <View style={{ flex: 1, gap: 2 }}>
-        <Text style={type.row} numberOfLines={1}>
-          {title}
-        </Text>
-        <Text style={[type.label, { color: color.textSecondary, fontFamily: font.body }]} numberOfLines={1}>
-          {detail}
-        </Text>
-      </View>
-      <View style={{ alignItems: 'flex-end', gap: 2 }}>
-        <Text style={[type.row, styles.figure]}>{amount}</Text>
-        <Text style={[type.effect, { color: color.positiveText }]}>{m.rows.payment}</Text>
-      </View>
-    </View>
+    <>
+      <Pressable
+        style={styles.row}
+        accessibilityRole="button"
+        accessibilityLabel={m.rows.paymentA11y(title, amount, detail)}
+        accessibilityHint={m.undoPayment.rowHint}
+        onPress={() => setUndoing(true)}
+      >
+        <View style={StyleSheet.flatten([styles.tile, { backgroundColor: color.positiveTint }])}>
+          <Icon name="swap" size={22} color={color.positive} />
+        </View>
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={type.row} numberOfLines={1}>
+            {title}
+          </Text>
+          <Text style={[type.label, { color: color.textSecondary, fontFamily: font.body }]} numberOfLines={1}>
+            {detail}
+          </Text>
+        </View>
+        <View style={{ alignItems: 'flex-end', gap: 2 }}>
+          <Text style={[type.row, styles.figure]}>{amount}</Text>
+          <Text style={[type.effect, { color: color.positiveText }]}>{m.rows.payment}</Text>
+        </View>
+      </Pressable>
+      <UndoPaymentSheet payment={p} couple={couple} visible={undoing} onClose={() => setUndoing(false)} />
+    </>
   );
 }
 

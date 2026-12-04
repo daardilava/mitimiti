@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { isoDate } from '@/lib/dates';
 import { ME, PARTNER, sampleExpenses, sampleSettlements } from '@/lib/sample';
 import { DEV_BYPASS_AUTH, useSessionStore } from '@/lib/session';
-import type { SettleMethod } from '@/lib/settle';
+import { alreadyUndone, type SettleMethod } from '@/lib/settle';
 import { netBalance, type SettlementLike } from '@/lib/splits';
 import { supabase } from '@/lib/supabase';
 
@@ -49,7 +49,8 @@ export async function listSettlements(): Promise<Settlement[]> {
 
 /**
  * Records a payment made outside the app (it never moves money). record_settlement picks the direction from the
- * balance (whoever owes pays the other) and refuses more than what is owed.
+ * balance (whoever owes pays the other) and refuses more than what is owed. paid_on is the phone's own date: the
+ * database runs on UTC, so its current_date was already tomorrow for an evening payment in Colombia.
  */
 export async function recordSettlement(input: { amountMinor: number; method: SettleMethod }): Promise<Settlement> {
   if (DEV_BYPASS_AUTH) {
@@ -61,10 +62,28 @@ export async function recordSettlement(input: { amountMinor: number; method: Set
     sampleSettlements.push(saved);
     return { ...saved, id: `s${sampleSettlements.length - 1}` };
   }
-  const { data, error } = await supabase.rpc('record_settlement', { p_amount_minor: input.amountMinor, p_method: input.method });
+  const { data, error } = await supabase.rpc('record_settlement', {
+    p_amount_minor: input.amountMinor,
+    p_method: input.method,
+    p_paid_on: isoDate(new Date()),
+  });
   if (error) throw error;
   const r = data as SettlementRow;
   return { id: r.id, fromUser: r.from_user, toUser: r.to_user, amountMinor: Number(r.amount_minor), method: r.method, paidOn: r.paid_on };
+}
+
+/** Undoes a payment recorded by mistake (soft delete, in audit_log); either member can. */
+export async function deleteSettlement(id: string): Promise<void> {
+  if (DEV_BYPASS_AUTH) {
+    const i = Number(id.slice(1));
+    if (!sampleSettlements[i]) return; // already undone, as on the server
+    sampleSettlements.splice(i, 1);
+    return;
+  }
+  const { error } = await supabase.rpc('delete_settlement', { p_id: id });
+  // Already undone (by the partner, or a stale list): the payment is gone either way, so the caller refreshes and
+  // moves on instead of offering a retry that can never succeed.
+  if (error && !alreadyUndone(error)) throw error;
 }
 
 export const balanceKeys = {
@@ -85,6 +104,19 @@ export function useRecordSettlement() {
   const client = useQueryClient();
   return useMutation({
     mutationFn: recordSettlement,
+    onSuccess: () =>
+      Promise.all([
+        client.invalidateQueries({ queryKey: balanceKeys.balance }),
+        client.invalidateQueries({ queryKey: balanceKeys.settlements }),
+      ]),
+  });
+}
+
+/** On success the balance and the payment list refetch, like after recording one. */
+export function useDeleteSettlement() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: deleteSettlement,
     onSuccess: () =>
       Promise.all([
         client.invalidateQueries({ queryKey: balanceKeys.balance }),

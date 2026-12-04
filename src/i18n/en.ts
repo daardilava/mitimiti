@@ -804,6 +804,16 @@ Valid until ${until}.` : ''),
     noneThisDay: 'No shared expenses on this day.',
   },
 
+  undoPayment: {
+    title: 'Undo this payment?',
+    body: (what, amount) => `${what} · ${amount}. It leaves the history and the balance goes back to what it was before.`,
+    confirm: 'Undo payment',
+    cancel: 'Cancel',
+    failed: 'Couldn’t undo it. Try again.',
+    link: 'Undo this payment',
+    rowHint: 'Opens the option to undo it',
+  },
+
   authUi: {
     orWithEmail: 'or with your email',
     continueWith: (provider) => `Continue with ${provider}`,
