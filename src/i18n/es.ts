@@ -83,6 +83,7 @@ export const es = {
       tooMuch: 'El monto no puede ser mayor que lo pendiente. Puede que tu pareja ya haya registrado un pago.',
       nothingOwed: 'Ya están a mano; no hay nada pendiente.',
       noPartner: 'Tu pareja aún no se ha unido. Podrán registrar pagos cuando entre con el código.',
+      wrongDate: 'La fecha de tu teléfono no es la de hoy. Ajústala en la configuración del teléfono e inténtalo de nuevo.',
       generic: 'No se pudo registrar el pago. Revisa tu conexión e inténtalo de nuevo.',
     },
   },
