@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { isoDate } from '@/lib/dates';
 import { ME, PARTNER, sampleExpenses, sampleSettlements } from '@/lib/sample';
 import { DEV_BYPASS_AUTH, useSessionStore } from '@/lib/session';
-import type { SettleMethod } from '@/lib/settle';
+import { alreadyUndone, type SettleMethod } from '@/lib/settle';
 import { netBalance, type SettlementLike } from '@/lib/splits';
 import { supabase } from '@/lib/supabase';
 
@@ -76,12 +76,14 @@ export async function recordSettlement(input: { amountMinor: number; method: Set
 export async function deleteSettlement(id: string): Promise<void> {
   if (DEV_BYPASS_AUTH) {
     const i = Number(id.slice(1));
-    if (!sampleSettlements[i]) throw new Error('settlement_not_found');
+    if (!sampleSettlements[i]) return; // already undone, as on the server
     sampleSettlements.splice(i, 1);
     return;
   }
   const { error } = await supabase.rpc('delete_settlement', { p_id: id });
-  if (error) throw error;
+  // Already undone (by the partner, or a stale list): the payment is gone either way, so the caller refreshes and
+  // moves on instead of offering a retry that can never succeed.
+  if (error && !alreadyUndone(error)) throw error;
 }
 
 export const balanceKeys = {

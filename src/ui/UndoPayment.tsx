@@ -27,7 +27,10 @@ export function UndoPaymentSheet({
   const { color, type } = useTheme();
   const remove = useDeleteSettlement();
   const names = { [couple.me.id]: couple.me.name, [couple.partner.id]: couple.partner.name };
+  // While the undo is in flight the sheet stays open (scrim, X and Android back do nothing): closing it would reset the
+  // mutation and drop onUndone, leaving Pago registrado on screen for a payment that no longer exists.
   const close = () => {
+    if (remove.isPending) return;
     remove.reset();
     onClose();
   };

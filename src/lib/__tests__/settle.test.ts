@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { halfOf, paidSentence, paymentProblem, settleDirection, settleErrorMessage, settleLead } from '../settle';
+import { alreadyUndone, halfOf, paidSentence, paymentProblem, settleDirection, settleErrorMessage, settleLead } from '../settle';
 
 const diego = { id: 'diego', name: 'Diego' };
 const ana = { id: 'ana', name: 'Ana' };
@@ -35,5 +35,14 @@ describe('settle up (UI design, screens 09 and 10)', () => {
     expect(settleErrorMessage({ message: 'nothing_owed' })).toMatch(/a mano/);
     expect(settleErrorMessage({ message: 'no_partner' })).toMatch(/aún no se ha unido/);
     expect(settleErrorMessage(new TypeError('Network request failed'))).toMatch(/conexión/);
+  });
+
+  it('treats an already undone payment as undone, and nothing else', () => {
+    // PostgREST passes the raised exception through as the message.
+    expect(alreadyUndone({ message: 'settlement_not_found', code: 'P0001' })).toBe(true);
+    expect(alreadyUndone(new Error('settlement_not_found'))).toBe(true);
+    expect(alreadyUndone({ message: 'not_in_household' })).toBe(false);
+    expect(alreadyUndone(new TypeError('Network request failed'))).toBe(false);
+    expect(alreadyUndone(null)).toBe(false);
   });
 });
