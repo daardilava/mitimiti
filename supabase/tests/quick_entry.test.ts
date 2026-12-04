@@ -1,6 +1,7 @@
 // expenses.source through upsert_expense, and claim_ai_call(), the Premium-only daily AI allowance
 // (20261029000000_quick_entry.sql). Its caller, the parse-expense Edge Function, was removed with Gasto rápido; the
-// migration is applied, so the SQL stays and stays tested.
+// migration is applied, so the SQL stays and stays tested. Since 20261204020000_security_hardening.sql the app can't
+// call claim_ai_call at all; these tests grant it back, as bringing AI entry back would.
 import type { PGlite } from '@electric-sql/pglite';
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { createTestDb, type As } from './db';
@@ -73,6 +74,10 @@ describe('expenses.source', () => {
 });
 
 describe('claim_ai_call', () => {
+  beforeAll(async () => {
+    await db.query(`grant execute on function claim_ai_call() to authenticated`);
+  });
+
   it('is closed to a Free couple', async () => {
     expect(await claim(DIEGO)).toEqual({ ok: false, reason: 'not_premium' });
   });

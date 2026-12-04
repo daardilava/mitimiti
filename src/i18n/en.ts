@@ -67,6 +67,7 @@ export const en: Messages = {
       tooMuch: 'The amount can’t be more than what’s outstanding. Your partner may have recorded a payment already.',
       nothingOwed: 'You’re already even; nothing is outstanding.',
       noPartner: 'Your partner hasn’t joined yet. You can record payments once they join with the code.',
+      wrongDate: 'Your phone’s date isn’t today’s. Fix it in your phone’s settings and try again.',
       generic: 'Couldn’t record the payment. Check your connection and try again.',
     },
   },

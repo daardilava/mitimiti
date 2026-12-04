@@ -54,5 +54,6 @@ export function settleErrorMessage(error: unknown, m: Messages = es): string {
   if (message.includes('amount_exceeds_balance')) return m.settle.errors.tooMuch;
   if (message.includes('nothing_owed')) return m.settle.errors.nothingOwed;
   if (message.includes('no_partner')) return m.settle.errors.noPartner;
+  if (message.includes('invalid_paid_on')) return m.settle.errors.wrongDate;
   return m.settle.errors.generic;
 }

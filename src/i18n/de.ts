@@ -70,6 +70,7 @@ export const de: Messages = {
       tooMuch: 'Der Betrag darf nicht höher sein als das Offene. Vielleicht wurde schon eine Zahlung erfasst.',
       nothingOwed: 'Ihr seid schon quitt; es ist nichts offen.',
       noPartner: 'Die andere Person ist noch nicht dabei. Ihr könnt Zahlungen erfassen, sobald sie mit dem Code beigetreten ist.',
+      wrongDate: 'Das Datum auf deinem Handy ist nicht das heutige. Stell es in den Einstellungen richtig und versuche es noch einmal.',
       generic: 'Die Zahlung konnte nicht erfasst werden. Prüfe deine Verbindung und versuche es noch einmal.',
     },
   },

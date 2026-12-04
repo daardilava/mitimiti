@@ -110,6 +110,9 @@ Both phones ──my_plan() RPC + Realtime on subscriptions──▶ usePlan() �
 - Deletes are soft (`deleted_at`) and every change goes to `audit_log`.
 - Writes that touch an expense and its shares run in one Postgres function (one transaction):
   `create_household`, `join_household`, `upsert_expense`, `delete_expense`, `record_settlement`, `regenerate_join_code`.
+- Every function in `public` has a fixed `search_path` (`supabase/tests/security_hardening.test.ts` checks it), and
+  only the ones the app calls are executable by `authenticated`. `record_settlement` takes the phone's date for
+  `paid_on` only within a day of the server's (`invalid_paid_on` otherwise).
 - **Account deletion** (`delete_account()`, Ajustes › Cuenta) is the one hard delete: it erases the couple's
   household (cascading to members, expenses, shares, settlements, budgets) and its `audit_log` rows, plus the caller's
   profile, push tokens and join attempts. The app first confirms a recent sign-in (Clerk reverification, a code by

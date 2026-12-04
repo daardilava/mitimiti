@@ -34,6 +34,7 @@ describe('settle up (UI design, screens 09 and 10)', () => {
     expect(settleErrorMessage(new Error('amount_exceeds_balance'))).toMatch(/mayor que lo pendiente/);
     expect(settleErrorMessage({ message: 'nothing_owed' })).toMatch(/a mano/);
     expect(settleErrorMessage({ message: 'no_partner' })).toMatch(/aún no se ha unido/);
+    expect(settleErrorMessage({ message: 'invalid_paid_on' })).toMatch(/fecha de tu teléfono/);
     expect(settleErrorMessage(new TypeError('Network request failed'))).toMatch(/conexión/);
   });
 

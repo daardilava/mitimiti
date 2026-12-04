@@ -136,6 +136,15 @@ by Borrar cuenta) and offers that way back as the main button. Crea tu cuenta an
 Apple first: 17 of 22 accounts were made with them. Open: on 2026-12-04 no account had been created since 21 Nov,
 though the store apps went live on 26 Nov (16 new installs) — a first sign-up on the store builds still needs checking.
 
+**Security pass (2026-12-04, after the audit):**
+[20261204020000_security_hardening.sql](../supabase/migrations/20261204020000_security_hardening.sql) closes
+`claim_ai_call` (no caller since parse-expense was removed), fixes the `search_path` of `requesting_user_id`,
+`enforce_two_members` and `new_join_code` (Supabase advisor), and makes `record_settlement` refuse a `paid_on` more
+than a day from the server's date (the app shows "La fecha de tu teléfono no es la de hoy…"). Tested in
+`supabase/tests/security_hardening.test.ts`. **Needs `npx supabase db push`.** Left as is, on purpose: the advisor's
+"RLS enabled, no policy" (ai_usage, billing_events, join_attempts, receipt_scans are reached only through security
+definer functions) and "signed-in users can execute security definer functions" (those are the app's RPCs).
+
 **Acceptance checks** (live, need the Clerk key)
 
 - [ ] `npm run clerk:check` passes.
