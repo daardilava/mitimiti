@@ -1,11 +1,13 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { Link } from 'expo-router';
+import { Link, router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { balanceKeys, useMyBalance, useSettlements } from '@/api/balance';
 import { useBudgets } from '@/api/budgets';
+import { useHousehold, useRegenerateJoinCode } from '@/api/household';
 import { coupleKey, expenseKeys, useCouple, useExpenses, type Expense } from '@/api/expenses';
 import { balanceBasis, balanceHeadline, monthSpend, sharedCount } from '@/lib/balance';
 import { isoDate, monthOf } from '@/lib/dates';
+import { inviteCodeExpired } from '@/lib/joinCode';
 import { budgetStatus, daysLeftInMonth, daysLeftLabel, monthBudget, type BudgetTone } from '@/lib/budgets';
 import { formatMoney, type Currency } from '@/lib/money';
 import { TextLink } from '@/ui/Auth';
@@ -21,7 +23,7 @@ import { useI18n } from '@/i18n';
 
 const RECENT = 4;
 
-// 05 · Inicio: the live balance, Agregar un gasto (Escanear · Dictar), the shortcut row, this month's shared spending by who paid, and the latest expenses.
+// 05 · Inicio: while the partner hasn't joined, the invite card first; then the live balance, Agregar un gasto (Escanear · Dictar), the shortcut row, this month's shared spending by who paid, and the latest expenses.
 export default function Home() {
   const { m, d } = useI18n();
   const { color, type } = useTheme();
@@ -74,6 +76,8 @@ export default function Home() {
         </View>
       }
     >
+      {!couple.data.partnerJoined && <InviteCard partnerName={partner.name} />}
+
       <View style={styles.balance} accessible accessibilityLabel={`${headline} ${fmt(net)}`}>
         <Text style={[type.row, { color: color.onInk, fontSize: 17 }]}>{headline}</Text>
         <Text style={[type.balance, styles.tabular, { color: color.onHero }]} adjustsFontSizeToFit numberOfLines={1}>
@@ -128,6 +132,49 @@ export default function Home() {
         )}
       </View>
     </Screen>
+  );
+}
+
+/**
+ * The partner hasn't joined yet: the app is only half useful until they do. Shows the live code and opens Invitar a la
+ * pareja to send it; an expired code is replaced with one tap (a new 30-day code) on the way there. Hidden while the
+ * household loads; it goes away by itself once the partner joins (the couple refetches).
+ */
+function InviteCard({ partnerName }: { partnerName: string }) {
+  const { m, d } = useI18n();
+  const { color, type } = useTheme();
+  const styles = useStyles();
+  const household = useHousehold();
+  const regenerate = useRegenerateJoinCode();
+  if (!household.data) return null;
+
+  const { joinCode, joinCodeExpiresAt } = household.data;
+  const expired = inviteCodeExpired(joinCode, joinCodeExpiresAt);
+  const until = joinCodeExpiresAt ? d.shortDate(isoDate(new Date(joinCodeExpiresAt))) : null;
+  const renew = () => regenerate.mutate(undefined, { onSuccess: () => router.push('/invite') });
+
+  return (
+    <View style={styles.card}>
+      <View style={styles.cardTitle}>
+        <View style={[styles.inviteTile, { backgroundColor: color.partnerTint }]} aria-hidden>
+          <Icon name="share" size={20} color={color.partnerText} />
+        </View>
+        <Text style={[type.row, { fontFamily: font.bodyBold, flex: 1, alignSelf: 'center' }]} accessibilityRole="header">
+          {m.home.invite.title(partnerName)}
+        </Text>
+      </View>
+      <Text style={[type.body, { color: color.textSecondary, fontSize: 15 }]}>
+        {expired ? m.home.invite.expired(partnerName) : m.home.invite.active(partnerName, joinCode ?? '', until)}
+      </Text>
+      {expired ? (
+        <>
+          <NavButton label={m.home.invite.renew} onPress={renew} loading={regenerate.isPending} />
+          {regenerate.isError && <Text style={[type.label, { color: color.negative }]}>{m.invite.regenerateFailed}</Text>}
+        </>
+      ) : (
+        <NavButton href="/invite" label={m.home.invite.send} />
+      )}
+    </View>
   );
 }
 
@@ -206,5 +253,6 @@ const useStyles = makeStyles(({ color }) => StyleSheet.create({
   bar: { flexDirection: 'row', height: 10, borderRadius: 5, overflow: 'hidden', gap: 2, backgroundColor: color.line },
   legend: { flexDirection: 'row', gap: space[4] },
   dot: { width: 10, height: 10, borderRadius: 5 },
+  inviteTile: { width: 36, height: 36, borderRadius: radius.tile, alignItems: 'center', justifyContent: 'center' },
   sectionTitle: { flexDirection: 'row', alignItems: 'center', marginTop: space[2] },
 }));

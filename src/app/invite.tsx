@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Linking, Pressable, Share, StyleSheet, Text, View } from 'react-native';
 import { useHousehold, useRegenerateJoinCode } from '@/api/household';
 import { isoDate } from '@/lib/dates';
+import { inviteCodeExpired } from '@/lib/joinCode';
 import { Callout } from '@/ui/Form';
 import { Icon, type IconName } from '@/ui/Icon';
 import { Loading, NavButton, Screen } from '@/ui/Screen';
@@ -11,7 +12,8 @@ import { font, radius, space } from '@/ui/tokens';
 import { makeStyles, useTheme } from '@/ui/theme';
 import { useI18n } from '@/i18n';
 
-// 03 · Invitar a la pareja. Right after Create account (?from=setup) and from Ajustes › Código de pareja.
+// 03 · Invitar a la pareja. Right after Create account (?from=setup), from Inicio's invite card and from Ajustes › Código
+// de pareja.
 export default function Invite() {
   const { m, d } = useI18n();
   const { color, type } = useTheme();
@@ -33,7 +35,7 @@ export default function Invite() {
   const h = household.data;
   const partnerJoined = h.members.length >= 2;
   const partner = h.members.find((x) => x.role !== 'owner')?.displayName || h.invitedName || m.people.yourPartnerInSentence;
-  const expired = !h.joinCode || (h.joinCodeExpiresAt !== null && new Date(h.joinCodeExpiresAt) < new Date());
+  const expired = inviteCodeExpired(h.joinCode, h.joinCodeExpiresAt);
 
   // Onboarding has nothing to go back to: the account exists now.
   const back = onboarding ? undefined : 'back';

@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { es, type Messages } from '@/i18n/es';
 import type { AvatarId } from '@/lib/avatars';
 import type { Currency } from '@/lib/money';
+import { JOIN_CODE_DAYS } from '@/lib/joinCode';
 import { avatars, ME, names, PARTNER, sampleExpenses, sampleHousehold, sampleSettlements } from '@/lib/sample';
 import { DEV_BYPASS_AUTH, useSessionStore } from '@/lib/session';
 import { supabase } from '@/lib/supabase';
@@ -98,10 +99,10 @@ export async function joinHousehold(code: string): Promise<string> {
   return result.household_id;
 }
 
-/** A fresh 7-day code, for when the previous one expired before the partner joined. */
+/** A fresh 30-day code (JOIN_CODE_DAYS), for when the previous one expired before the partner joined. */
 export async function regenerateJoinCode(): Promise<string> {
   if (DEV_BYPASS_AUTH) {
-    sampleHousehold.joinCodeExpiresAt = new Date(Date.now() + 7 * 86_400_000).toISOString();
+    sampleHousehold.joinCodeExpiresAt = new Date(Date.now() + JOIN_CODE_DAYS * 86_400_000).toISOString();
     return sampleHousehold.joinCode!;
   }
   const { data, error } = await supabase.rpc('regenerate_join_code');
