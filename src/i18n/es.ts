@@ -843,6 +843,16 @@ Vale hasta el ${until}.` : ''),
     noneThisDay: 'Sin gastos compartidos este día.',
   },
 
+  undoPayment: {
+    title: '¿Deshacer este pago?',
+    body: (what: string, amount: string) => `${what} · ${amount}. Sale del historial y el saldo vuelve a como estaba antes del pago.`,
+    confirm: 'Deshacer pago',
+    cancel: 'Cancelar',
+    failed: 'No se pudo deshacer. Inténtalo de nuevo.',
+    link: 'Deshacer este pago',
+    rowHint: 'Abre la opción de deshacerlo',
+  },
+
   authUi: {
     orContinueWith: 'o continúa con',
     continueWith: (provider: string) => `Continuar con ${provider}`,

@@ -804,6 +804,16 @@ Gültig bis ${until}.` : ''),
     noneThisDay: 'Keine gemeinsamen Ausgaben an diesem Tag.',
   },
 
+  undoPayment: {
+    title: 'Diese Zahlung rückgängig machen?',
+    body: (what, amount) => `${what} · ${amount}. Sie verschwindet aus dem Verlauf und der Saldo ist wieder wie vor der Zahlung.`,
+    confirm: 'Zahlung rückgängig machen',
+    cancel: 'Abbrechen',
+    failed: 'Das hat nicht geklappt. Versuch es noch einmal.',
+    link: 'Diese Zahlung rückgängig machen',
+    rowHint: 'Öffnet die Option, sie rückgängig zu machen',
+  },
+
   authUi: {
     orContinueWith: 'oder weiter mit',
     continueWith: (provider) => `Weiter mit ${provider}`,

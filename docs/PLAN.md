@@ -202,6 +202,12 @@ invited (needs push, v1.1), and measuring invite → join (needs analytics).
   - Before the partner joins: explained, and the button stays off.
   - Logic in [src/lib/settle.ts](../src/lib/settle.ts) with tests; SQL tests: too much, even, the creditor recording.
     Checked in screenshots at 390 px.
+  - **Undo and date (2026-12-04, after the audit).** A payment recorded by mistake can be undone: *Deshacer este
+    pago* on Pago registrado, or tap the payment in Historial → "¿Deshacer este pago?". `delete_settlement`
+    ([20261204010000_delete_settlement.sql](../supabase/migrations/20261204010000_delete_settlement.sql)) soft-deletes
+    it under the same lock as `record_settlement`; audit_log keeps who did it. The app now sends `p_paid_on` (the
+    phone's date): the database runs on UTC, so an evening payment in Colombia was dated the next day.
+    **Needs `npx supabase db push`.**
 - [x] **Monthly summary (§6, screen 11)** — [src/app/(tabs)/summary.tsx](../src/app/(tabs)/summary.tsx)
   - Month switcher (shared with Movimientos: [src/ui/PeriodNav.tsx](../src/ui/PeriodNav.tsx)); never past this month.
   - Gastos compartidos (total, count); Por categoría, largest first, % of the month and a bar relative to the

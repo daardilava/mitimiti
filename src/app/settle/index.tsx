@@ -71,7 +71,7 @@ function SettleForm({ couple, direction }: { couple: NonNullable<ReturnType<type
       { amountMinor, method },
       {
         onSuccess: (saved) =>
-          router.replace({ pathname: '/settle/done', params: { amount: String(saved.amountMinor), method: saved.method, from: saved.fromUser, to: saved.toUser } }),
+          router.replace({ pathname: '/settle/done', params: { id: saved.id, amount: String(saved.amountMinor), method: saved.method, from: saved.fromUser, to: saved.toUser } }),
       },
     );
 
