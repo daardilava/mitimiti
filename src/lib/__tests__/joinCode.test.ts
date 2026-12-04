@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { inviteCodeFromLink, joinCodeStatus, normalizeJoinCode } from '../joinCode';
+import { inviteCodeExpired, inviteCodeFromLink, joinCodeStatus, normalizeJoinCode } from '../joinCode';
 
 describe('normalizeJoinCode', () => {
   it('upper-cases and drops spaces, dashes and symbols', () => {
@@ -42,5 +42,23 @@ describe('inviteCodeFromLink', () => {
     expect(inviteCodeFromLink('AM48')).toBeNull();
     expect(inviteCodeFromLink('AM482XQ')).toBeNull();
     expect(inviteCodeFromLink('AM4821')).toBeNull();
+  });
+});
+
+describe('inviteCodeExpired', () => {
+  const now = new Date('2026-12-04T12:00:00Z');
+
+  it('a code before its date still works', () => {
+    expect(inviteCodeExpired('AM482X', '2027-01-03T12:00:00Z', now)).toBe(false);
+  });
+
+  it('expires after its date, at the same boundary as join_household()', () => {
+    expect(inviteCodeExpired('AM482X', '2026-12-04T11:59:59Z', now)).toBe(true);
+    expect(inviteCodeExpired('AM482X', '2026-12-04T12:00:00Z', now)).toBe(false);
+  });
+
+  it('no code (cleared when the partner joined) counts as expired; no date never expires', () => {
+    expect(inviteCodeExpired(null, '2027-01-03T12:00:00Z', now)).toBe(true);
+    expect(inviteCodeExpired('AM482X', null, now)).toBe(false);
   });
 });

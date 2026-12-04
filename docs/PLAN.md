@@ -123,6 +123,13 @@ fails on anything the app cannot handle.
   tokens: signed-out calls are refused, the couple is created for the token's `sub`, the partner joins and gets
   their share, a third user sees no row and cannot write, settle-up and audit carry Clerk ids, join is rate-limited.
 
+**Partner invite (2026-12-04, after the audit):** on the hosted project 16 of 19 couple spaces had no partner, every
+one with an expired 7-day code, and Inicio never said the partner was missing. Now Inicio opens with an invite card
+until they join (the code and its date → Enviar el código; expired → Crear un código nuevo in one tap), and codes last
+30 days ([20261204000000_invite_30_days.sql](../supabase/migrations/20261204000000_invite_30_days.sql), tested in
+`supabase/tests/invite_code.test.ts`). **Needs `npx supabase db push`.** Still open: a reminder to the person who
+invited (needs push, v1.1), and measuring invite → join (needs analytics).
+
 **Acceptance checks** (live, need the Clerk key)
 
 - [ ] `npm run clerk:check` passes.

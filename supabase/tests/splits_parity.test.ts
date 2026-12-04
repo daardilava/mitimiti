@@ -137,7 +137,7 @@ describe('app and database agree on every split (gate: Balance is right)', () =>
       await expectSharesMatch(id);
     }
     await expectBalanceMatches();
-  });
+  }, 60_000); // 250 sequential RPCs: over 5 s when the whole suite shares the CPU
 
   it('every percentage from 1 to 99, on an odd amount, both payers', async () => {
     for (let pct = 1; pct <= 99; pct++) {
