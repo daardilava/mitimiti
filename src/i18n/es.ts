@@ -146,6 +146,9 @@ export const es = {
     haveCode: 'Tengo una invitación de mi pareja',
     signIn: 'Iniciar sesión',
     otherAccount: 'Iniciar sesión con otra cuenta',
+    lastWith: (provider: string) => `La última vez entraste con ${provider}.`,
+    lastAs: (email: string) => `La última vez entraste como ${email}.`,
+    otherWay: 'Entrar de otra forma',
   },
 
   signIn: {
@@ -835,7 +838,7 @@ Vale hasta el ${until}.` : ''),
   },
 
   authUi: {
-    orContinueWith: 'o continúa con',
+    orWithEmail: 'o con tu correo',
     continueWith: (provider: string) => `Continuar con ${provider}`,
     continue: 'Continuar',
     code: 'Código',

@@ -15,11 +15,12 @@ import { useI18n } from '@/i18n';
 export default function SignIn() {
   const { m } = useI18n();
   const { color, type } = useTheme();
-  const { next } = useLocalSearchParams<{ next?: NextStep }>();
+  // email: from Welcome's "Iniciar sesión" when this phone last signed in with a password.
+  const { next, email: lastEmail } = useLocalSearchParams<{ next?: NextStep; email?: string }>();
   useContinueAfterSignIn(next);
   const signIn = usePasswordSignIn();
 
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState(lastEmail ?? '');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [socialBusy, setSocialBusy] = useState(false);
@@ -47,7 +48,7 @@ export default function SignIn() {
       <CodeStep
         title={m.signIn.deviceTitle}
         lead={m.signIn.deviceLead(email.trim())}
-        onVerify={signIn.confirmDevice}
+        onVerify={(code) => signIn.confirmDevice(code, email)}
         onResend={signIn.resendDeviceCode}
       />
     );
@@ -55,6 +56,8 @@ export default function SignIn() {
 
   return (
     <Screen title={m.signIn.title} lead={m.signIn.lead} back="back">
+      <SocialButtons disabled={busy} onBusy={setSocialBusy} />
+
       <TextField
         label={m.signIn.email}
         icon="mail"
@@ -90,8 +93,6 @@ export default function SignIn() {
         </Text>
       )}
       <NavButton label={m.signIn.submit} onPress={submit} disabled={!valid || socialBusy} loading={busy} />
-
-      <SocialButtons disabled={busy} onBusy={setSocialBusy} />
 
       <View style={{ marginTop: space[4] }}>
         <SwitchAuth question={m.signIn.noAccount} label={m.signIn.signUp} href={{ pathname: '/sign-up', params }} />

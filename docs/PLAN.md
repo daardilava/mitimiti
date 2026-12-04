@@ -123,6 +123,12 @@ fails on anything the app cannot handle.
   tokens: signed-out calls are refused, the couple is created for the token's `sub`, the partner joins and gets
   their share, a third user sees no row and cannot write, settle-up and audit carry Clerk ids, join is rate-limited.
 
+**Easier sign-in (2026-12-04, after the audit).** Clerk's free plan signs everyone out after 7 days and can't change
+it (Pro). Welcome now remembers on the phone how it last signed in (`src/lib/lastSignIn.ts`, AsyncStorage, forgotten
+by Borrar cuenta) and offers that way back as the main button. Crea tu cuenta and Iniciar sesión show Google and
+Apple first: 17 of 22 accounts were made with them. Open: on 2026-12-04 no account had been created since 21 Nov,
+though the store apps went live on 26 Nov (16 new installs) — a first sign-up on the store builds still needs checking.
+
 **Acceptance checks** (live, need the Clerk key)
 
 - [ ] `npm run clerk:check` passes.

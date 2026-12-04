@@ -132,6 +132,9 @@ export const de: Messages = {
     haveCode: 'Ich habe eine Einladung',
     signIn: 'Anmelden',
     otherAccount: 'Mit einem anderen Konto anmelden',
+    lastWith: (provider) => `Zuletzt hast du dich mit ${provider} angemeldet.`,
+    lastAs: (email) => `Zuletzt warst du als ${email} angemeldet.`,
+    otherWay: 'Anders anmelden',
   },
 
   signIn: {
@@ -797,7 +800,7 @@ Gültig bis ${until}.` : ''),
   },
 
   authUi: {
-    orContinueWith: 'oder weiter mit',
+    orWithEmail: 'oder mit deiner E-Mail',
     continueWith: (provider) => `Weiter mit ${provider}`,
     continue: 'Weiter',
     code: 'Code',

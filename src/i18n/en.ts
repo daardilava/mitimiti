@@ -129,6 +129,9 @@ export const en: Messages = {
     haveCode: 'I have an invite from my partner',
     signIn: 'Log in',
     otherAccount: 'Log in with another account',
+    lastWith: (provider) => `Last time you logged in with ${provider}.`,
+    lastAs: (email) => `Last time you logged in as ${email}.`,
+    otherWay: 'Log in another way',
   },
 
   signIn: {
@@ -794,7 +797,7 @@ Valid until ${until}.` : ''),
   },
 
   authUi: {
-    orContinueWith: 'or continue with',
+    orWithEmail: 'or with your email',
     continueWith: (provider) => `Continue with ${provider}`,
     continue: 'Continue',
     code: 'Code',

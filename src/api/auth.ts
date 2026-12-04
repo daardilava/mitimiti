@@ -7,6 +7,7 @@ import { Platform } from 'react-native';
 import {
   AuthFlowError,
   finishPasswordReset,
+  normalizeEmail,
   signInWithPassword,
   signUpWithPassword,
   startPasswordReset,
@@ -14,6 +15,7 @@ import {
   verifySignUp,
   type SignUpInput,
 } from '@/lib/authFlow';
+import { rememberSignIn } from './lastSignIn';
 
 export { authErrorMessage } from '@/lib/authFlow';
 
@@ -22,11 +24,21 @@ WebBrowser.maybeCompleteAuthSession();
 
 export type Provider = 'apple' | 'google';
 
+/** Welcome offers the same way back after Clerk's 7-day sign-out (src/lib/lastSignIn.ts). */
+const rememberPassword = (email: string) => rememberSignIn({ method: 'password', email: normalizeEmail(email) });
+
 /** Iniciar sesión: password, then a code by email if Clerk does not know this device yet. */
 export function usePasswordSignIn() {
   const { signIn } = useSignIn();
-  const start = useCallback((email: string, password: string) => signInWithPassword(signIn, email, password), [signIn]);
-  const confirmDevice = useCallback((code: string) => verifyDevice(signIn, code), [signIn]);
+  const start = useCallback(async (email: string, password: string) => {
+    const step = await signInWithPassword(signIn, email, password);
+    if (step !== 'verify-device') rememberPassword(email);
+    return step;
+  }, [signIn]);
+  const confirmDevice = useCallback(async (code: string, email: string) => {
+    await verifyDevice(signIn, code);
+    rememberPassword(email);
+  }, [signIn]);
   const resendDeviceCode = useCallback(async () => {
     const { error } = await signIn.mfa.sendEmailCode();
     if (error) throw error;
@@ -42,7 +54,10 @@ export function usePasswordSignUp() {
     const { error } = await signUp.verifications.sendEmailCode();
     if (error) throw error;
   }, [signUp]);
-  const verify = useCallback((code: string) => verifySignUp(signUp, code), [signUp]);
+  const verify = useCallback(async (code: string, email: string) => {
+    await verifySignUp(signUp, code);
+    rememberPassword(email);
+  }, [signUp]);
   return { start, resendCode, verify };
 }
 
@@ -50,7 +65,10 @@ export function usePasswordSignUp() {
 export function usePasswordReset() {
   const { signIn } = useSignIn();
   const start = useCallback((email: string) => startPasswordReset(signIn, email), [signIn]);
-  const finish = useCallback((code: string, password: string) => finishPasswordReset(signIn, code, password), [signIn]);
+  const finish = useCallback(async (code: string, password: string, email: string) => {
+    await finishPasswordReset(signIn, code, password);
+    rememberPassword(email);
+  }, [signIn]);
   return { start, finish };
 }
 
@@ -66,6 +84,7 @@ export function useOAuth() {
         const { createdSessionId, setActive, signUp } = await startSSOFlow({ strategy: `oauth_${provider}` });
         if (createdSessionId && setActive) {
           await setActive({ session: createdSessionId });
+          rememberSignIn({ method: provider });
           return true;
         }
         // Back from the browser without a session: either cancelled, or Clerk wants more sign-up fields.

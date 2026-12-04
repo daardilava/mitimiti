@@ -43,7 +43,7 @@ export default function ForgotPassword() {
       <CodeStep
         title={m.forgotPassword.codeTitle}
         lead={m.forgotPassword.codeLead(normalizeEmail(email))}
-        onVerify={(code) => reset.finish(code, password)}
+        onVerify={(code) => reset.finish(code, password, email)}
         onResend={() => reset.start(email)}
         canSubmit={password.length >= PASSWORD_MIN}
         submitLabel={m.forgotPassword.save}

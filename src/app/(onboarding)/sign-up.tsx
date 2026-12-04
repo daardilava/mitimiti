@@ -52,7 +52,7 @@ export default function SignUp() {
       <CodeStep
         title={m.signUp.verifyTitle}
         lead={m.signUp.verifyLead(normalizeEmail(email))}
-        onVerify={signUp.verify}
+        onVerify={(code) => signUp.verify(code, email)}
         onResend={signUp.resendCode}
       />
     );
@@ -60,6 +60,8 @@ export default function SignUp() {
 
   return (
     <Screen title={m.signUp.title} lead={m.signUp.lead} back="back">
+      <SocialButtons disabled={busy} onBusy={setSocialBusy} />
+
       <TextField
         label={m.signUp.fullName}
         icon="user"
@@ -113,8 +115,6 @@ export default function SignUp() {
         </Text>
       )}
       <NavButton label={m.signUp.submit} onPress={submit} disabled={!valid || socialBusy} loading={busy} />
-
-      <SocialButtons disabled={busy} onBusy={setSocialBusy} />
 
       <View style={{ marginTop: space[4] }}>
         <SwitchAuth question={m.signUp.haveAccount} label={m.signUp.signIn} href={{ pathname: '/sign-in', params }} />

@@ -42,7 +42,10 @@ export function SwitchAuth({ question, label, href }: { question: string; label:
   );
 }
 
-/** Google and Apple, side by side under "o continúa con". Errors show under the buttons. */
+/**
+ * Google and Apple, side by side, at the top of Crea tu cuenta and Iniciar sesión: most accounts (17 of 22 on
+ * 2026-12-04) were made this way. "o con tu correo" under them leads to the email form. Errors show under the buttons.
+ */
 export function SocialButtons({ disabled, onBusy }: { disabled?: boolean; onBusy?: (busy: boolean) => void }) {
   const { m } = useI18n();
   const { color, type } = useTheme();
@@ -67,11 +70,6 @@ export function SocialButtons({ disabled, onBusy }: { disabled?: boolean; onBusy
 
   return (
     <View style={{ gap: space[3] }}>
-      <View style={styles.divider} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        <View style={styles.rule} />
-        <Text style={[type.label, { color: color.textSecondary }]}>{m.authUi.orContinueWith}</Text>
-        <View style={styles.rule} />
-      </View>
       <View style={styles.socialRow}>
         <SocialButton provider="google" label="Google" busy={busy === 'google'} disabled={disabled || busy !== null} onPress={() => run('google')} />
         <SocialButton provider="apple" label="Apple" busy={busy === 'apple'} disabled={disabled || busy !== null} onPress={() => run('apple')} />
@@ -81,6 +79,11 @@ export function SocialButtons({ disabled, onBusy }: { disabled?: boolean; onBusy
           {error}
         </Text>
       )}
+      <View style={styles.divider} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        <View style={styles.rule} />
+        <Text style={[type.label, { color: color.textSecondary }]}>{m.authUi.orWithEmail}</Text>
+        <View style={styles.rule} />
+      </View>
     </View>
   );
 }
