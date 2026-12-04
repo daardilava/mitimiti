@@ -9,9 +9,9 @@ rest reached from them. Home is the hub; every screen is at most two taps away.
 
 | # | Screen (UI title) | Route | Reached from | Main actions |
 | --- | --- | --- | --- | --- |
-| 1 | Welcome — MitiMiti, "Gastos compartidos, cuentas claras y cero discusiones." | `(onboarding)/welcome` | Launch, sign-out | Crear cuenta · Tengo una invitación de mi pareja · Iniciar sesión (link) |
-| — | Crea tu cuenta (Clerk) | `(onboarding)/sign-up` | Welcome (either button), an invite link | Name, email, password, terms and privacy → code by email · Google · Apple |
-| — | Iniciar sesión — "Hola de nuevo" (Clerk) | `(onboarding)/sign-in` | Welcome "Iniciar sesión", Crea tu cuenta "¿Ya tienes cuenta?" | Email, password, ¿Olvidaste tu contraseña? · Google · Apple; code by email on a new device |
+| 1 | Welcome — MitiMiti, "Gastos compartidos, cuentas claras y cero discusiones." | `(onboarding)/welcome` | Launch, sign-out | Crear cuenta · Tengo una invitación de mi pareja · Iniciar sesión (link). A phone that signed in before (kept on the device, forgotten by Borrar cuenta) first shows "La última vez entraste con Google" and the same way back as the main button: Continuar con Google / Apple, or Iniciar sesión with the email filled in; Crear cuenta becomes an outline button and the link reads Entrar de otra forma |
+| — | Crea tu cuenta (Clerk) | `(onboarding)/sign-up` | Welcome (either button), an invite link | Google · Apple first (most accounts use them), then "o con tu correo": name, email, password, terms and privacy → code by email |
+| — | Iniciar sesión — "Hola de nuevo" (Clerk) | `(onboarding)/sign-in` | Welcome "Iniciar sesión", Crea tu cuenta "¿Ya tienes cuenta?" | Google · Apple first, then "o con tu correo": email, password, ¿Olvidaste tu contraseña?; code by email on a new device |
 | — | ¿Olvidaste tu contraseña? | `(onboarding)/forgot-password` | Iniciar sesión | Code by email + new password → Guardar y entrar |
 | — | Términos y condiciones | `terms` (outside the guards) | Crea tu cuenta, Ajustes › Información legal, Paywall | Read; Escribirnos (email) |
 | — | Política de privacidad | `privacy` (outside the guards) | Crea tu cuenta, Ajustes › Información legal, Paywall | Read; Escribirnos (email) |

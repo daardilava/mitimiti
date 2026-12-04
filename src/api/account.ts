@@ -1,6 +1,7 @@
 // Borrar cuenta: the Clerk and Supabase calls behind src/lib/deleteAccount.ts. Clerk only deletes an account after a
 // sign-in from the last 10 minutes; older sessions confirm with a code by email (Clerk "reverification").
 import { getClerkInstance } from '@clerk/expo';
+import { forgetSignIn } from './lastSignIn';
 import { deleteAccount, type DeletionResult } from '@/lib/deleteAccount';
 import { DEV_BYPASS_AUTH, useSessionStore } from '@/lib/session';
 import { supabase } from '@/lib/supabase';
@@ -14,7 +15,10 @@ export class NoEmailFactorError extends Error {
 
 /** Runs the deletion; 'needs_code' means call sendDeletionCode, confirm it, then run this again. */
 export async function deleteMyAccount(): Promise<DeletionResult> {
-  const finish = () => useSessionStore.setState({ deleting: false, householdId: null, notice: 'accountDeleted' });
+  const finish = () => {
+    forgetSignIn();
+    useSessionStore.setState({ deleting: false, householdId: null, notice: 'accountDeleted' });
+  };
   if (DEV_BYPASS_AUTH) {
     finish();
     return 'deleted';

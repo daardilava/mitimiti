@@ -127,8 +127,14 @@ fails on anything the app cannot handle.
 one with an expired 7-day code, and Inicio never said the partner was missing. Now Inicio opens with an invite card
 until they join (the code and its date → Enviar el código; expired → Crear un código nuevo in one tap), and codes last
 30 days ([20261204000000_invite_30_days.sql](../supabase/migrations/20261204000000_invite_30_days.sql), tested in
-`supabase/tests/invite_code.test.ts`). **Needs `npx supabase db push`.** Still open: a reminder to the person who
+`supabase/tests/invite_code.test.ts`). Applied to the hosted project on 2026-12-04. Still open: a reminder to the person who
 invited (needs push, v1.1), and measuring invite → join (needs analytics).
+
+**Easier sign-in (2026-12-04, after the audit).** Clerk's free plan signs everyone out after 7 days and can't change
+it (Pro). Welcome now remembers on the phone how it last signed in (`src/lib/lastSignIn.ts`, AsyncStorage, forgotten
+by Borrar cuenta) and offers that way back as the main button. Crea tu cuenta and Iniciar sesión show Google and
+Apple first: 17 of 22 accounts were made with them. Open: on 2026-12-04 no account had been created since 21 Nov,
+though the store apps went live on 26 Nov (16 new installs) — a first sign-up on the store builds still needs checking.
 
 **Acceptance checks** (live, need the Clerk key)
 
