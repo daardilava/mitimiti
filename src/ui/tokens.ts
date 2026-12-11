@@ -43,12 +43,13 @@ const light = {
   partner: '#FF8C6E',
   partnerTint: '#FFE3DA',
   partnerText: '#A3361C',
-  /** Legacy payment / settled greens, kept until the screens that use them are restyled. v3: settled is said in words
-   * with Miti feliz, payment buttons use `ink` (CLAUDE.md, D3). Don't use them in new UI. */
-  positive: '#0F7B6C',
+  /** Payments, "te deben", budget on track. Was a green; v3 (D3) makes teal mean *you*, and the old green was 1.2:1
+   * from it, so these now point at neutral ink: the words beside them ("Pago", "Te deben", "Quedan") say it. The
+   * names stay so screens keep compiling; new UI uses `ink` / `surface2` directly. */
+  positive: '#121212',
   onPositive: '#FFFFFF',
-  positiveText: '#0B6E60',
-  positiveTint: '#DDF1EC',
+  positiveText: '#121212',
+  positiveTint: '#F1F1EB',
   warning: '#B7791F',
   warningText: '#8A5A00',
   /** "Debes", errors, over budget: text and bars. */
@@ -77,7 +78,7 @@ const light = {
   /** Bars on hero cards: track, and the three states (≥ 3:1 on hero; red↔amber is close for deutan, so the status
    * text always rides along). */
   inkTrack: '#2A2A28',
-  positiveOnInk: '#2F9E86',
+  positiveOnInk: '#CFCFC7',
   warningOnInk: '#B8861A',
   negativeOnInk: '#FF9B80',
   /** The MitiMiti wordmark on hero surfaces: brand teal, lifted to read on ink, and brand coral. */
@@ -122,10 +123,10 @@ const dark: Palette = {
   partner: '#FF8C6E',
   partnerTint: '#3A2420',
   partnerText: '#FFB8A6',
-  positive: '#13806F',
-  onPositive: '#FFFFFF',
-  positiveText: '#4CC9AF',
-  positiveTint: '#173A33',
+  positive: '#F2F2EE',
+  onPositive: '#121212',
+  positiveText: '#F2F2EE',
+  positiveTint: '#26272B',
   warning: '#C9922C',
   warningText: '#E9B95C',
   negative: '#FF9B80',
@@ -145,7 +146,7 @@ const dark: Palette = {
   onInk: '#CFCFC7',
   onInkMuted: '#A3A39B',
   inkTrack: '#3A3B40',
-  positiveOnInk: '#2F9E86',
+  positiveOnInk: '#CFCFC7',
   warningOnInk: '#B8861A',
   negativeOnInk: '#FF9B80',
   wordmarkGreen: '#3DC4A6',
