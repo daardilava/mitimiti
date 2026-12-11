@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Metas de ahorro</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#121212}
+.n{font-variant-numeric:tabular-nums;letter-spacing:-0.04em}
+@keyframes mm-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes mm-jump{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-14px) scale(1.04,.96)}60%{transform:translateY(0) scale(.97,1.03)}}
+@keyframes mm-shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes mm-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03,.97)}}
+@keyframes mm-blinkk{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes mm-drop{0%{transform:translateY(0);opacity:1}100%{transform:translateY(16px);opacity:0}}
+@keyframes mm-tilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg)}60%{transform:rotate(3deg)}}
+@keyframes mm-lookk{0%,35%,100%{transform:translateX(0)}45%,80%{transform:translateX(5px)}}
+@keyframes mm-tw{0%,100%{transform:scale(.6) rotate(0);opacity:.5}50%{transform:scale(1.15) rotate(25deg);opacity:1}}
+@keyframes mm-wiggle{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-8deg)}93%{transform:rotate(7deg)}97%{transform:rotate(-3deg)}}
+@keyframes mm-z{0%{transform:translate(0,0);opacity:0}30%{opacity:1}100%{transform:translate(14px,-28px);opacity:0}}
+.mm-blink{transform-box:fill-box;transform-origin:center;animation:mm-blinkk 4s infinite}
+.mm-sweat{animation:mm-drop 1.6s ease-in infinite}
+.a-feliz{animation:mm-jump 1.4s ease-in-out infinite}
+.a-contento{animation:mm-bob 3s ease-in-out infinite}
+.a-preocupado{animation:mm-tilt 2.6s ease-in-out infinite;transform-origin:50% 90%}
+.a-dormido{animation:mm-breathe 3.5s ease-in-out infinite}
+.mm-look{animation:mm-lookk 3.2s ease-in-out infinite}
+.mm-twinkle{transform-box:fill-box;transform-origin:center;animation:mm-tw 1.8s ease-in-out infinite}
+.a-contento{animation:mm-bob 3s ease-in-out infinite, mm-wiggle 7s ease-in-out infinite}
+.mm-zz{animation:mm-z 2.4s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.a-feliz,.a-contento,.a-preocupado,.a-dormido,.mm-zz,.mm-sweat,.mm-blink,.mm-look,.mm-twinkle{animation:none}}
+@keyframes mm-wave{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes mm-pop{0%{transform:scale(.6);opacity:0}15%{transform:scale(1.05);opacity:1}85%{opacity:1}100%{opacity:0;transform:scale(.95)}}
+@keyframes mm-conf{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+.mm-wave{animation:mm-wave 2.5s linear infinite}
+.mm-pop{animation:mm-pop 2.6s ease-out both}
+.mm-c{position:absolute;left:50%;top:40%;width:8px;height:12px;border-radius:2px;animation:mm-conf 1.4s cubic-bezier(.2,.7,.3,1) both}
+@media (prefers-reduced-motion: reduce){.mm-wave,.mm-c{animation:none}}
+/*press*/button,a{-webkit-tap-highlight-color:transparent;transition:transform .14s cubic-bezier(.2,.8,.2,1)}button:active,a:active{transform:scale(.96)}@keyframes caret{50%{opacity:0}}.caret{animation:caret 1s steps(1) infinite}@media (prefers-reduced-motion: reduce){button:active,a:active{transform:none}.caret{animation:none}}
+/*focus*/:focus-visible{outline:3px solid #0E8C7A;outline-offset:2px}input:focus-visible{outline-offset:0}
+/*touch*/button:not(.bar),[role=radio],[role=tab],[role=checkbox],a[href][style*="display: flex"],a[href][style*="display: inline-flex"]{min-height:44px}button:not(.bar):not([role=gridcell]){min-width:44px}[role=radiogroup][style*="height:"],[role=tablist][style*="height:"]{height:auto!important}
+.scroll::-webkit-scrollbar{display:none}.scroll{scrollbar-width:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #EDEDE6; font-family: 'Hanken Grotesk', sans-serif; color: #121212">
+<div class="scroll" style="height: 100%; overflow-y: auto; box-sizing: border-box; padding: 54px 20px 140px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 52px">
+
+<h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.8px">Metas</h1>
+<div style="display: flex; gap: 8px"><button aria-label="Nueva meta" onClick="{{ openNew }}" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #121212; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><a href="V3-Ajustes.dc.html" aria-label="Tu perfil y ajustes" style="width: 44px; height: 44px; flex: 0 0 44px; border-radius: 22px; background: #0C8070; color: #FFFFFF; font-weight: 700; font-size: 17px; text-decoration: none; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35)">D</a></div>
+</div>
+
+<div style="margin-top: 10px; background: #FFFFFF; border-radius: 26px; padding: 18px; position: relative; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: flex-start">
+<div><div style="font-size: 13px; color: #67675F">Meta · para julio</div><div style="font-size: 22px; font-weight: 700; letter-spacing: -0.4px">Viaje de verano</div></div>
+<span class="n" style="height: 28px; padding: 0 10px; border-radius: 14px; background: #121212; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center">{{ pct }} %</span>
+</div>
+<div style="margin-top: 14px; display: flex; align-items: center; gap: 18px">
+<div role="img" aria-label="{{ jarLabel }}" style="position: relative; width: 150px; height: 190px; flex: 0 0 150px; border: 3px solid #121212; border-radius: 34px 34px 46px 46px; overflow: hidden; background: #F4F4EF; box-sizing: border-box">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; justify-content: flex-end; height: {{ fillPct }}%; transition: height .9s cubic-bezier(.2,.9,.3,1.1)">
+<svg class="mm-wave" width="288" height="10" viewBox="0 0 288 10" preserveAspectRatio="none" aria-hidden="true" style="display: block; flex: 0 0 10px"><path d="M0 10V5Q18 0 36 5T72 5T108 5T144 5T180 5T216 5T252 5T288 5V10Z" fill="#FF8C6E"/></svg>
+<div style="flex: {{ mFlex }} 1 0; background: #FF8C6E; transition: flex-grow .9s"></div>
+<div style="flex: {{ dFlex }} 1 0; background: #0E8C7A; transition: flex-grow .9s"></div>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 50%; border-top: 2px dashed rgba(18,18,18,.35)"></div>
+<span style="position: absolute; right: 8px; bottom: calc(50% + 4px); font-size: 11px; font-weight: 700; color: #3D3D38">50 %</span>
+</div>
+<div style="flex: 1 1 auto">
+<div class="n" style="font-size: 32px; font-weight: 700; line-height: 1">{{ savedTxt }} €</div>
+<div class="n" style="margin-top: 2px; font-size: 13px; color: #67675F">de 1.200 €</div>
+<div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 5px; background: #0E8C7A"></span>Diego <b class="n" style="margin-left: auto">{{ dTxt }} €</b></span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 5px; background: #FF8C6E"></span>Melanie <b class="n" style="margin-left: auto">{{ mTxt }} €</b></span>
+</div>
+<div style="margin-top: 12px; font-size: 13px; line-height: 18px; color: #3D3D38">{{ nextTxt }}</div>
+</div>
+</div>
+
+<sc-if value="{{ celebrate }}" hint-placeholder-val="{{ false }}">
+<div aria-live="polite" style="position: absolute; inset: 0; pointer-events: none">
+<sc-for list="{{ confetti }}" as="c" hint-placeholder-count="18"><span class="mm-c" style="{{ c.style }}"></span></sc-for>
+<div class="mm-pop" style="position: absolute; left: 50%; top: 32%; margin-left: -110px; width: 220px; background: #121212; color: #FFFFFF; border-radius: 22px; padding: 12px; display: flex; align-items: center; gap: 10px"><svg class="a-feliz" width="44" height="44" viewBox="0 0 200 200" aria-hidden="true" style="overflow: visible"><path d="M97 8A92 92 0 0 0 97 192C107 140 87 60 97 8Z" fill="#0E8C7A"/><path d="M103 8C93 60 113 140 103 192A92 92 0 0 0 103 8Z" fill="#FF8C6E"/><path d="M36 66Q44 44 62 30" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/><path d="M58 98Q72 84 86 98" fill="none" stroke="#1A2238" stroke-width="8" stroke-linecap="round"/><path d="M114 98Q128 84 142 98" fill="none" stroke="#1A2238" stroke-width="8" stroke-linecap="round"/><path d="M74 124Q100 158 126 124Z" fill="#1A2238"/><circle cx="50" cy="126" r="13" fill="#FFB8A6" opacity="0.6"/><circle cx="150" cy="126" r="13" fill="#FFE3DA" opacity="0.85"/></svg><span style="font-size: 15px; font-weight: 700; line-height: 19px">{{ milestone }}</span></div>
+</div>
+</sc-if>
+</div>
+
+<div style="margin-top: 12px; background: #FFFFFF; border-radius: 22px; padding: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="font-size: 14px; font-weight: 600; padding-left: 4px">Aporta</span>
+<div role="radiogroup" aria-label="Quién aporta" style="display: flex; gap: 6px">
+<sc-for list="{{ who }}" as="w" hint-placeholder-count="2"><button role="radio" aria-checked="{{ w.on }}" aria-label="{{ w.name }}" onClick="{{ w.pick }}" style="{{ w.style }}">{{ w.ini }}</button></sc-for>
+</div>
+</div>
+<div style="margin-top: 10px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 1.4fr; gap: 6px">
+<sc-for list="{{ amounts }}" as="a" hint-placeholder-count="3"><button role="radio" aria-checked="{{ a.on }}" onClick="{{ a.pick }}" style="{{ a.style }}">{{ a.label }}</button></sc-for>
+<button onClick="{{ add }}" style="height: 48px; border-radius: 24px; border: 0; background: #121212; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700">Aportar</button>
+</div>
+</div>
+
+<div style="margin-top: 16px; font-size: 14px; font-weight: 600">Otras metas</div>
+<div style="margin-top: 8px; background: #FFFFFF; border-radius: 22px; padding: 4px 16px"><sc-for list="{{ created }}" as="g" hint-placeholder-count="0"><div class="pop" style="padding: 12px 0; border-bottom: 1px solid #ECECE5"><div style="display: flex; justify-content: space-between; font-size: 15px"><b>{{ g.name }}</b><span class="n" style="color: #67675F">{{ g.amt }}</span></div><div style="margin-top: 4px; font-size: 12px; font-weight: 700; color: #0A6E60">{{ g.when }}</div><div style="margin-top: 8px; height: 8px; border-radius: 4px; background: #F1F1EB"></div></div></sc-for>
+<div style="padding: 12px 0; border-bottom: 1px solid #ECECE5"><div style="display: flex; justify-content: space-between; font-size: 15px"><b>Sofá nuevo</b><span class="n" style="color: #67675F">150 / 600 €</span></div><div style="margin-top: 8px; height: 8px; border-radius: 4px; background: #F1F1EB; overflow: hidden; display: flex"><div style="width: 15%; background: #0E8C7A"></div><div style="width: 10%; background: #FF8C6E"></div></div></div>
+<div style="padding: 12px 0"><div style="display: flex; justify-content: space-between; font-size: 15px"><b>Colchón para imprevistos</b><span class="n" style="color: #67675F">1.200 / 2.000 €</span></div><div style="margin-top: 8px; height: 8px; border-radius: 4px; background: #F1F1EB; overflow: hidden; display: flex"><div style="width: 32%; background: #0E8C7A"></div><div style="width: 28%; background: #FF8C6E"></div></div></div>
+</div>
+<div class="rise" style="margin-top: 12px; background: #121212; color: #FFFFFF; border-radius: 22px; padding: 14px 16px 14px 10px; display: flex; gap: 10px; align-items: center"><span class="a-feliz" style="display: inline-flex; flex: 0 0 auto"><svg class="" width="64" height="64" viewBox="0 0 200 200" role="img" aria-label="Miti feliz" style="overflow: visible"><path d="M97 8A92 92 0 0 0 97 192C107 140 87 60 97 8Z" fill="#0E8C7A"/><path d="M103 8C93 60 113 140 103 192A92 92 0 0 0 103 8Z" fill="#FF8C6E"/><path d="M36 66Q44 44 62 30" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/><path d="M58 98Q72 84 86 98" fill="none" stroke="#1A2238" stroke-width="8" stroke-linecap="round"/><path d="M114 98Q128 84 142 98" fill="none" stroke="#1A2238" stroke-width="8" stroke-linecap="round"/><path d="M74 124Q100 158 126 124Z" fill="#1A2238"/><circle cx="50" cy="126" r="13" fill="#FFB8A6" opacity="0.6"/><circle cx="150" cy="126" r="13" fill="#FFE3DA" opacity="0.85"/></svg></span><span style="min-width: 0"><span style="display: block; font-size: 15px; font-weight: 700">¡Van por la mitad del viaje!</span><span style="display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: #CFCFC7">Si cada uno aporta 20 € por semana, llegan a los 1.200 € antes de julio.</span><span style="margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 13px; background: #2A2A28; font-size: 12px; font-weight: 700; color: #F3C64B">Cada 25 % Miti lo celebra con ustedes</span></span></div></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 130px; pointer-events: none; background: linear-gradient(to bottom, rgba(237,237,230,0), #EDEDE6 62%)"></div><nav aria-label="Principal" style="position: absolute; left: 20px; right: 20px; bottom: 30px; height: 64px; border-radius: 32px; background: #121212; display: flex; align-items: center; justify-content: space-around; padding: 0 6px"><a href="V3-Inicio.dc.html" aria-label="Inicio" style="position: relative; width: 48px; height: 48px; border-radius: 24px; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8E8E86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a><a href="V3-Movimientos.dc.html" aria-label="Movimientos" style="position: relative; width: 48px; height: 48px; border-radius: 24px; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8E8E86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></a><span aria-hidden="true" style="width: 64px; flex: 0 0 64px"></span><a href="V3-Metas.dc.html" aria-label="Metas" aria-current="page" style="position: relative; width: 48px; height: 48px; border-radius: 24px; background: #2A2A28; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></a><a href="V3-Resumen.dc.html" aria-label="Resumen" style="position: relative; width: 48px; height: 48px; border-radius: 24px; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8E8E86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16V9M12 16V4M17 16v-5"/></svg></a></nav>
+<a href="V3-Nuevo.dc.html" aria-label="Agregar gasto" style="position: absolute; left: 50%; bottom: 48px; margin-left: -30px; width: 60px; height: 60px; border-radius: 30px; background: #121212; box-shadow: 0 0 0 5px #EDEDE6, 0 10px 22px rgba(18,18,18,.28); display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+<sc-if value="{{ newOpen }}"><div onClick="{{ closeNew }}" style="position: absolute; inset: 0; background: rgba(18,18,18,.45); z-index: 10"></div><div role="dialog" aria-label="Nueva meta" class="rise" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 11; background: #FFFFFF; color: #121212; border-radius: 26px 26px 0 0; padding: 10px 20px 34px; box-shadow: 0 -12px 40px rgba(18,18,18,.18)"><div aria-hidden="true" style="width: 36px; height: 5px; border-radius: 3px; background: #D9D9D3; margin: 0 auto 14px"></div><div style="display: flex; align-items: center; gap: 12px"><span class="a-feliz" style="display: inline-flex"><svg class="" width="48" height="48" viewBox="0 0 200 200" aria-hidden="true" style="overflow: visible"><path d="M97 8A92 92 0 0 0 97 192C107 140 87 60 97 8Z" fill="#0E8C7A"/><path d="M103 8C93 60 113 140 103 192A92 92 0 0 0 103 8Z" fill="#FF8C6E"/><path d="M36 66Q44 44 62 30" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/><path d="M58 98Q72 84 86 98" fill="none" stroke="#1A2238" stroke-width="8" stroke-linecap="round"/><path d="M114 98Q128 84 142 98" fill="none" stroke="#1A2238" stroke-width="8" stroke-linecap="round"/><path d="M74 124Q100 158 126 124Z" fill="#1A2238"/><circle cx="50" cy="126" r="13" fill="#FFB8A6" opacity="0.6"/><circle cx="150" cy="126" r="13" fill="#FFE3DA" opacity="0.85"/></svg></span><div><div style="font-size: 19px; font-weight: 700">Nueva meta en pareja</div><div style="font-size: 13px; color: #55554E">Ahorran los dos y Miti les avisa cada 25 %.</div></div></div><div style="margin-top: 14px; font-size: 13px; font-weight: 600; color: #3D3D38">¿Para qué ahorran?</div><div role="radiogroup" aria-label="Meta" style="margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ ideas }}" as="i" hint-placeholder-count="6"><button role="radio" aria-checked="{{ i.on }}" onClick="{{ i.pick }}" style="{{ i.style }}">{{ i.label }}</button></sc-for></div><div style="margin-top: 14px; display: flex; justify-content: space-between; align-items: center"><span style="font-size: 13px; font-weight: 600; color: #3D3D38">Cuánto</span><span style="display: flex; align-items: center; gap: 8px"><button aria-label="Menos" onClick="{{ less }}" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #F1F1EB; font-size: 22px; font-family: inherit; color: #121212">−</button><span class="n" style="min-width: 80px; text-align: center; font-size: 20px; font-weight: 700">{{ goalAmt }}</span><button aria-label="Más" onClick="{{ more }}" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #F1F1EB; font-size: 22px; font-family: inherit; color: #121212">+</button></span></div><div role="status" style="margin-top: 8px; font-size: 13px; color: #0A6E60; font-weight: 600">{{ perWeek }}</div><button onClick="{{ create }}" style="margin-top: 16px; width: 100%; min-height: 56px; border-radius: 28px; border: 0; background: #121212; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700">Crear meta</button><button onClick="{{ closeNew }}" style="margin-top: 8px; width: 100%; min-height: 48px; border-radius: 24px; border: 0; background: #F1F1EB; font-family: inherit; font-size: 15px; font-weight: 600; color: #121212">Cancelar</button></div></sc-if>
+<sc-if value="{{ toastOn }}"><div role="status" class="rise" style="position: absolute; left: 16px; right: 16px; top: 56px; z-index: 20; background: #121212; color: #FFFFFF; border-radius: 18px; padding: 10px 10px 10px 12px; display: flex; gap: 10px; align-items: center; box-shadow: 0 12px 30px rgba(18,18,18,.28)"><span class="a-feliz" style="display: inline-flex; flex: 0 0 auto"><svg class="" width="32" height="32" viewBox="0 0 200 200" aria-hidden="true" style="overflow: visible"><path d="M97 8A92 92 0 0 0 97 192C107 140 87 60 97 8Z" fill="#0E8C7A"/><path d="M103 8C93 60 113 140 103 192A92 92 0 0 0 103 8Z" fill="#FF8C6E"/><path d="M36 66Q44 44 62 30" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/><path d="M58 98Q72 84 86 98" fill="none" stroke="#1A2238" stroke-width="8" stroke-linecap="round"/><path d="M114 98Q128 84 142 98" fill="none" stroke="#1A2238" stroke-width="8" stroke-linecap="round"/><path d="M74 124Q100 158 126 124Z" fill="#1A2238"/><circle cx="50" cy="126" r="13" fill="#FFB8A6" opacity="0.6"/><circle cx="150" cy="126" r="13" fill="#FFE3DA" opacity="0.85"/></svg></span><span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600; line-height: 1.35">{{ toastText }}</span><button aria-label="Cerrar aviso" onClick="{{ toastClose }}" style="width: 44px; height: 44px; flex: 0 0 44px; border-radius: 22px; border: 0; background: #2A2A28; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { d: 280, m: 276, who: 'm', amt: 50, celebrate: false, milestone: '', n: 0 };
+  }
+  componentWillUnmount() { clearTimeout(this.tm); }
+  _rv() {
+    const goal = 1200, s = this.state, saved = s.d + s.m;
+    const fmt = (v) => v.toLocaleString('de-DE');
+    const pct = Math.min(100, Math.round(saved / goal * 100));
+    const marks = [25, 50, 75, 100];
+    const next = marks.find((x) => x > saved / goal * 100);
+    const pill = (on) => ({ height: '48px', borderRadius: '24px', border: 0, fontFamily: 'inherit', fontSize: '15px', fontWeight: 700, background: on ? '#121212' : '#F1F1EB', color: on ? '#FFFFFF' : '#121212' });
+    const colors = ['#0E8C7A', '#FF8C6E', '#121212', '#FFB8A6', '#5CBF8E'];
+    const confetti = Array.from({ length: 18 }, (_, i) => {
+      const ang = i / 18 * Math.PI * 2;
+      return { style: { background: colors[i % 5], animationDelay: (i % 3) * 0.05 + 's', '--x': Math.round(Math.cos(ang) * 150) + 'px', '--y': Math.round(Math.sin(ang) * 120 - 40) + 'px' } };
+    });
+    return {
+      pct: pct, fillPct: Math.min(100, saved / goal * 100),
+      dFlex: s.d, mFlex: s.m,
+      savedTxt: fmt(saved), dTxt: fmt(s.d), mTxt: fmt(s.m),
+      jarLabel: 'Alcancía al ' + pct + ' %: ' + fmt(saved) + ' de 1.200 euros',
+      nextTxt: next ? 'Faltan ' + fmt(Math.ceil(goal * next / 100 - saved)) + ' € para el ' + next + ' %.' : '¡Meta cumplida!',
+      celebrate: s.celebrate, milestone: s.milestone, confetti: confetti,
+      who: [['d', 'D', 'Diego', '#0C8070', '#FFFFFF'], ['m', 'M', 'Melanie', '#FF8C6E', '#121212']].map(([id, ini, name, bg, fg]) => ({
+        ini: ini, name: name, on: s.who === id ? 'true' : 'false',
+        style: { width: '40px', height: '40px', borderRadius: '20px', border: 0, background: bg, color: fg, fontFamily: 'inherit', fontWeight: 700, fontSize: '14px', opacity: s.who === id ? 1 : 0.35, boxShadow: s.who === id ? '0 0 0 2px #FFFFFF, 0 0 0 4px #121212' : 'none' },
+        pick: () => this.setState({ who: id }),
+      })),
+      amounts: [10, 20, 50].map((v) => ({ label: v + ' €', on: s.amt === v ? 'true' : 'false', style: pill(s.amt === v), pick: () => this.setState({ amt: v }) })),
+      add: () => {
+        const before = (s.d + s.m) / goal * 100;
+        const d = s.d + (s.who === 'd' ? s.amt : 0), m = s.m + (s.who === 'm' ? s.amt : 0);
+        const after = (d + m) / goal * 100;
+        const hit = marks.find((x) => before < x && after >= x);
+        this.setState({ d: d, m: m, celebrate: !!hit, milestone: hit === 50 ? '¡Mitad del camino!' : hit === 100 ? '¡Meta cumplida!' : hit ? '¡' + hit + ' % de la meta!' : '' });
+        clearTimeout(this.tm);
+        if (hit) this.tm = setTimeout(() => this.setState({ celebrate: false }), 2600);
+      },
+    };
+  }
+renderVals() {
+  const o = this._rv(); const st = Object.assign({ toast: '', newOpen: false, idea: 0, goal: 500, made: [] }, this.state);
+  const toast = (t) => { this.setState({ toast: t }); clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toast: '' }), 2800); };
+  const IDEAS = ["Viaje", "Navidad", "Carro", "Emergencias", "Mudanza", "Regalo"];
+  const ideas = IDEAS.map((t, i) => ({ label: t, on: st.idea === i ? 'true' : 'false', pick: () => this.setState({ idea: i }),
+    style: { minHeight: '44px', padding: '0 14px', borderRadius: '22px', border: 0, fontFamily: 'inherit', fontSize: '14px', fontWeight: 600, background: st.idea === i ? '#121212' : '#F1F1EB', color: st.idea === i ? '#FFFFFF' : '#121212' } }));
+  const eur = (v) => v.toLocaleString('de-DE') + ' €';
+  const weeks = 26;
+  return Object.assign(o, { toastOn: !!st.toast, toastText: st.toast, toastClose: () => this.setState({ toast: '' }), newOpen: st.newOpen, openNew: () => this.setState({ newOpen: true }), closeNew: () => this.setState({ newOpen: false }),
+    ideas: ideas, goalAmt: eur(st.goal), less: () => this.setState({ goal: Math.max(50, st.goal - 50) }), more: () => this.setState({ goal: st.goal + 50 }),
+    perWeek: 'En 6 meses: ' + (Math.ceil(st.goal / weeks / 2 * 100) / 100).toFixed(2).replace('.', ',') + ' € por semana cada uno',
+    created: st.made.map((g) => ({ name: g.name, amt: '0 / ' + eur(g.goal), when: 'Nueva · ¡a por el primer 25 %!' })),
+    create: () => { this.setState({ newOpen: false, made: st.made.concat([{ name: IDEAS[st.idea], goal: st.goal }]) }); toast('Meta «' + IDEAS[st.idea] + '» creada. Melanie también la ve.'); } });
+}
+}
+</script>
+</body>
+</html>

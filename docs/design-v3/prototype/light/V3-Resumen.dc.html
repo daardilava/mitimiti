@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Resumen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#121212}
+.n{font-variant-numeric:tabular-nums;letter-spacing:-0.04em}
+.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+@keyframes mm-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes mm-grow-x{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes mm-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.mm-bar{transform-origin:bottom;animation:mm-grow .7s cubic-bezier(.2,.9,.25,1.15) both}
+.mm-barx{transform-origin:left;animation:mm-grow-x .9s cubic-bezier(.2,.9,.3,1) both}
+.mm-in{animation:mm-in .35s ease-out both}
+@keyframes mm-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes mm-jump{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-14px) scale(1.04,.96)}60%{transform:translateY(0) scale(.97,1.03)}}
+@keyframes mm-shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes mm-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03,.97)}}
+@keyframes mm-blinkk{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes mm-drop{0%{transform:translateY(0);opacity:1}100%{transform:translateY(16px);opacity:0}}
+@keyframes mm-tilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg)}60%{transform:rotate(3deg)}}
+@keyframes mm-lookk{0%,35%,100%{transform:translateX(0)}45%,80%{transform:translateX(5px)}}
+@keyframes mm-tw{0%,100%{transform:scale(.6) rotate(0);opacity:.5}50%{transform:scale(1.15) rotate(25deg);opacity:1}}
+@keyframes mm-wiggle{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-8deg)}93%{transform:rotate(7deg)}97%{transform:rotate(-3deg)}}
+@keyframes mm-z{0%{transform:translate(0,0);opacity:0}30%{opacity:1}100%{transform:translate(14px,-28px);opacity:0}}
+.mm-blink{transform-box:fill-box;transform-origin:center;animation:mm-blinkk 4s infinite}
+.mm-sweat{animation:mm-drop 1.6s ease-in infinite}
+.a-feliz{animation:mm-jump 1.4s ease-in-out infinite}
+.a-contento{animation:mm-bob 3s ease-in-out infinite}
+.a-preocupado{animation:mm-tilt 2.6s ease-in-out infinite;transform-origin:50% 90%}
+.a-dormido{animation:mm-breathe 3.5s ease-in-out infinite}
+.mm-look{animation:mm-lookk 3.2s ease-in-out infinite}
+.mm-twinkle{transform-box:fill-box;transform-origin:center;animation:mm-tw 1.8s ease-in-out infinite}
+.a-contento{animation:mm-bob 3s ease-in-out infinite, mm-wiggle 7s ease-in-out infinite}
+.mm-zz{animation:mm-z 2.4s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.a-feliz,.a-contento,.a-preocupado,.a-dormido,.mm-zz,.mm-sweat,.mm-blink,.mm-look,.mm-twinkle{animation:none}}
+@media (prefers-reduced-motion: reduce){.mm-bar,.mm-barx,.mm-in{animation:none}}
+/*press*/button,a{-webkit-tap-highlight-color:transparent;transition:transform .14s cubic-bezier(.2,.8,.2,1)}button:active,a:active{transform:scale(.96)}@keyframes caret{50%{opacity:0}}.caret{animation:caret 1s steps(1) infinite}@media (prefers-reduced-motion: reduce){button:active,a:active{transform:none}.caret{animation:none}}
+/*focus*/:focus-visible{outline:3px solid #0E8C7A;outline-offset:2px}input:focus-visible{outline-offset:0}
+/*touch*/button:not(.bar),[role=radio],[role=tab],[role=checkbox],a[href][style*="display: flex"],a[href][style*="display: inline-flex"]{min-height:44px}button:not(.bar):not([role=gridcell]){min-width:44px}[role=radiogroup][style*="height:"],[role=tablist][style*="height:"]{height:auto!important}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #EDEDE6; font-family: 'Hanken Grotesk', sans-serif; color: #121212">
+<div class="scroll" style="position: absolute; inset: 0; overflow-y: auto; padding: 54px 20px 120px; box-sizing: border-box">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 52px">
+<h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.8px">Resumen</h1>
+<div style="display: flex; gap: 8px; align-items: center"><a href="V3-Exportar.dc.html" aria-label="Exportar" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></a><a href="V3-Ajustes.dc.html" aria-label="Tu perfil y ajustes" style="width: 44px; height: 44px; flex: 0 0 44px; border-radius: 22px; background: #0C8070; color: #FFFFFF; font-weight: 700; font-size: 17px; text-decoration: none; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35)">D</a></div>
+</div>
+<div style="margin-top: 8px; display: flex; align-items: center; gap: 6px"><button aria-label="Mes anterior" onClick="{{ prevM }}" style="width: 44px; height: 44px; flex: 0 0 44px; border-radius: 22px; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><div role="status" style="flex: 1; min-width: 0; text-align: center"><div style="font-size: 16px; font-weight: 700">{{ monthTitle }}</div><div class="n" style="font-size: 12px; color: #55554E">{{ monthSub }}</div></div><button aria-label="Mes siguiente" aria-disabled="{{ atLatestM }}" onClick="{{ nextM }}" style="{{ nextMStyle }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
+<sc-if value="{{ isNow }}">
+
+<div style="margin-top: 10px; background: #121212; color: #FFFFFF; border-radius: 26px; padding: 16px 16px 14px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div role="tablist" aria-label="Periodo" style="height: 36px; padding: 3px; box-sizing: border-box; border-radius: 18px; background: #2A2A28; display: flex; gap: 2px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2"><button role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
+</div>
+<span style="font-size: 12px; color: #B9B9B1">{{ rangeLabel }}</span>
+</div>
+<div style="margin-top: 12px; font-size: 13px; color: #B9B9B1">Gastado juntos · {{ count }}</div>
+<div class="n" style="font-size: 36px; font-weight: 700; line-height: 1.1">{{ totalShown }}</div>
+<div style="margin-top: 4px; display: flex; gap: 14px; font-size: 12px; color: #D6D6CE">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #0E8C7A"></span>{{ dTotal }}</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #FF8C6E"></span>{{ mTotal }}</span>
+</div>
+<sc-if value="{{ isMonth }}" hint-placeholder-val="{{ true }}">
+<div role="group" aria-label="Gasto por día" style="margin-top: 14px; height: 116px; display: flex; align-items: flex-end; gap: 3px; border-bottom: 1px solid #3A3A37">
+<sc-for list="{{ month }}" as="b" hint-placeholder-count="30"><button class="bar" aria-label="{{ b.aria }}" onClick="{{ b.pick }}" style="{{ b.col }}"><span class="mm-bar" style="{{ b.mStyle }}"></span><span class="mm-bar" style="{{ b.dStyle }}"></span></button></sc-for>
+</div>
+<div class="n" style="margin-top: 6px; display: flex; justify-content: space-between; font-size: 11px; color: #8E8E86"><span>1</span><span>8</span><span>15</span><span>22</span><span>30</span></div>
+</sc-if>
+<sc-if value="{{ isWeek }}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="Gasto por día de la semana" style="margin-top: 14px; height: 116px; display: flex; align-items: flex-end; gap: 10px; border-bottom: 1px solid #3A3A37">
+<sc-for list="{{ week }}" as="b" hint-placeholder-count="7"><button class="bar" aria-label="{{ b.aria }}" onClick="{{ b.pick }}" style="{{ b.col }}"><span class="mm-bar" style="{{ b.mStyle }}"></span><span class="mm-bar" style="{{ b.dStyle }}"></span></button></sc-for>
+</div>
+<div style="margin-top: 6px; display: flex; justify-content: space-between; font-size: 11px; color: #8E8E86; padding: 0 6px"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+</sc-if>
+<div style="margin-top: 10px; display: flex; gap: 6px; align-items: stretch"><button aria-label="Día anterior" onClick="{{ prevDay }}" style="width: 44px; min-height: 44px; flex: 0 0 44px; border-radius: 14px; border: 0; background: #2A2A28; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><a href="V3-Movimientos.dc.html" class="mm-in" style="flex: 1; min-width: 0; min-height: 44px; border-radius: 14px; background: #2A2A28; padding: 8px 12px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #FFFFFF; text-decoration: none">
+<span style="font-size: 13px; color: #D6D6CE">{{ selTitle }}</span><span class="n" style="font-size: 15px; font-weight: 700; white-space: nowrap">{{ selAmount }}</span>
+</a><button aria-label="Día siguiente" onClick="{{ nextDay }}" style="width: 44px; min-height: 44px; flex: 0 0 44px; border-radius: 14px; border: 0; background: #2A2A28; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
+</div>
+
+<div style="margin-top: 12px; background: #FFFFFF; border-radius: 22px; padding: 12px 14px; display: flex; align-items: center; gap: 12px">
+<svg class="a-preocupado" width="48" height="48" viewBox="0 0 200 200" role="img" aria-label="Miti atento" style="overflow: visible"><path d="M97 8A92 92 0 0 0 97 192C107 140 87 60 97 8Z" fill="#0E8C7A"/><path d="M103 8C93 60 113 140 103 192A92 92 0 0 0 103 8Z" fill="#FF8C6E"/><path d="M36 66Q44 44 62 30" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/><path d="M58 76Q72 66 86 74M114 74Q128 66 142 76" fill="none" stroke="#1A2238" stroke-width="6" stroke-linecap="round"/><g class="mm-look"><ellipse cx="73" cy="100" rx="11" ry="14" fill="#1A2238"/><circle cx="77" cy="94" r="4" fill="#FFFFFF"/><ellipse cx="127" cy="100" rx="11" ry="14" fill="#1A2238"/><circle cx="131" cy="94" r="4" fill="#FFFFFF"/></g><path d="M86 132Q100 142 114 132" fill="none" stroke="#1A2238" stroke-width="6.5" stroke-linecap="round"/><circle cx="50" cy="126" r="13" fill="#FFB8A6" opacity="0.6"/><circle cx="150" cy="126" r="13" fill="#FFE3DA" opacity="0.85"/><path class="mm-twinkle" d="M166 30l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#F3C64B"/></svg>
+<div style="flex: 1 1 auto"><div style="font-size: 14px; font-weight: 700">Súper llegó al 93 % de su límite</div><div style="margin-top: 2px; font-size: 13px; color: #55554E">186,38 de 200 €. Suban el límite o miren qué se repite.</div></div>
+<a href="V3-Presupuestos.dc.html" aria-label="Ver presupuestos" style="width: 44px; height: 44px; flex: 0 0 44px; border-radius: 22px; background: #121212; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+</div>
+
+<div style="margin-top: 16px; display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 16px; font-weight: 600">En qué se fue</span><a href="V3-Presupuestos.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; font-size: 14px; font-weight: 600; text-underline-offset: 3px">Presupuestos</a></div>
+<div style="margin-top: 8px; background: #FFFFFF; border-radius: 22px; padding: 4px 16px">
+<div style="padding: 12px 0; border-bottom: 1px solid #ECECE5"><div style="display: flex; align-items: center; gap: 8px; font-size: 15px"><span style="width: 10px; height: 10px; border-radius: 5px; background: #2E7D5B"></span><b style="flex: 1 1 auto">Súper</b><span style="font-size: 13px; color: #67675F">73 %</span><span class="n" style="width: 80px; text-align: right; font-weight: 600">186,38 €</span></div><div style="margin-top: 8px; height: 6px; border-radius: 3px; background: #F1F1EB; overflow: hidden"><div class="mm-barx" style="width: 73%; height: 6px; background: #121212"></div></div></div>
+<div style="padding: 12px 0; border-bottom: 1px solid #ECECE5"><div style="display: flex; align-items: center; gap: 8px; font-size: 15px"><span style="width: 10px; height: 10px; border-radius: 5px; background: #B4501F"></span><b style="flex: 1 1 auto">Comida fuera</b><span style="font-size: 13px; color: #67675F">24 %</span><span class="n" style="width: 80px; text-align: right; font-weight: 600">62,00 €</span></div><div style="margin-top: 8px; height: 6px; border-radius: 3px; background: #F1F1EB; overflow: hidden"><div class="mm-barx" style="width: 24%; height: 6px; background: #121212; animation-delay: .1s"></div></div></div>
+<div style="padding: 12px 0"><div style="display: flex; align-items: center; gap: 8px; font-size: 15px"><span style="width: 10px; height: 10px; border-radius: 5px; background: #3E4BA0"></span><b style="flex: 1 1 auto">Casa</b><span style="font-size: 13px; color: #67675F">2 %</span><span class="n" style="width: 80px; text-align: right; font-weight: 600">5,90 €</span></div><div style="margin-top: 8px; height: 6px; border-radius: 3px; background: #F1F1EB; overflow: hidden"><div class="mm-barx" style="width: 2%; height: 6px; background: #121212; animation-delay: .2s"></div></div></div>
+</div>
+<div style="margin-top: 12px; background: #FFFFFF; border-radius: 26px; padding: 16px 16px 14px 20px">
+<div style="font-size: 16px; font-weight: 600">Quién puso qué</div>
+<div style="margin-top: 10px"><div aria-hidden="true" style="height: 10px; display: flex; border-radius: 5px; overflow: hidden"><div style="flex: 0 0 67.3%; background: #0E8C7A"></div><svg width="8" height="10" viewBox="0 0 8 8" preserveAspectRatio="none" style="flex: 0 0 8px; display: block"><path d="M0 0H8V8H0Z" fill="#FF8C6E"/><path d="M0 0H4C2 3 6 5 4 8H0Z" fill="#0E8C7A"/><path d="M4 0C2 3 6 5 4 8" fill="none" stroke="#FFFFFF" stroke-width="1.6"/></svg><div style="flex: 1 1 auto; background: #FF8C6E; box-shadow: inset 0 0 0 1px rgba(18,18,18,.18)"></div></div></div>
+<div style="margin-top: 10px; display: flex; align-items: center; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid #ECECE5">
+<span style="width: 38px; height: 38px; border-radius: 19px; background: #0C8070; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">D</span>
+<span style="flex: 1 1 auto"><span style="display: block; font-size: 13px; color: #67675F">Diego pagó</span><span class="n" style="display: block; font-size: 20px; font-weight: 600">171,19 €</span></span>
+<span style="text-align: right"><span style="display: block; font-size: 12px; color: #67675F">le tocaba 127,15 €</span><span class="n" style="display: inline-block; margin-top: 4px; padding: 4px 10px; border-radius: 12px; background: #121212; color: #FFFFFF; font-size: 13px; font-weight: 600">+44,04</span></span>
+</div>
+<div style="padding-top: 10px; display: flex; align-items: center; gap: 12px">
+<span style="width: 38px; height: 38px; border-radius: 19px; background: #FF8C6E; color: #121212; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">M</span>
+<span style="flex: 1 1 auto"><span style="display: block; font-size: 13px; color: #67675F">Melanie pagó</span><span class="n" style="display: block; font-size: 20px; font-weight: 600">83,09 €</span></span>
+<span style="text-align: right"><span style="display: block; font-size: 12px; color: #67675F">le tocaba 127,13 €</span><span class="n" style="display: inline-block; margin-top: 4px; padding: 4px 10px; border-radius: 12px; background: #ECECE5; color: #121212; font-size: 13px; font-weight: 600">−44,04</span></span>
+</div>
+<div style="margin-top: 12px; padding: 10px 12px; border-radius: 14px; background: #F4F4EF; font-size: 13px; line-height: 18px; color: #3D3D38">La diferencia, <b>44,04 €</b>, es lo que Melanie te debe.</div>
+</div>
+
+<a href="V3-Movimientos.dc.html" style="margin-top: 12px; background: #E0E0D8; border-radius: 26px; padding: 14px 14px 14px 20px; text-decoration: none; display: flex; align-items: center; justify-content: space-between">
+<span><span style="display: block; font-size: 13px; color: #55554E">Gastos personales · no entran en el saldo</span><span class="n" style="display: block; font-size: 20px; font-weight: 600; margin-top: 2px">149,79 €</span></span>
+<span style="width: 36px; height: 36px; border-radius: 18px; background: #121212; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+</a>
+</sc-if>
+<sc-if value="{{ isPast }}"><div class="rise" style="margin-top: 40px; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 20px"><span class="a-dormido" style="display: inline-flex"><svg class="" width="104" height="104" viewBox="0 0 200 200" role="img" aria-label="Miti dormido" style="overflow: visible"><path d="M97 8A92 92 0 0 0 97 192C107 140 87 60 97 8Z" fill="#0E8C7A"/><path d="M103 8C93 60 113 140 103 192A92 92 0 0 0 103 8Z" fill="#FF8C6E"/><path d="M36 66Q44 44 62 30" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/><path d="M60 102Q72 110 84 102M116 102Q128 110 140 102" fill="none" stroke="#1A2238" stroke-width="6" stroke-linecap="round"/><ellipse cx="100" cy="138" rx="8" ry="6" fill="#1A2238"/></svg></span><div style="margin-top: 12px; font-size: 18px; font-weight: 700">Sin gastos compartidos en octubre</div><div style="margin-top: 4px; font-size: 14px; line-height: 1.45; color: #55554E">Usa las flechas para ver otro mes.</div><button onClick="{{ nextM }}" style="margin-top: 14px; min-height: 44px; padding: 0 18px; border-radius: 22px; border: 0; background: #121212; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 700">Volver a noviembre</button></div></sc-if>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 130px; pointer-events: none; background: linear-gradient(to bottom, rgba(237,237,230,0), #EDEDE6 62%)"></div><nav aria-label="Principal" style="position: absolute; left: 20px; right: 20px; bottom: 30px; height: 64px; border-radius: 32px; background: #121212; display: flex; align-items: center; justify-content: space-around; padding: 0 6px"><a href="V3-Inicio.dc.html" aria-label="Inicio" style="position: relative; width: 48px; height: 48px; border-radius: 24px; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8E8E86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a><a href="V3-Movimientos.dc.html" aria-label="Movimientos" style="position: relative; width: 48px; height: 48px; border-radius: 24px; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8E8E86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></a><span aria-hidden="true" style="width: 64px; flex: 0 0 64px"></span><a href="V3-Metas.dc.html" aria-label="Metas" style="position: relative; width: 48px; height: 48px; border-radius: 24px; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8E8E86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></a><a href="V3-Resumen.dc.html" aria-label="Resumen" aria-current="page" style="position: relative; width: 48px; height: 48px; border-radius: 24px; background: #2A2A28; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16V9M12 16V4M17 16v-5"/></svg></a></nav>
+<a href="V3-Nuevo.dc.html" aria-label="Agregar gasto" style="position: absolute; left: 50%; bottom: 48px; margin-left: -30px; width: 60px; height: 60px; border-radius: 30px; background: #121212; box-shadow: 0 0 0 5px #EDEDE6, 0 10px 22px rgba(18,18,18,.28); display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { period: "month", sel: 14, t: 1, m: 0 }; }
+
+  countUp() {
+    if (this.raf) cancelAnimationFrame(this.raf);
+    const start = performance.now();
+    const step = (now) => { const t = Math.min(1, (now - start) / 900); this.setState({ t: t }); if (t < 1) this.raf = requestAnimationFrame(step); };
+    this.raf = requestAnimationFrame(step);
+  }
+  componentDidMount() { this.countUp(); }
+  componentWillUnmount() { if (this.raf) cancelAnimationFrame(this.raf); }
+
+  renderVals() {
+const D_DAYS = { 2: 50.30, 9: 42.10, 14: 28.50, 21: 26.79, 27: 23.50 };
+const M_DAYS = { 7: 22.30, 12: 15.80, 19: 26.18, 25: 12.91, 26: 5.90 };
+const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+const DIAS_LARGO = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+const fmt = (v) => v.toFixed(2).replace('.', ',');
+
+    const period = this.state.period;
+    const days = period === 'month' ? Array.from({ length: 30 }, (_, i) => i + 1) : [24, 25, 26, 27, 28, 29, 30];
+    const max = period === 'month' ? 52 : 30;
+    const sel = days.indexOf(this.state.sel) >= 0 ? this.state.sel : null;
+    const label = (day) => DIAS[new Date(2026, 10, day).getDay()] + ' ' + day + ' nov';
+    const bars = days.map((day, i) => {
+      const d = D_DAYS[day] || 0, m = M_DAYS[day] || 0;
+      const delay = (i * (period === 'month' ? 0.02 : 0.06)).toFixed(2) + 's';
+      const r = period === 'month' ? '2px' : '6px';
+      return {
+        aria: label(day) + ': ' + fmt(d + m) + ' euros',
+        col: { flex: '1 1 0', height: '116px', padding: 0, border: 0, background: 'transparent', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', opacity: sel === null || sel === day ? 1 : 0.35 },
+        dStyle: { display: 'block', height: (d / max * 112) + 'px', background: '#0E8C7A', borderRadius: m ? '0' : r + ' ' + r + ' 0 0', animationDelay: delay },
+        mStyle: { display: 'block', height: (m / max * 112) + 'px', background: '#FF8C6E', borderRadius: r + ' ' + r + ' 0 0', animationDelay: delay },
+        pick: () => this.setState({ sel: day }),
+      };
+    });
+    const sum = (o) => days.reduce((a, day) => a + (o[day] || 0), 0);
+    const dT = sum(D_DAYS), mT = sum(M_DAYS);
+    const n = days.filter((d) => D_DAYS[d] || M_DAYS[d]).length;
+    const ease = 1 - Math.pow(1 - this.state.t, 3);
+    let selTitle = 'Toca una barra para ver el día', selAmount = '';
+    if (sel !== null) {
+      const d = D_DAYS[sel] || 0, m = M_DAYS[sel] || 0;
+      selTitle = label(sel) + (d && !m ? ' · pagó Diego' : m && !d ? ' · pagó Melanie' : d && m ? ' · pagaron los dos' : ' · sin gastos') + '  ›';
+      selAmount = fmt(d + m) + ' €';
+    }
+    const tab = (id, text) => ({ label: text, on: period === id ? 'true' : 'false',
+      style: { height: '30px', padding: '0 14px', borderRadius: '15px', border: 0, fontFamily: 'inherit', fontSize: '13px', fontWeight: 600, background: period === id ? '#FFFFFF' : 'transparent', color: period === id ? '#121212' : '#D6D6CE' },
+      pick: () => { this.setState({ period: id, sel: id === 'week' ? 27 : 14 }); this.countUp(); } });
+    return { isNow: this.state.m === 0, isPast: this.state.m !== 0, monthTitle: this.state.m === 0 ? 'Noviembre · quedan 4 días' : 'Octubre 2026', monthSub: this.state.m === 0 ? '10 gastos compartidos · 254,28 €' : 'Mes cerrado', atLatestM: this.state.m === 0 ? 'true' : 'false', prevM: () => this.setState({ m: -1 }), nextM: () => { if (this.state.m < 0) { this.setState({ m: 0 }); this.countUp(); } }, nextMStyle: { width: '44px', height: '44px', flex: '0 0 44px', borderRadius: '22px', border: 0, background: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: this.state.m === 0 ? 0.35 : 1 }, tabs: [tab('week', 'Semana'), tab('month', 'Mes')], rangeLabel: period === 'month' ? 'noviembre 2026' : '24 – 30 nov',
+      isMonth: period === 'month', isWeek: period === 'week', month: period === 'month' ? bars : [], week: period === 'week' ? bars : [],
+      count: n + (n === 1 ? ' gasto' : ' gastos'), totalShown: fmt((dT + mT) * ease) + ' €', dTotal: 'Diego ' + fmt(dT) + ' €', mTotal: 'Melanie ' + fmt(mT) + ' €',
+      prevDay: () => { const k = days.indexOf(sel); this.setState({ sel: days[Math.max(0, (k < 0 ? days.length : k) - 1)] }); },
+      nextDay: () => { const k = days.indexOf(sel); this.setState({ sel: days[Math.min(days.length - 1, k + 1)] }); },
+      selTitle: selTitle, selAmount: selAmount };
+  }
+}
+</script>
+</body>
+</html>

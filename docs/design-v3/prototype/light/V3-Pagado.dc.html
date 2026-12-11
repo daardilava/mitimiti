@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pago registrado</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#121212}
+.n{font-variant-numeric:tabular-nums;letter-spacing:-0.04em}
+@keyframes mm-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes mm-jump{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-14px) scale(1.04,.96)}60%{transform:translateY(0) scale(.97,1.03)}}
+@keyframes mm-shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes mm-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03,.97)}}
+@keyframes mm-blinkk{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes mm-drop{0%{transform:translateY(0);opacity:1}100%{transform:translateY(16px);opacity:0}}
+@keyframes mm-tilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg)}60%{transform:rotate(3deg)}}
+@keyframes mm-lookk{0%,35%,100%{transform:translateX(0)}45%,80%{transform:translateX(5px)}}
+@keyframes mm-tw{0%,100%{transform:scale(.6) rotate(0);opacity:.5}50%{transform:scale(1.15) rotate(25deg);opacity:1}}
+@keyframes mm-wiggle{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-8deg)}93%{transform:rotate(7deg)}97%{transform:rotate(-3deg)}}
+@keyframes mm-z{0%{transform:translate(0,0);opacity:0}30%{opacity:1}100%{transform:translate(14px,-28px);opacity:0}}
+.mm-blink{transform-box:fill-box;transform-origin:center;animation:mm-blinkk 4s infinite}
+.mm-sweat{animation:mm-drop 1.6s ease-in infinite}
+.a-feliz{animation:mm-jump 1.4s ease-in-out infinite}
+.a-contento{animation:mm-bob 3s ease-in-out infinite}
+.a-preocupado{animation:mm-tilt 2.6s ease-in-out infinite;transform-origin:50% 90%}
+.a-dormido{animation:mm-breathe 3.5s ease-in-out infinite}
+.mm-look{animation:mm-lookk 3.2s ease-in-out infinite}
+.mm-twinkle{transform-box:fill-box;transform-origin:center;animation:mm-tw 1.8s ease-in-out infinite}
+.a-contento{animation:mm-bob 3s ease-in-out infinite, mm-wiggle 7s ease-in-out infinite}
+.mm-zz{animation:mm-z 2.4s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.a-feliz,.a-contento,.a-preocupado,.a-dormido,.mm-zz,.mm-sweat,.mm-blink,.mm-look,.mm-twinkle{animation:none}}
+.scroll::-webkit-scrollbar{display:none}.scroll{scrollbar-width:none}
+@keyframes cf-fall{0%{transform:translateY(-40px) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(760px) rotate(540deg);opacity:0}}
+.cf{position:absolute;top:0;width:8px;height:12px;border-radius:2px;animation:cf-fall 3.2s linear infinite;pointer-events:none}
+@keyframes in-l{0%{transform:translateX(-46px);opacity:0}60%{opacity:1}100%{transform:translateX(0)}}
+@keyframes in-r{0%{transform:translateX(46px);opacity:0}60%{opacity:1}100%{transform:translateX(0)}}
+@keyframes fade-in{0%,55%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1)}}
+@keyframes rise{0%{transform:translateY(14px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(255,140,110,.55)}100%{box-shadow:0 0 0 14px rgba(255,140,110,0)}}
+.in-l{animation:in-l .9s cubic-bezier(.2,.8,.2,1) both}.in-r{animation:in-r .9s cubic-bezier(.2,.8,.2,1) both}
+.face-in{transform-box:fill-box;transform-origin:center;animation:fade-in 1.3s ease-out both}
+.pop{animation:pop .5s cubic-bezier(.2,.8,.2,1) both}.rise{animation:rise .5s ease-out both}
+.ring{animation:pulse-ring 1.6s ease-out infinite}
+.wait-dash{animation:dash 1.8s linear infinite}@keyframes dash{to{stroke-dashoffset:-38}}
+/*focus*/:focus-visible{outline:3px solid #0E8C7A;outline-offset:2px}input:focus-visible{outline-offset:0}/*press*/button,a{-webkit-tap-highlight-color:transparent;transition:transform .14s cubic-bezier(.2,.8,.2,1)}button:active,a:active{transform:scale(.96)}@keyframes caret{50%{opacity:0}}.caret{animation:caret 1s steps(1) infinite}@media (prefers-reduced-motion: reduce){button:active,a:active{transform:none}.caret{animation:none}}
+@media (prefers-reduced-motion: reduce){.cf{display:none}.in-l,.in-r,.face-in,.pop,.rise,.ring,.wait-dash{animation:none}}
+
+/*touch*/button:not(.bar),[role=radio],[role=tab],[role=checkbox],a[href][style*="display: flex"],a[href][style*="display: inline-flex"]{min-height:44px}button:not(.bar):not([role=gridcell]){min-width:44px}[role=radiogroup][style*="height:"],[role=tablist][style*="height:"]{height:auto!important}
+</style>
+</helmet>
+<div style="width: 100vw; max-width: 100%; height: 100vh; min-height: 640px; position: relative; overflow: hidden; background: #EDEDE6; font-family: 'Hanken Grotesk', sans-serif; color: #121212">
+<div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none"><span class="cf" style="left: 12%; background: #FF8C6E; animation-delay: 1.35s; animation-duration: 3.37s; transform: rotate(17deg)"></span><span class="cf" style="left: 57%; background: #7FC8B8; animation-delay: 0.84s; animation-duration: 3.18s; transform: rotate(45deg)"></span><span class="cf" style="left: 89%; background: #121212; animation-delay: 2.87s; animation-duration: 2.81s; transform: rotate(22deg)"></span><span class="cf" style="left: 21%; background: #FF8C6E; animation-delay: 1.98s; animation-duration: 2.62s; transform: rotate(75deg)"></span><span class="cf" style="left: 25%; background: #F3C64B; animation-delay: 0.85s; animation-duration: 2.80s; transform: rotate(68deg)"></span><span class="cf" style="left: 49%; background: #7FC8B8; animation-delay: 1.70s; animation-duration: 3.93s; transform: rotate(88deg)"></span><span class="cf" style="left: 67%; background: #7FC8B8; animation-delay: 1.96s; animation-duration: 3.64s; transform: rotate(58deg)"></span><span class="cf" style="left: 89%; background: #7FC8B8; animation-delay: 1.18s; animation-duration: 3.16s; transform: rotate(13deg)"></span><span class="cf" style="left: 63%; background: #121212; animation-delay: 0.19s; animation-duration: 2.69s; transform: rotate(26deg)"></span><span class="cf" style="left: 58%; background: #FF8C6E; animation-delay: 0.33s; animation-duration: 3.44s; transform: rotate(13deg)"></span><span class="cf" style="left: 2%; background: #7FC8B8; animation-delay: 0.45s; animation-duration: 2.74s; transform: rotate(46deg)"></span><span class="cf" style="left: 80%; background: #0E8C7A; animation-delay: 0.21s; animation-duration: 2.89s; transform: rotate(48deg)"></span><span class="cf" style="left: 21%; background: #F3C64B; animation-delay: 2.87s; animation-duration: 3.44s; transform: rotate(60deg)"></span><span class="cf" style="left: 17%; background: #0E8C7A; animation-delay: 2.55s; animation-duration: 3.99s; transform: rotate(59deg)"></span><span class="cf" style="left: 63%; background: #121212; animation-delay: 0.94s; animation-duration: 2.80s; transform: rotate(43deg)"></span><span class="cf" style="left: 96%; background: #F3C64B; animation-delay: 1.44s; animation-duration: 3.57s; transform: rotate(66deg)"></span><span class="cf" style="left: 4%; background: #FF8C6E; animation-delay: 2.85s; animation-duration: 3.34s; transform: rotate(18deg)"></span><span class="cf" style="left: 90%; background: #7FC8B8; animation-delay: 2.74s; animation-duration: 3.66s; transform: rotate(38deg)"></span><span class="cf" style="left: 84%; background: #0E8C7A; animation-delay: 2.09s; animation-duration: 2.97s; transform: rotate(46deg)"></span><span class="cf" style="left: 23%; background: #F3C64B; animation-delay: 2.32s; animation-duration: 3.35s; transform: rotate(64deg)"></span><span class="cf" style="left: 44%; background: #FF8C6E; animation-delay: 1.84s; animation-duration: 3.70s; transform: rotate(24deg)"></span><span class="cf" style="left: 32%; background: #121212; animation-delay: 2.22s; animation-duration: 2.92s; transform: rotate(66deg)"></span></div><div class="scroll" style="height: 100%; overflow-y: auto; box-sizing: border-box; padding: 54px 20px 200px">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 20px">
+<span class="pop a-feliz" style="display: inline-flex"><svg class="" width="140" height="140" viewBox="0 0 200 200" role="img" aria-label="Miti feliz" style="overflow: visible"><path d="M97 8A92 92 0 0 0 97 192C107 140 87 60 97 8Z" fill="#0E8C7A"/><path d="M103 8C93 60 113 140 103 192A92 92 0 0 0 103 8Z" fill="#FF8C6E"/><path d="M36 66Q44 44 62 30" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/><path d="M58 98Q72 84 86 98" fill="none" stroke="#1A2238" stroke-width="8" stroke-linecap="round"/><path d="M114 98Q128 84 142 98" fill="none" stroke="#1A2238" stroke-width="8" stroke-linecap="round"/><path d="M74 124Q100 158 126 124Z" fill="#1A2238"/><circle cx="50" cy="126" r="13" fill="#FFB8A6" opacity="0.6"/><circle cx="150" cy="126" r="13" fill="#FFE3DA" opacity="0.85"/></svg></span>
+<h1 class="rise" style="margin: 20px 0 0; font-size: 32px; letter-spacing: -0.03em; font-weight: 700">¡Están a mano!</h1>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 1.45; color: #55554E">Melanie le pagó 44,04 € a Diego por transferencia.</p>
+</div>
+<div style="margin-top: 18px; background: #FFFFFF; border-radius: 22px; padding: 16px">
+<div style="font-size: 13px; color: #55554E">Saldo actual</div>
+<div style="margin-top: 2px; display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 20px; font-weight: 700">Nadie le debe a nadie</span><span class="n" style="font-size: 20px; font-weight: 700">0,00 €</span></div>
+<div aria-hidden="true" style="margin-top: 10px; height: 8px; border-radius: 4px; overflow: hidden; display: flex"><span style="width: 50%; background: #0E8C7A"></span><span style="width: 50%; background: #FF8C6E; box-shadow: inset 0 0 0 1px rgba(18,18,18,.18)"></span></div>
+</div>
+<a href="V3-Racha.dc.html" class="rise" style="margin-top: 10px; background: #121212; color: #FFFFFF; border-radius: 22px; padding: 14px 14px 14px 16px; display: flex; gap: 12px; align-items: center; text-decoration: none"><span class="pop" style="width: 44px; height: 44px; flex: 0 0 44px; border-radius: 22px; background: linear-gradient(140deg, #FFF1BF, #F3C64B 45%, #D49A16); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A3B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/></svg></span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 700">¡Ganaron un escudo!</span><span style="display: block; margin-top: 2px; font-size: 13px; color: #CFCFC7">Cuida su racha de pareja de 6 semanas si alguna se les pasa.</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#CFCFC7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+<div style="margin-top: 12px; text-align: center"><button onClick="{{ ask }}" style="min-height: 44px; border: 0; background: transparent; font-family: inherit; font-size: 14px; font-weight: 600; color: #3D3D38; text-decoration: underline; text-underline-offset: 3px">Deshacer este pago</button></div>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 170px; pointer-events: none; background: linear-gradient(to bottom, rgba(237,237,230,0), #EDEDE6 45%)"></div><div style="position: absolute; left: 20px; right: 20px; bottom: 34px; display: flex; flex-direction: column; gap: 10px"><a href="V3-AMano.dc.html" style="width: 100%; min-height: 56px; border-radius: 28px; border: 0; background: #121212; color: #FFFFFF; font-family: inherit; font-weight: 700; font-size: 16px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; padding: 0 20px; ">Volver al inicio</a><a href="V3-Movimientos.dc.html" style="width: 100%; min-height: 52px; border-radius: 26px; border: 0; background: #FFFFFF; color: #121212; font-family: inherit; font-weight: 600; font-size: 15px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; padding: 0 16px; ">Ver movimientos</a></div>
+<sc-if value="{{ confirm }}">
+<div onClick="{{ cancel }}" style="position: absolute; inset: 0; background: rgba(18,18,18,.45)"></div>
+<div role="alertdialog" aria-label="¿Deshacer este pago?" class="rise" style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; color: #121212; border-radius: 26px 26px 0 0; padding: 10px 20px 34px">
+<div aria-hidden="true" style="width: 36px; height: 5px; border-radius: 3px; background: #D9D9D3; margin: 0 auto 16px"></div>
+<div style="font-size: 19px; font-weight: 700">¿Deshacer este pago?</div>
+<div style="margin-top: 4px; font-size: 14px; line-height: 1.45; color: #55554E">Melanie le pagó a Diego · 44,04 €. Sale del historial y el saldo vuelve a como estaba antes del pago.</div>
+<a href="V3-Inicio.dc.html" style="margin-top: 18px; min-height: 54px; border-radius: 27px; background: #121212; color: #FFFFFF; font-weight: 700; font-size: 16px; text-decoration: none; display: flex; align-items: center; justify-content: center">Deshacer pago</a>
+<button onClick="{{ cancel }}" style="margin-top: 8px; width: 100%; min-height: 52px; border-radius: 26px; border: 0; background: #F1F1EB; font-family: inherit; font-size: 15px; font-weight: 600; color: #121212">Cancelar</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { confirm: false }; }
+renderVals() { return { confirm: this.state.confirm, ask: () => this.setState({ confirm: true }), cancel: () => this.setState({ confirm: false }) }; }
+}
+</script>
+</body>
+</html>

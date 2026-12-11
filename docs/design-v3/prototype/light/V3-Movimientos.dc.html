@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Movimientos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#121212}
+.n{font-variant-numeric:tabular-nums;letter-spacing:-0.04em}
+@keyframes mm-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes mm-jump{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-14px) scale(1.04,.96)}60%{transform:translateY(0) scale(.97,1.03)}}
+@keyframes mm-shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes mm-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03,.97)}}
+@keyframes mm-blinkk{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes mm-drop{0%{transform:translateY(0);opacity:1}100%{transform:translateY(16px);opacity:0}}
+@keyframes mm-tilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg)}60%{transform:rotate(3deg)}}
+@keyframes mm-lookk{0%,35%,100%{transform:translateX(0)}45%,80%{transform:translateX(5px)}}
+@keyframes mm-tw{0%,100%{transform:scale(.6) rotate(0);opacity:.5}50%{transform:scale(1.15) rotate(25deg);opacity:1}}
+@keyframes mm-wiggle{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-8deg)}93%{transform:rotate(7deg)}97%{transform:rotate(-3deg)}}
+@keyframes mm-z{0%{transform:translate(0,0);opacity:0}30%{opacity:1}100%{transform:translate(14px,-28px);opacity:0}}
+.mm-blink{transform-box:fill-box;transform-origin:center;animation:mm-blinkk 4s infinite}
+.mm-sweat{animation:mm-drop 1.6s ease-in infinite}
+.a-feliz{animation:mm-jump 1.4s ease-in-out infinite}
+.a-contento{animation:mm-bob 3s ease-in-out infinite}
+.a-preocupado{animation:mm-tilt 2.6s ease-in-out infinite;transform-origin:50% 90%}
+.a-dormido{animation:mm-breathe 3.5s ease-in-out infinite}
+.mm-look{animation:mm-lookk 3.2s ease-in-out infinite}
+.mm-twinkle{transform-box:fill-box;transform-origin:center;animation:mm-tw 1.8s ease-in-out infinite}
+.a-contento{animation:mm-bob 3s ease-in-out infinite, mm-wiggle 7s ease-in-out infinite}
+.mm-zz{animation:mm-z 2.4s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.a-feliz,.a-contento,.a-preocupado,.a-dormido,.mm-zz,.mm-sweat,.mm-blink,.mm-look,.mm-twinkle{animation:none}}
+.scroll::-webkit-scrollbar{display:none}.scroll{scrollbar-width:none}
+@keyframes cf-fall{0%{transform:translateY(-40px) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(760px) rotate(540deg);opacity:0}}
+.cf{position:absolute;top:0;width:8px;height:12px;border-radius:2px;animation:cf-fall 3.2s linear infinite;pointer-events:none}
+@keyframes in-l{0%{transform:translateX(-46px);opacity:0}60%{opacity:1}100%{transform:translateX(0)}}
+@keyframes in-r{0%{transform:translateX(46px);opacity:0}60%{opacity:1}100%{transform:translateX(0)}}
+@keyframes fade-in{0%,55%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1)}}
+@keyframes rise{0%{transform:translateY(14px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(255,140,110,.55)}100%{box-shadow:0 0 0 14px rgba(255,140,110,0)}}
+.in-l{animation:in-l .9s cubic-bezier(.2,.8,.2,1) both}.in-r{animation:in-r .9s cubic-bezier(.2,.8,.2,1) both}
+.face-in{transform-box:fill-box;transform-origin:center;animation:fade-in 1.3s ease-out both}
+.pop{animation:pop .5s cubic-bezier(.2,.8,.2,1) both}.rise{animation:rise .5s ease-out both}
+.ring{animation:pulse-ring 1.6s ease-out infinite}
+.wait-dash{animation:dash 1.8s linear infinite}@keyframes dash{to{stroke-dashoffset:-38}}
+/*focus*/:focus-visible{outline:3px solid #0E8C7A;outline-offset:2px}input:focus-visible{outline-offset:0}/*press*/button,a{-webkit-tap-highlight-color:transparent;transition:transform .14s cubic-bezier(.2,.8,.2,1)}button:active,a:active{transform:scale(.96)}@keyframes caret{50%{opacity:0}}.caret{animation:caret 1s steps(1) infinite}@media (prefers-reduced-motion: reduce){button:active,a:active{transform:none}.caret{animation:none}}
+@media (prefers-reduced-motion: reduce){.cf{display:none}.in-l,.in-r,.face-in,.pop,.rise,.ring,.wait-dash{animation:none}}
+
+/*touch*/button:not(.bar),[role=radio],[role=tab],[role=checkbox],a[href][style*="display: flex"],a[href][style*="display: inline-flex"]{min-height:44px}button:not(.bar):not([role=gridcell]){min-width:44px}[role=radiogroup][style*="height:"],[role=tablist][style*="height:"]{height:auto!important}
+</style>
+</helmet>
+<div style="width: 100vw; max-width: 100%; height: 100vh; min-height: 640px; position: relative; overflow: hidden; background: #EDEDE6; font-family: 'Hanken Grotesk', sans-serif; color: #121212">
+<div style="height: 100%; display: flex; flex-direction: column"><div style="flex: 0 0 auto; padding: 54px 20px 0; background: #EDEDE6; position: relative; z-index: 2">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 52px">
+<h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.8px">Movimientos</h1>
+<div style="display: flex; gap: 8px"><button aria-label="Buscar movimientos" aria-expanded="{{ searchOpen }}" onClick="{{ toggleSearch }}" style="{{ searchBtn }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><a href="V3-Ajustes.dc.html" aria-label="Tu perfil y ajustes" style="width: 44px; height: 44px; flex: 0 0 44px; border-radius: 22px; background: #0C8070; color: #FFFFFF; font-weight: 700; font-size: 17px; text-decoration: none; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35)">D</a></div>
+</div>
+<sc-if value="{{ search }}"><div class="rise" style="margin-top: 8px">
+<div style="height: 48px; border-radius: 24px; background: #FFFFFF; display: flex; align-items: center; gap: 8px; padding: 0 6px 0 16px; box-shadow: inset 0 0 0 2px #121212"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67675F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Buscar movimientos</label>
+<input id="q" type="search" value="{{ q }}" placeholder="Buscar por descripción o categoría" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font-family: inherit; font-size: 16px; color: #121212">
+<sc-if value="{{ hasQ }}"><button aria-label="Borrar búsqueda" onClick="{{ clearQ }}" style="width: 36px; height: 36px; border-radius: 18px; border: 0; background: #F1F1EB; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></sc-if></div>
+<div class="scroll" style="margin: 8px -20px 0; padding: 0 20px; display: flex; gap: 6px; overflow-x: auto"><span style="flex: 0 0 auto; align-self: center; font-size: 12px; color: #55554E">Prueba:</span><sc-for list="{{ sugg }}" as="g" hint-placeholder-count="4"><button onClick="{{ g.pick }}" style="flex: 0 0 auto; height: 34px; padding: 0 12px; border-radius: 17px; border: 0; background: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 600; color: #121212">{{ g.label }}</button></sc-for></div>
+</div></sc-if>
+<div role="radiogroup" aria-label="Ver por" style="margin-top: 10px; position: relative; height: 52px; border-radius: 26px; background: #E0E0D8; padding: 4px; box-sizing: border-box; display: flex">
+<span aria-hidden="true" style="{{ slider }}"></span>
+<sc-for list="{{ periods }}" as="p" hint-placeholder-count="4"><button role="radio" aria-checked="{{ p.on }}" onClick="{{ p.pick }}" style="{{ p.style }}">{{ p.label }}</button></sc-for>
+</div>
+<div style="margin-top: 8px; display: flex; align-items: center; gap: 6px">
+<button aria-label="Anterior" onClick="{{ prev }}" style="width: 44px; height: 44px; flex: 0 0 44px; border-radius: 22px; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+<button aria-label="{{ titleAria }}" aria-haspopup="dialog" onClick="{{ openCal }}" style="flex: 1; min-width: 0; min-height: 44px; border: 0; background: transparent; font-family: inherit; color: #121212; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0"><span style="display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 700">{{ title }}<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#55554E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="n" style="font-size: 12px; color: #55554E">{{ subtitle }}</span></button>
+<button aria-label="Siguiente" aria-disabled="{{ atLatest }}" onClick="{{ next }}" style="{{ nextStyle }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+</div>
+<sc-if value="{{ showChart }}"><div role="group" aria-label="Gasto compartido por día" style="margin-top: 8px; height: 46px; display: flex; align-items: flex-end; gap: 2px; padding: 0 2px">
+<sc-for list="{{ bars }}" as="b" hint-placeholder-count="30"><button class="bar" aria-label="{{ b.aria }}" onClick="{{ b.pick }}" style="{{ b.wrap }}"><span style="{{ b.m }}"></span><span style="{{ b.d }}"></span></button></sc-for>
+</div></sc-if>
+<div class="scroll" role="radiogroup" aria-label="Filtro" style="margin: 10px -20px 0; padding: 0 20px 10px; display: flex; gap: 6px; overflow-x: auto">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="4"><button role="radio" aria-checked="{{ f.on }}" onClick="{{ f.pick }}" style="{{ f.style }}">{{ f.label }}</button></sc-for>
+</div>
+</div>
+<div class="scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 20px 130px">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+<div class="rise" style="margin-top: 12px; display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: #55554E"><span>{{ g.title }}</span><span class="n">{{ g.total }}</span></div>
+<div style="margin-top: 6px; background: #FFFFFF; border-radius: 22px; padding: 0 14px; box-shadow: 0 1px 2px rgba(18,18,18,.04)">
+<sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="2">
+<a href="{{ r.href }}" aria-label="{{ r.aria }}" style="{{ r.rowStyle }}">
+<span style="{{ r.dotStyle }}">{{ r.who }}</span>
+<span style="flex: 1 1 auto; min-width: 0"><span style="display: block; font-weight: 600; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ r.name }}</span><span style="{{ r.subStyle }}">{{ r.sub }}</span></span>
+<span class="n" style="font-weight: 700; font-size: 15px; white-space: nowrap">{{ r.amount }}</span>
+</a>
+</sc-for>
+</div>
+</sc-for>
+<sc-if value="{{ empty }}"><div class="rise" style="margin-top: 28px; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 20px">
+<span class="a-dormido" style="display: inline-flex"><svg class="" width="96" height="96" viewBox="0 0 200 200" role="img" aria-label="Miti dormido" style="overflow: visible"><path d="M97 8A92 92 0 0 0 97 192C107 140 87 60 97 8Z" fill="#0E8C7A"/><path d="M103 8C93 60 113 140 103 192A92 92 0 0 0 103 8Z" fill="#FF8C6E"/><path d="M36 66Q44 44 62 30" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/><path d="M60 102Q72 110 84 102M116 102Q128 110 140 102" fill="none" stroke="#1A2238" stroke-width="6" stroke-linecap="round"/><ellipse cx="100" cy="138" rx="8" ry="6" fill="#1A2238"/></svg></span>
+<div style="margin-top: 12px; font-size: 18px; font-weight: 700">{{ emptyTitle }}</div>
+<div style="margin-top: 4px; font-size: 14px; line-height: 1.45; color: #55554E">{{ emptyText }}</div>
+<sc-if value="{{ narrowed }}"><button onClick="{{ resetAll }}" style="margin-top: 14px; min-height: 44px; padding: 0 18px; border-radius: 22px; border: 0; background: #121212; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 700">Ver todo</button></sc-if>
+</div></sc-if>
+</div></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 130px; pointer-events: none; background: linear-gradient(to bottom, rgba(237,237,230,0), #EDEDE6 45%)"></div><nav aria-label="Principal" style="position: absolute; left: 20px; right: 20px; bottom: 30px; height: 64px; border-radius: 32px; background: #121212; display: flex; align-items: center; justify-content: space-around; padding: 0 6px"><a href="V3-Inicio.dc.html" aria-label="Inicio" style="position: relative; width: 48px; height: 48px; border-radius: 24px; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8E8E86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a><a href="V3-Movimientos.dc.html" aria-label="Movimientos" aria-current="page" style="position: relative; width: 48px; height: 48px; border-radius: 24px; background: #2A2A28; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></a><span aria-hidden="true" style="width: 64px; flex: 0 0 64px"></span><a href="V3-Metas.dc.html" aria-label="Metas" style="position: relative; width: 48px; height: 48px; border-radius: 24px; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8E8E86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></a><a href="V3-Resumen.dc.html" aria-label="Resumen" style="position: relative; width: 48px; height: 48px; border-radius: 24px; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8E8E86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16V9M12 16V4M17 16v-5"/></svg></a></nav>
+<a href="V3-Nuevo.dc.html" aria-label="Agregar gasto" style="position: absolute; left: 50%; bottom: 48px; margin-left: -30px; width: 60px; height: 60px; border-radius: 30px; background: #121212; box-shadow: 0 0 0 5px #EDEDE6, 0 10px 22px rgba(18,18,18,.28); display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+<sc-if value="{{ cal }}">
+<div onClick="{{ closeCal }}" style="position: absolute; inset: 0; background: rgba(18,18,18,.45); z-index: 5"></div>
+<div role="dialog" aria-label="{{ calTitle }}" class="rise" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; background: #FFFFFF; color: #121212; border-radius: 26px 26px 0 0; padding: 10px 18px 30px; box-shadow: 0 -12px 40px rgba(18,18,18,.18)">
+<div aria-hidden="true" style="width: 36px; height: 5px; border-radius: 3px; background: #D9D9D3; margin: 0 auto 12px"></div>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 18px; font-weight: 700">{{ calTitle }}</span><button onClick="{{ goToday }}" style="min-height: 44px; padding: 0 12px; border: 0; background: transparent; font-family: inherit; font-size: 14px; font-weight: 700; color: #0A6E60; text-decoration: underline; text-underline-offset: 3px">Ir a hoy</button></div>
+<div style="font-size: 13px; color: #55554E; min-height: 18px">{{ calHint }}</div>
+<div style="margin-top: 8px; text-align: center; font-size: 15px; font-weight: 700">Noviembre 2026</div>
+<div aria-hidden="true" style="margin-top: 8px; display: grid; grid-template-columns: repeat(7, 1fr); font-size: 12px; font-weight: 600; color: #67675F; text-align: center"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+<div role="grid" style="margin-top: 4px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px 0">
+<sc-for list="{{ cells }}" as="c" hint-placeholder-count="35"><button role="gridcell" aria-label="{{ c.aria }}" aria-selected="{{ c.sel }}" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.n }}<span style="{{ c.dot }}"></span></button></sc-for>
+</div>
+<sc-if value="{{ isRange }}"><button onClick="{{ applyRange }}" aria-disabled="{{ rangeOff }}" style="{{ rangeBtn }}">{{ rangeCta }}</button></sc-if>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { period: 'month', day: 27, week: 23, month: 0, r0: 9, r1: 21, pick0: null, f: 'all', q: '', search: false, cal: false }; }
+renderVals() {
+  const P = { ink: '#121212', card: '#FFFFFF', sub: '#55554E', soft: '#F1F1EB', ok: '#0A6E60', bad: '#A3361C', line: '#ECECE5', mute: '#B9B9B1', range: '#DDEFEA' };
+  const s = this.state; const TODAY = 30;
+  const E = [
+    { d: 2, n: 'Mercado del mes', c: 'Súper', a: 50.30, w: 'd', k: 's' }, { d: 5, n: 'Melanie le pagó a Diego', c: 'Transferencia', a: 20.00, w: 'm', k: 'p' },
+    { d: 7, n: 'Brunch', c: 'Comida fuera', a: 22.30, w: 'm', k: 's' }, { d: 9, n: 'Rewe', c: 'Súper', a: 42.10, w: 'd', k: 's' },
+    { d: 12, n: 'Aldi', c: 'Súper', a: 15.80, w: 'm', k: 's' }, { d: 14, n: 'Súper', c: 'Súper', a: 28.50, w: 'd', k: 's' },
+    { d: 14, n: 'Tamales', c: 'Comida fuera', a: 48.00, w: 'd', k: 'x' }, { d: 15, n: 'Apple developer acount', c: 'Servicios', a: 99.00, w: 'd', k: 'x' },
+    { d: 16, n: 'Sandwich almuerzo trabajo', c: 'Comida fuera', a: 2.79, w: 'd', k: 'x' }, { d: 19, n: 'Rewe', c: 'Súper', a: 26.18, w: 'm', k: 's' },
+    { d: 21, n: 'Pizza', c: 'Comida fuera', a: 26.79, w: 'd', k: 's' }, { d: 25, n: 'Kebab', c: 'Comida fuera', a: 12.91, w: 'm', k: 's' },
+    { d: 26, n: 'Bombillos', c: 'Casa', a: 5.90, w: 'm', k: 's' }, { d: 27, n: 'Lidl', c: 'Súper', a: 23.50, w: 'd', k: 's' } ];
+  const fmt = (v) => v.toFixed(2).replace('.', ',') + ' €';
+  const DOW = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  const dow = (d) => new Date(2026, 10, d).getDay();
+  const lab = (d) => d >= 1 ? d + ' nov' : (31 + d) + ' oct';
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  // periodo
+  let a, b, title, emptyTitle, emptyHint;
+  const pastHint = 'Usa las flechas o toca la fecha para ver otros días.', nowHint = 'Toca + para agregar un gasto.';
+  if (s.period === 'day') { a = b = s.day; title = s.day >= 1 ? cap(DOW[dow(s.day)]) + ' ' + s.day + ' de noviembre' : (31 + s.day) + ' de octubre'; emptyTitle = 'Sin movimientos este día'; }
+  else if (s.period === 'week') { a = s.week; b = s.week + 6; title = lab(a) + ' – ' + lab(b); emptyTitle = 'Sin movimientos esta semana'; }
+  else if (s.period === 'month') { if (s.month === 0) { a = 1; b = 30; title = 'Noviembre 2026'; emptyTitle = 'Sin movimientos en noviembre'; } else { a = -30; b = 0; title = 'Octubre 2026'; emptyTitle = 'Sin movimientos en octubre'; } }
+  else { a = s.r0; b = s.r1; title = lab(a) + ' – ' + lab(b); emptyTitle = 'Sin movimientos en estas fechas'; }
+  emptyHint = b >= TODAY ? nowHint : pastHint;
+  const atLatest = b >= TODAY;
+  // búsqueda y filtro
+  const fold = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const q = fold(s.q.trim());
+  const passQ = (e) => !q || fold(e.n).indexOf(q) >= 0 || fold(e.c).indexOf(q) >= 0 || (e.k === 'p' && 'pago'.indexOf(q) === 0);
+  const passF = (e) => s.f === 'all' || (s.f === 'mine' && e.k !== 'p' && e.w === 'd') || (s.f === 'theirs' && e.k !== 'p' && e.w === 'm') || (s.f === 'pay' && e.k === 'p');
+  const inP = E.filter((e) => e.d >= a && e.d <= b);
+  const vis = inP.filter((e) => passF(e) && passQ(e));
+  const days = Array.from(new Set(vis.map((e) => e.d))).sort((x, y) => y - x);
+  const groups = days.map((day) => { const rows = vis.filter((e) => e.d === day); return {
+    title: cap(DOW[dow(day)]) + ' ' + lab(day), total: fmt(rows.filter((e) => e.k !== 'p').reduce((t, e) => t + e.a, 0)),
+    rows: rows.map((e, i) => { const pay = e.k === 'p'; const mine = e.k === 'x';
+      const sub = pay ? 'Pago · ' + e.c : e.c + ' · ' + (mine ? 'personal' : e.w === 'd' ? 'pagaste tú · te deben ' + fmt(e.a / 2) : 'pagó Melanie · le debes ' + fmt(e.a / 2));
+      return { name: e.n, amount: fmt(e.a), who: pay ? '⇄' : (e.w === 'd' ? 'D' : 'M'), sub: sub, href: pay ? 'V3-Pagado.dc.html' : 'V3-Detalle.dc.html',
+        aria: e.n + ', ' + fmt(e.a) + ', ' + sub + ', ' + lab(day),
+        subStyle: { display: 'block', fontSize: '13px', lineHeight: 1.35, color: pay || mine ? P.sub : (e.w === 'd' ? P.ok : P.bad) },
+        dotStyle: { width: '36px', height: '36px', flex: '0 0 36px', borderRadius: '18px', background: pay ? P.ink : (e.w === 'd' ? '#0C8070' : '#FF8C6E'), color: pay ? '#FFFFFF' : (e.w === 'd' ? '#FFFFFF' : '#121212'), fontWeight: 700, fontSize: pay ? '16px' : '13px', display: 'flex', alignItems: 'center', justifyContent: 'center' },
+        rowStyle: { display: 'flex', alignItems: 'center', gap: '12px', minHeight: '62px', textDecoration: 'none', color: P.ink, borderBottom: i < rows.length - 1 ? '1px solid ' + P.line : 'none' } }; }) }; });
+  const spent = inP.filter((e) => e.k !== 'p').reduce((t, e) => t + e.a, 0);
+  const n = inP.length;
+  const subtitle = (n === 1 ? '1 movimiento' : n + ' movimientos') + ' · ' + fmt(spent) + ' en gastos';
+  // gráfico del periodo (gastos compartidos por día)
+  const span = []; for (let d = a; d <= b; d++) span.push(d);
+  const totals = span.map((d) => { const r = E.filter((e) => e.d === d && e.k === 's'); return { d: d, D: r.filter((e) => e.w === 'd').reduce((t, e) => t + e.a, 0), M: r.filter((e) => e.w === 'm').reduce((t, e) => t + e.a, 0) }; });
+  const max = Math.max(1, ...totals.map((t) => t.D + t.M));
+  const bars = totals.map((t) => { const sum = t.D + t.M; return { aria: lab(t.d) + ': ' + (sum ? fmt(sum) + ' compartidos' : 'sin gastos compartidos') + '. Ver ese día',
+    pick: () => this.setState({ period: 'day', day: t.d }),
+    wrap: { flex: '1 1 0', minWidth: 0, height: '100%', border: 0, padding: 0, background: 'transparent', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', gap: '1px' },
+    m: { display: 'block', height: (t.M / max * 40) + 'px', background: '#FF8C6E', borderRadius: '2px 2px 0 0', transition: 'height .4s' },
+    d: { display: 'block', height: Math.max(sum ? 0 : 3, t.D / max * 40) + 'px', background: sum ? '#0E8C7A' : P.line, borderRadius: t.M ? '0' : '2px 2px 0 0', transition: 'height .4s' } }; });
+  // controles
+  const IDX = { day: 0, week: 1, month: 2, range: 3 };
+  const periods = [['day', 'Día'], ['week', 'Semana'], ['month', 'Mes'], ['range', 'Rango']].map(([id, l]) => ({ label: l, on: s.period === id ? 'true' : 'false',
+    pick: () => this.setState(id === 'range' ? { period: id, cal: true, pick0: null } : { period: id }),
+    style: { position: 'relative', zIndex: 1, flex: '1 1 0', border: 0, background: 'transparent', fontFamily: 'inherit', fontSize: '14px', fontWeight: 600, color: P.ink, borderRadius: '22px' } }));
+  const slider = { position: 'absolute', top: '4px', left: '4px', width: 'calc((100% - 8px) / 4)', height: '44px', borderRadius: '22px', background: P.card, boxShadow: '0 1px 3px rgba(18,18,18,.14)', transform: 'translateX(' + (IDX[s.period] * 100) + '%)', transition: 'transform .3s cubic-bezier(.2,.8,.2,1)' };
+  const move = (dir) => () => {
+    if (dir > 0 && atLatest) return;
+    if (s.period === 'day') this.setState({ day: Math.min(TODAY, Math.max(-30, s.day + dir)) });
+    else if (s.period === 'week') this.setState({ week: Math.min(30, Math.max(-33, s.week + 7 * dir)) });
+    else if (s.period === 'month') this.setState({ month: dir > 0 ? 0 : -1 });
+    else { const len = s.r1 - s.r0 + 1; this.setState({ r0: s.r0 + dir * len, r1: Math.min(TODAY, s.r1 + dir * len) }); }
+  };
+  const chip = (on) => ({ flex: '0 0 auto', height: '40px', padding: '0 14px', borderRadius: '20px', border: 0, fontFamily: 'inherit', fontSize: '14px', fontWeight: 600, background: on ? P.ink : P.card, color: on ? '#FFFFFF' : P.ink, transition: 'background .2s, color .2s' });
+  const filters = [['all', 'Todo'], ['mine', 'Pagó Diego'], ['theirs', 'Pagó Melanie'], ['pay', 'Pagos entre ustedes']].map(([id, l]) => ({ label: l, on: s.f === id ? 'true' : 'false', pick: () => this.setState({ f: id }), style: chip(s.f === id) }));
+  const sugg = ['Súper', 'Comida', 'pago', 'Rewe'].map((t) => ({ label: t, pick: () => this.setState({ q: t }) }));
+  // calendario
+  const has = new Set(E.map((e) => e.d)); const cells = [];
+  for (let i = 0; i < 6; i++) cells.push({ n: '', aria: '', sel: 'false', pick: () => {}, style: { height: '44px', border: 0, background: 'transparent' }, dot: { display: 'none' } });
+  const pickDay = (d) => () => {
+    if (d > TODAY) return;
+    if (s.period === 'range') { if (s.pick0 === null) this.setState({ pick0: d }); else { const x = Math.min(s.pick0, d), y = Math.max(s.pick0, d); this.setState({ r0: x, r1: y, pick0: null, tmp: [x, y] }); } }
+    else if (s.period === 'week') { const mon = d - ((dow(d) + 6) % 7); this.setState({ week: mon, cal: false }); }
+    else this.setState({ period: s.period === 'month' ? 'day' : s.period, day: d, cal: false });
+  };
+  for (let d = 1; d <= 30; d++) {
+    let selected = false, inRange = false;
+    if (s.period === 'day') selected = s.day === d;
+    else if (s.period === 'week') inRange = d >= s.week && d <= s.week + 6;
+    else if (s.period === 'range') { if (s.pick0 !== null) selected = d === s.pick0; else { inRange = d >= s.r0 && d <= s.r1; selected = d === s.r0 || d === s.r1; } }
+    const future = d > TODAY, today = d === TODAY;
+    cells.push({ n: String(d), sel: selected ? 'true' : 'false', pick: pickDay(d),
+      aria: cap(DOW[dow(d)]) + ' ' + d + ' de noviembre' + (has.has(d) ? ', con movimientos' : '') + (inRange ? ', en el rango' : '') + (today ? ', hoy' : ''),
+      style: { position: 'relative', height: '44px', border: 0, fontFamily: 'inherit', fontSize: '15px', fontWeight: selected || today ? 700 : 500, color: selected ? '#FFFFFF' : (future ? P.mute : P.ink), background: selected ? P.ink : (inRange ? P.range : 'transparent'), borderRadius: selected ? '22px' : (inRange ? '0' : '22px'), boxShadow: today && !selected ? 'inset 0 0 0 2px ' + P.ink : 'none', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' },
+      dot: { position: 'absolute', bottom: '6px', width: '4px', height: '4px', borderRadius: '2px', background: has.has(d) ? (selected ? '#FFFFFF' : '#0E8C7A') : 'transparent' } });
+  }
+  const rangeDays = s.r1 - s.r0 + 1;
+  const isRange = s.period === 'range';
+  const calTitle = s.period === 'day' ? 'Elegir día' : s.period === 'week' ? 'Elegir semana' : s.period === 'month' ? 'Elegir día' : 'Elegir fechas';
+  const calHint = !isRange ? '' : (s.pick0 === null ? 'Toca el primer día. Luego toca el último.' : 'Desde ' + lab(s.pick0) + ' · ahora toca el último día');
+  const narrowed = s.f !== 'all' || q !== '';
+  return { searchOpen: s.search ? 'true' : 'false', search: s.search, toggleSearch: () => this.setState({ search: !s.search, q: '' }),
+    searchBtn: { width: '44px', height: '44px', borderRadius: '22px', border: 0, background: s.search ? P.ink : P.card, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: s.search ? '0 0 0 3px rgba(14,140,122,.25)' : 'none' },
+    q: s.q, hasQ: !!s.q, clearQ: () => this.setState({ q: '' }), sugg: sugg,
+    periods: periods, slider: slider, title: title, titleAria: title + '. Cambiar fecha', subtitle: subtitle,
+    prev: move(-1), next: move(1), atLatest: atLatest ? 'true' : 'false',
+    nextStyle: { width: '44px', height: '44px', flex: '0 0 44px', borderRadius: '22px', border: 0, background: P.card, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: atLatest ? 0.35 : 1 },
+    showChart: s.period !== 'day', bars: bars, filters: filters, groups: groups,
+    empty: groups.length === 0, emptyTitle: narrowed && inP.length ? 'Nada coincide' : (s.f === 'pay' && !q ? 'No hubo pagos en estas fechas' : emptyTitle),
+    emptyText: narrowed && inP.length ? 'Prueba con otra palabra o elige «Todo».' : emptyHint, narrowed: narrowed && inP.length > 0, resetAll: () => this.setState({ f: 'all', q: '' }),
+    cal: s.cal, openCal: () => this.setState({ cal: true, pick0: null }), closeCal: () => this.setState({ cal: false, pick0: null }),
+    goToday: () => this.setState(s.period === 'week' ? { week: 30, cal: false } : s.period === 'range' ? { r0: 24, r1: 30, pick0: null } : { day: TODAY, month: 0, cal: false }),
+    calTitle: calTitle, calHint: calHint, cells: cells, isRange: isRange, rangeOff: s.pick0 !== null ? 'true' : 'false',
+    rangeCta: s.pick0 !== null ? 'Toca el último día' : 'Ver movimientos · ' + (rangeDays === 1 ? '1 día' : rangeDays + ' días'),
+    applyRange: () => { if (s.pick0 === null) this.setState({ cal: false }); },
+    rangeBtn: { marginTop: '12px', width: '100%', minHeight: '54px', borderRadius: '27px', border: 0, fontFamily: 'inherit', fontSize: '16px', fontWeight: 700, background: s.pick0 !== null ? '#D9D9D1' : P.ink, color: s.pick0 !== null ? '#67675F' : '#FFFFFF' } };
+}
+}
+</script>
+</body>
+</html>

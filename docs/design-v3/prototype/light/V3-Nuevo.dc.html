@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Nuevo gasto</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#121212}
+.n{font-variant-numeric:tabular-nums;letter-spacing:-0.04em}
+.k{height: 56px; border: 0; border-radius: 16px; background: #FFFFFF; font-family: 'Hanken Grotesk', sans-serif; font-size: 24px; font-weight: 500; color: #121212}
+input::placeholder{color:#7A7A72}
+@keyframes mm-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes mm-jump{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-14px) scale(1.04,.96)}60%{transform:translateY(0) scale(.97,1.03)}}
+@keyframes mm-shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes mm-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03,.97)}}
+@keyframes mm-blinkk{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes mm-drop{0%{transform:translateY(0);opacity:1}100%{transform:translateY(16px);opacity:0}}
+@keyframes mm-tilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg)}60%{transform:rotate(3deg)}}
+@keyframes mm-lookk{0%,35%,100%{transform:translateX(0)}45%,80%{transform:translateX(5px)}}
+@keyframes mm-tw{0%,100%{transform:scale(.6) rotate(0);opacity:.5}50%{transform:scale(1.15) rotate(25deg);opacity:1}}
+@keyframes mm-wiggle{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-8deg)}93%{transform:rotate(7deg)}97%{transform:rotate(-3deg)}}
+@keyframes mm-z{0%{transform:translate(0,0);opacity:0}30%{opacity:1}100%{transform:translate(14px,-28px);opacity:0}}
+.mm-blink{transform-box:fill-box;transform-origin:center;animation:mm-blinkk 4s infinite}
+.mm-sweat{animation:mm-drop 1.6s ease-in infinite}
+.a-feliz{animation:mm-jump 1.4s ease-in-out infinite}
+.a-contento{animation:mm-bob 3s ease-in-out infinite}
+.a-preocupado{animation:mm-tilt 2.6s ease-in-out infinite;transform-origin:50% 90%}
+.a-dormido{animation:mm-breathe 3.5s ease-in-out infinite}
+.mm-look{animation:mm-lookk 3.2s ease-in-out infinite}
+.mm-twinkle{transform-box:fill-box;transform-origin:center;animation:mm-tw 1.8s ease-in-out infinite}
+.a-contento{animation:mm-bob 3s ease-in-out infinite, mm-wiggle 7s ease-in-out infinite}
+.mm-zz{animation:mm-z 2.4s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.a-feliz,.a-contento,.a-preocupado,.a-dormido,.mm-zz,.mm-sweat,.mm-blink,.mm-look,.mm-twinkle{animation:none}}
+.scroll::-webkit-scrollbar{display:none}.scroll{scrollbar-width:none}
+@keyframes cf-fall{0%{transform:translateY(-40px) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(760px) rotate(540deg);opacity:0}}
+.cf{position:absolute;top:0;width:8px;height:12px;border-radius:2px;animation:cf-fall 3.2s linear infinite;pointer-events:none}
+@keyframes in-l{0%{transform:translateX(-46px);opacity:0}60%{opacity:1}100%{transform:translateX(0)}}
+@keyframes in-r{0%{transform:translateX(46px);opacity:0}60%{opacity:1}100%{transform:translateX(0)}}
+@keyframes fade-in{0%,55%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1)}}
+@keyframes rise{0%{transform:translateY(14px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(255,140,110,.55)}100%{box-shadow:0 0 0 14px rgba(255,140,110,0)}}
+.in-l{animation:in-l .9s cubic-bezier(.2,.8,.2,1) both}.in-r{animation:in-r .9s cubic-bezier(.2,.8,.2,1) both}
+.face-in{transform-box:fill-box;transform-origin:center;animation:fade-in 1.3s ease-out both}
+.pop{animation:pop .5s cubic-bezier(.2,.8,.2,1) both}.rise{animation:rise .5s ease-out both}
+.ring{animation:pulse-ring 1.6s ease-out infinite}
+.wait-dash{animation:dash 1.8s linear infinite}@keyframes dash{to{stroke-dashoffset:-38}}
+@media (prefers-reduced-motion: reduce){.cf{display:none}.in-l,.in-r,.face-in,.pop,.rise,.ring,.wait-dash{animation:none}}
+
+/*press*/button,a{-webkit-tap-highlight-color:transparent;transition:transform .14s cubic-bezier(.2,.8,.2,1)}button:active,a:active{transform:scale(.96)}@keyframes caret{50%{opacity:0}}.caret{animation:caret 1s steps(1) infinite}@media (prefers-reduced-motion: reduce){button:active,a:active{transform:none}.caret{animation:none}}
+/*focus*/:focus-visible{outline:3px solid #0E8C7A;outline-offset:2px}input:focus-visible{outline-offset:0}
+/*touch*/button:not(.bar),[role=radio],[role=tab],[role=checkbox],a[href][style*="display: flex"],a[href][style*="display: inline-flex"]{min-height:44px}button:not(.bar):not([role=gridcell]){min-width:44px}[role=radiogroup][style*="height:"],[role=tablist][style*="height:"]{height:auto!important}
+</style>
+</helmet>
+<div style="width: 100vw; max-width: 100%; height: 100vh; min-height: 640px; position: relative; overflow: hidden; background: #EDEDE6; font-family: 'Hanken Grotesk', sans-serif; color: #121212">
+<div style="padding: 54px 20px 0">
+
+<div style="display: flex; align-items: center; justify-content: space-between; height: 48px">
+<a href="V3-Inicio.dc.html" aria-label="Cerrar" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+<div role="tablist" aria-label="Cómo agregar" style="height: 44px; padding: 4px; box-sizing: border-box; border-radius: 22px; background: #FFFFFF; display: flex; gap: 2px">
+<span role="tab" aria-selected="true" style="display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 14px; border-radius: 18px; border: 0; background: #121212; color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 600">Escribir</span>
+<a href="V3-Escanear.dc.html" role="tab" aria-selected="false" style="height: 36px; padding: 0 12px; border-radius: 18px; color: #121212; font-size: 13px; font-weight: 600; text-decoration: none; display: flex; align-items: center">Escanear</a>
+<a href="V3-Dictar.dc.html" role="tab" aria-selected="false" style="text-decoration: none; display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: 36px; padding: 0 12px; border-radius: 18px; background: transparent; color: #121212; font-family: inherit; font-size: 13px; font-weight: 600">Dictar</a>
+</div>
+<span style="width: 44px"></span>
+</div>
+
+<div style="margin-top: 26px; text-align: center">
+<div class="n" style="display: flex; justify-content: center; align-items: baseline; gap: 6px"><span style="font-size: clamp(52px, 16vw, 64px); font-weight: 700; line-height: 1; color: {{ amtColor }}; transition: color .2s">{{ amt }}</span><span class="caret" style="width: 3px; height: 50px; background: #121212; align-self: center"></span><span style="font-size: 28px; font-weight: 500; color: #67675F">€</span></div>
+<label for="que" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Descripción</label>
+<input id="que" placeholder="Ej. Súper, cena, gasolina" style="margin-top: 6px; width: 80%; max-width: 280px; height: 40px; border: 0; outline: none; background: transparent; text-align: center; font-family: inherit; font-size: 16px; color: #121212">
+</div>
+<div class="scroll" role="radiogroup" aria-label="Categoría" style="margin: 8px -20px 0; padding: 0 20px; display: flex; gap: 6px; overflow-x: auto">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="9"><button role="radio" aria-checked="{{ c.on }}" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+<a href="V3-Selector.dc.html" style="flex: 0 0 auto; height: 40px; padding: 0 14px; border-radius: 20px; border: 1.5px dashed #8E8E86; box-sizing: border-box; font-size: 14px; font-weight: 600; text-decoration: none; display: flex; align-items: center">+ Crear</a>
+</div>
+<div style="margin-top: 8px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 8px">
+<div role="radiogroup" aria-label="¿Quién pagó?" style="height: 48px; border-radius: 24px; background: #FFFFFF; padding: 4px; box-sizing: border-box; display: flex; align-items: center; gap: 4px">
+<span style="font-size: 12px; color: #67675F; padding: 0 4px 0 10px">Pagó</span>
+<sc-for list="{{ payers }}" as="w" hint-placeholder-count="2"><button role="radio" aria-checked="{{ w.on }}" aria-label="{{ w.aria }}" onClick="{{ w.pick }}" style="{{ w.style }}">{{ w.ini }}</button></sc-for>
+</div>
+<button aria-haspopup="dialog" aria-label="{{ splitAria }}" onClick="{{ openSplit }}" style="height: 52px; min-width: 0; border-radius: 26px; border: 0; background: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 600; color: #121212; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 14px 0 16px"><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ splitShort }}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+</div>
+<div role="radiogroup" aria-label="Fecha" style="margin-top: 8px; display: flex; gap: 6px; align-items: center">
+<sc-for list="{{ dates }}" as="d" hint-placeholder-count="3"><button role="radio" aria-checked="{{ d.on }}" onClick="{{ d.pick }}" style="{{ d.style }}">{{ d.label }}</button></sc-for>
+<button aria-haspopup="dialog" aria-label="{{ repAria }}" onClick="{{ openRep }}" style="{{ repStyle }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg></button>
+<span role="status" class="n" style="margin-left: auto; flex: 1 1 auto; min-width: 0; font-size: 13px; line-height: 1.25; font-weight: 600; text-align: right; color: {{ prevColor }}; transition: color .2s">{{ preview }}</span>
+</div>
+</div>
+<div style="position: absolute; left: 12px; right: 12px; bottom: 34px">
+<div role="group" aria-label="Teclado numérico" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ keys }}" as="k" hint-placeholder-count="12"><button class="k" aria-label="{{ k.aria }}" onClick="{{ k.press }}" style="{{ k.style }}">{{ k.label }}</button></sc-for>
+</div>
+<button onClick="{{ save }}" aria-disabled="{{ noAmt }}" style="{{ saveStyle }}">{{ saveLabel }}</button>
+</div>
+<sc-if value="{{ sheet }}">
+<div onClick="{{ closeSplit }}" style="position: absolute; inset: 0; background: rgba(18,18,18,.45)"></div>
+<div role="dialog" aria-label="¿Cómo se divide?" class="rise" style="position: absolute; left: 0; right: 0; bottom: 0; background: #EDEDE6; color: #121212; border-radius: 26px 26px 0 0; padding: 10px 16px 34px">
+<div aria-hidden="true" style="width: 36px; height: 5px; border-radius: 3px; background: #C9C9C1; margin: 0 auto 14px"></div>
+<div style="font-size: 19px; font-weight: 700; padding: 0 4px">¿Cómo se divide?</div>
+<div role="radiogroup" aria-label="División" style="margin-top: 12px; display: grid; gap: 8px">
+<sc-for list="{{ splits }}" as="o" hint-placeholder-count="4"><button role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="{{ o.style }}"><span style="{{ o.tick }}"></span><span style="flex: 1; min-width: 0; text-align: left"><span style="display: block; font-size: 15px; font-weight: 700">{{ o.title }}</span><span style="display: block; margin-top: 2px; font-size: 13px; color: #55554E">{{ o.sub }}</span></span></button></sc-for>
+</div>
+<sc-if value="{{ isPct }}"><div style="margin-top: 10px; padding: 0 4px; font-size: 13px; font-weight: 600; color: #3D3D38">Parte de Diego</div>
+<div role="radiogroup" aria-label="Parte de Diego" style="margin-top: 6px; display: flex; gap: 6px; padding: 0 4px"><sc-for list="{{ pcts }}" as="p" hint-placeholder-count="5"><button role="radio" aria-checked="{{ p.on }}" onClick="{{ p.pick }}" style="{{ p.style }}">{{ p.label }}</button></sc-for></div></sc-if>
+<button onClick="{{ closeSplit }}" style="margin-top: 14px; width: 100%; min-height: 54px; border-radius: 27px; border: 0; background: #121212; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700">Listo</button>
+</div>
+</sc-if>
+<sc-if value="{{ repSheet }}">
+<div onClick="{{ closeRep }}" style="position: absolute; inset: 0; background: rgba(18,18,18,.45)"></div>
+<div role="dialog" aria-label="¿Se repite?" class="rise" style="position: absolute; left: 0; right: 0; bottom: 0; background: #EDEDE6; color: #121212; border-radius: 26px 26px 0 0; padding: 10px 16px 34px">
+<div aria-hidden="true" style="width: 36px; height: 5px; border-radius: 3px; background: #C9C9C1; margin: 0 auto 14px"></div>
+<div style="font-size: 19px; font-weight: 700; padding: 0 4px">¿Se repite?</div><div style="margin-top: 2px; padding: 0 4px; font-size: 14px; color: #55554E">Miti lo anota solo cada vez y Melanie recibe el aviso.</div>
+<div role="radiogroup" aria-label="Repetir" style="margin-top: 12px; display: grid; gap: 8px">
+<sc-for list="{{ reps }}" as="o" hint-placeholder-count="4"><button role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="{{ o.style }}"><span style="{{ o.tick }}"></span><span style="flex: 1; min-width: 0; text-align: left"><span style="display: block; font-size: 15px; font-weight: 700">{{ o.title }}</span><span style="display: block; margin-top: 2px; font-size: 13px; color: #55554E">{{ o.sub }}</span></span></button></sc-for>
+</div>
+<button onClick="{{ closeRep }}" style="margin-top: 14px; width: 100%; min-height: 54px; border-radius: 27px; border: 0; background: #121212; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700">Listo</button>
+</div>
+</sc-if>
+<sc-if value="{{ saved }}">
+<div role="dialog" aria-label="Gasto guardado" style="position: absolute; inset: 0; background: #EDEDE6; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 24px; text-align: center">
+<div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none"><span class="cf" style="left: 16%; background: #FF8C6E; animation-delay: 2.92s; animation-duration: 2.75s; transform: rotate(33deg)"></span><span class="cf" style="left: 36%; background: #0E8C7A; animation-delay: 2.72s; animation-duration: 2.85s; transform: rotate(16deg)"></span><span class="cf" style="left: 56%; background: #F3C64B; animation-delay: 1.22s; animation-duration: 3.35s; transform: rotate(65deg)"></span><span class="cf" style="left: 75%; background: #121212; animation-delay: 2.10s; animation-duration: 2.73s; transform: rotate(7deg)"></span><span class="cf" style="left: 90%; background: #FF8C6E; animation-delay: 1.28s; animation-duration: 2.70s; transform: rotate(2deg)"></span><span class="cf" style="left: 83%; background: #0E8C7A; animation-delay: 2.40s; animation-duration: 2.72s; transform: rotate(28deg)"></span><span class="cf" style="left: 10%; background: #F3C64B; animation-delay: 2.59s; animation-duration: 3.24s; transform: rotate(43deg)"></span><span class="cf" style="left: 72%; background: #121212; animation-delay: 2.78s; animation-duration: 2.98s; transform: rotate(16deg)"></span><span class="cf" style="left: 7%; background: #7FC8B8; animation-delay: 2.13s; animation-duration: 3.91s; transform: rotate(20deg)"></span><span class="cf" style="left: 35%; background: #0E8C7A; animation-delay: 0.54s; animation-duration: 3.91s; transform: rotate(80deg)"></span><span class="cf" style="left: 41%; background: #7FC8B8; animation-delay: 2.28s; animation-duration: 3.01s; transform: rotate(64deg)"></span><span class="cf" style="left: 88%; background: #FF8C6E; animation-delay: 0.81s; animation-duration: 3.73s; transform: rotate(32deg)"></span><span class="cf" style="left: 6%; background: #0E8C7A; animation-delay: 0.06s; animation-duration: 3.31s; transform: rotate(24deg)"></span><span class="cf" style="left: 67%; background: #121212; animation-delay: 0.74s; animation-duration: 3.23s; transform: rotate(84deg)"></span><span class="cf" style="left: 85%; background: #121212; animation-delay: 1.97s; animation-duration: 3.36s; transform: rotate(50deg)"></span><span class="cf" style="left: 66%; background: #F3C64B; animation-delay: 2.06s; animation-duration: 3.98s; transform: rotate(43deg)"></span><span class="cf" style="left: 27%; background: #FF8C6E; animation-delay: 1.21s; animation-duration: 3.09s; transform: rotate(6deg)"></span><span class="cf" style="left: 18%; background: #0E8C7A; animation-delay: 0.21s; animation-duration: 3.64s; transform: rotate(32deg)"></span><span class="cf" style="left: 57%; background: #FF8C6E; animation-delay: 0.17s; animation-duration: 3.53s; transform: rotate(48deg)"></span><span class="cf" style="left: 66%; background: #F3C64B; animation-delay: 1.80s; animation-duration: 3.57s; transform: rotate(5deg)"></span><span class="cf" style="left: 60%; background: #FF8C6E; animation-delay: 0.47s; animation-duration: 3.22s; transform: rotate(33deg)"></span><span class="cf" style="left: 48%; background: #F3C64B; animation-delay: 2.92s; animation-duration: 3.37s; transform: rotate(31deg)"></span><span class="cf" style="left: 6%; background: #F3C64B; animation-delay: 0.65s; animation-duration: 2.86s; transform: rotate(42deg)"></span><span class="cf" style="left: 50%; background: #0E8C7A; animation-delay: 1.42s; animation-duration: 3.30s; transform: rotate(25deg)"></span><span class="cf" style="left: 33%; background: #7FC8B8; animation-delay: 2.33s; animation-duration: 2.73s; transform: rotate(11deg)"></span><span class="cf" style="left: 20%; background: #121212; animation-delay: 1.76s; animation-duration: 3.15s; transform: rotate(38deg)"></span></div><span class="pop a-feliz" style="display: inline-flex"><svg class="" width="130" height="130" viewBox="0 0 200 200" role="img" aria-label="Miti feliz" style="overflow: visible"><path d="M97 8A92 92 0 0 0 97 192C107 140 87 60 97 8Z" fill="#0E8C7A"/><path d="M103 8C93 60 113 140 103 192A92 92 0 0 0 103 8Z" fill="#FF8C6E"/><path d="M36 66Q44 44 62 30" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/><path d="M58 98Q72 84 86 98" fill="none" stroke="#1A2238" stroke-width="8" stroke-linecap="round"/><path d="M114 98Q128 84 142 98" fill="none" stroke="#1A2238" stroke-width="8" stroke-linecap="round"/><path d="M74 124Q100 158 126 124Z" fill="#1A2238"/><circle cx="50" cy="126" r="13" fill="#FFB8A6" opacity="0.6"/><circle cx="150" cy="126" r="13" fill="#FFE3DA" opacity="0.85"/></svg></span>
+<h2 class="rise" style="margin: 18px 0 0; font-size: 30px; letter-spacing: -0.03em">¡Gasto guardado!</h2>
+<p class="n" style="margin: 6px 0 0; font-size: 16px; color: #55554E">{{ savedLine }}</p>
+<div class="rise" style="margin-top: 10px; background: #FFFFFF; border-radius: 18px; padding: 12px 16px; font-size: 15px; font-weight: 600; color: {{ prevColor }}">{{ savedEffect }}</div>
+<sc-if value="{{ repOn }}"><a href="V3-Recurrentes.dc.html" class="rise" style="margin-top: 8px; min-height: 44px; padding: 0 14px; border-radius: 22px; background: #DDEFEA; color: #0A4F45; font-size: 14px; font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A4F45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>{{ repLine }}</a></sc-if>
+<a href="V3-Racha.dc.html" class="pop" style="margin-top: 14px; display: flex; align-items: center; gap: 10px; background: #121212; color: #FFFFFF; border-radius: 22px; padding: 10px 12px 10px 10px; text-align: left; text-decoration: none"><span class="ring" style="width: 36px; height: 36px; flex: 0 0 36px; border-radius: 18px; background: #FF8C6E; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3 4 4.5 4 8.5a4 4 0 0 1-8 0c0-1.5.6-2.6 1.4-3.5.2 1.2.9 2 1.8 2.3C11 8 11 5.5 12 3z"/></svg></span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 700">Racha de pareja · 6 semanas</span><span style="display: block; font-size: 12px; color: #CFCFC7">Esta semana ya cuenta para ti</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#CFCFC7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+<div style="position: absolute; left: 20px; right: 20px; bottom: 34px; display: grid; gap: 10px">
+<a href="V3-Inicio.dc.html" style="min-height: 56px; border-radius: 28px; background: #121212; color: #FFFFFF; font-weight: 700; font-size: 16px; text-decoration: none; display: flex; align-items: center; justify-content: center">Ver en Inicio</a>
+<button onClick="{{ again }}" style="min-height: 52px; border-radius: 26px; border: 0; background: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 600; color: #121212">Agregar otro gasto</button>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { amt: '12,50', who: 'd', cat: 'Comida fuera', split: 'half', pct: 60, day: 0, sheet: false, saved: false, rep: 'no', repSheet: false }; }
+renderVals() {
+  const s = this.state;
+  const val = parseFloat((s.amt || '0').replace(',', '.')) || 0;
+  const fmt = (v) => v.toFixed(2).replace('.', ',') + ' €';
+  const NAME = { d: 'Diego', m: 'Melanie' }; const other = s.who === 'd' ? 'm' : 'd';
+  let shD = 0, shM = 0;
+  if (s.split === 'half') { shD = val / 2; shM = val / 2; }
+  else if (s.split === 'pct') { shD = val * s.pct / 100; shM = val - shD; }
+  else if (s.split === 'other') { if (s.who === 'd') shM = val; else shD = val; }
+  const delta = s.split === 'personal' ? 0 : (s.who === 'd' ? shM : -shD);
+  const owes = 44.04 + delta;
+  let preview, prevColor;
+  if (!val) { preview = 'Escribe el monto'; prevColor = '#67675F'; }
+  else if (s.split === 'personal') { preview = 'No cambia el saldo'; prevColor = '#67675F'; }
+  else if (Math.abs(owes) < 0.005) { preview = 'Quedarán a mano'; prevColor = '#0A6E60'; }
+  else if (owes > 0) { preview = 'Melanie te deberá ' + fmt(owes); prevColor = '#0A6E60'; }
+  else { preview = 'Le deberás ' + fmt(-owes) + ' a Melanie'; prevColor = '#A3361C'; }
+  const press = (key) => () => {
+    let a = s.amt;
+    if (key === 'del') a = a.slice(0, -1);
+    else if (key === ',') { if (a.indexOf(',') < 0) a = (a || '0') + ','; }
+    else { const dec = a.indexOf(','); if (dec >= 0 && a.length - dec > 2) return; if (a.replace(',', '').length >= 6) return; a = (a === '0' ? '' : a) + key; }
+    this.setState({ amt: a });
+  };
+  const keys = ['1','2','3','4','5','6','7','8','9',',','0','del'].map((k) => ({ label: k === 'del' ? '⌫' : k, aria: k === 'del' ? 'Borrar' : k === ',' ? 'Coma decimal' : k, press: press(k), style: (k === ',' || k === 'del') ? { background: 'transparent' } : {} }));
+  const CATS = ['Comida fuera', 'Súper', 'Casa', 'Servicios', 'Transporte', 'Salidas', 'Viajes', 'Regalos', 'Otros'];
+  const chip = (on) => ({ flex: '0 0 auto', height: '40px', padding: '0 14px', borderRadius: '20px', border: 0, fontFamily: 'inherit', fontSize: '14px', fontWeight: 600, background: on ? '#121212' : '#FFFFFF', color: on ? '#FFFFFF' : '#121212', transition: 'background .2s, color .2s' });
+  const cats = CATS.map((c) => ({ label: c, on: s.cat === c ? 'true' : 'false', pick: () => this.setState({ cat: c }), style: chip(s.cat === c) }));
+  const payers = [['d', 'D', '#0C8070', '#FFFFFF'], ['m', 'M', '#FF8C6E', '#121212']].map(([id, ini, bg, fg]) => ({
+    ini: ini, aria: 'Pagó ' + NAME[id], on: s.who === id ? 'true' : 'false', pick: () => this.setState({ who: id }),
+    style: { width: '40px', height: '40px', borderRadius: '20px', border: 0, background: bg, color: fg, fontFamily: 'inherit', fontWeight: 700, fontSize: '14px', opacity: s.who === id ? 1 : 0.55, transform: s.who === id ? 'scale(1.06)' : 'scale(1)', transition: 'transform .2s, opacity .2s', boxShadow: s.who === id ? '0 0 0 2px #FFFFFF, 0 0 0 4px #121212' : 'none' } }));
+  const DAYS = ['Hoy', 'Ayer', 'Anteayer'];
+  const dates = DAYS.map((d, i) => ({ label: d, on: s.day === i ? 'true' : 'false', pick: () => this.setState({ day: i }), style: Object.assign(chip(s.day === i), { height: '36px', padding: '0 12px', fontSize: '13px' }) }));
+  const half = val ? 'Cada quien pone ' + fmt(val / 2) : 'Cada quien pone la mitad';
+  const OPTS = [
+    ['half', 'Mitad y mitad', half, 'Mitad y mitad'],
+    ['pct', 'Por porcentaje', 'Diego ' + s.pct + ' % · Melanie ' + (100 - s.pct) + ' %', s.pct + ' / ' + (100 - s.pct)],
+    ['other', 'Todo le toca a ' + NAME[other], NAME[other] + ' le debe el total a ' + NAME[s.who], 'Todo para ' + NAME[other]],
+    ['personal', 'Personal de ' + NAME[s.who], 'Se registra, pero no cambia el saldo', 'Personal']];
+  const cur = OPTS.find((o) => o[0] === s.split);
+  const splits = OPTS.map((o) => ({ title: o[1], sub: o[2], on: s.split === o[0] ? 'true' : 'false', pick: () => this.setState({ split: o[0] }),
+    style: { display: 'flex', alignItems: 'center', gap: '12px', width: '100%', minHeight: '64px', border: 0, borderRadius: '20px', padding: '10px 14px', boxSizing: 'border-box', fontFamily: 'inherit', color: '#121212', background: '#FFFFFF', boxShadow: s.split === o[0] ? 'inset 0 0 0 2px #121212' : 'none', transition: 'box-shadow .2s' },
+    tick: { width: '22px', height: '22px', flex: '0 0 22px', borderRadius: '11px', boxSizing: 'border-box', border: s.split === o[0] ? '7px solid #121212' : '2px solid #C9C9C1', transition: 'border .2s' } }));
+  const pcts = [30, 40, 50, 60, 70].map((p) => ({ label: p + ' %', on: s.pct === p ? 'true' : 'false', pick: () => this.setState({ pct: p }), style: Object.assign(chip(s.pct === p), { flex: '1 1 0', padding: 0, height: '44px' }) }));
+
+  const REPS = [['no', 'No se repite', 'Solo esta vez'], ['w', 'Cada semana', 'Se anota solo cada 7 días'], ['m', 'Cada mes', 'Se anota solo el mismo día de cada mes'], ['y', 'Cada año', 'Se anota solo una vez al año']];
+  const REPW = { no: '', w: 'cada semana', m: 'cada mes', y: 'cada año' };
+  const repOnB = s.rep !== 'no';
+  const reps = REPS.map((o) => ({ title: o[1], sub: o[2], on: s.rep === o[0] ? 'true' : 'false', pick: () => this.setState({ rep: o[0] }),
+    style: { display: 'flex', alignItems: 'center', gap: '12px', width: '100%', minHeight: '60px', border: 0, borderRadius: '20px', padding: '10px 14px', boxSizing: 'border-box', fontFamily: 'inherit', color: '#121212', background: '#FFFFFF', boxShadow: s.rep === o[0] ? 'inset 0 0 0 2px #121212' : 'none', transition: 'box-shadow .2s' },
+    tick: { width: '22px', height: '22px', flex: '0 0 22px', borderRadius: '11px', boxSizing: 'border-box', border: s.rep === o[0] ? '7px solid #121212' : '2px solid #C9C9C1', transition: 'border .2s' } }));
+  const repX = { reps: reps, repSheet: s.repSheet, openRep: () => this.setState({ repSheet: true }), closeRep: () => this.setState({ repSheet: false }),
+    repAria: repOnB ? 'Se repite ' + REPW[s.rep] + '. Cambiar' : 'Repetir este gasto', repOn: repOnB, repLine: 'Se repetirá ' + REPW[s.rep] + ' · ver gastos fijos',
+    repStyle: { width: '44px', height: '44px', flex: '0 0 44px', borderRadius: '22px', border: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: repOnB ? '#0E8C7A' : '#FFFFFF', color: repOnB ? '#FFFFFF' : '#121212', transition: 'background .2s, color .2s' } };
+  return { ...repX, amt: s.amt || '0', amtColor: s.amt ? '#121212' : '#A3A49D', keys: keys, cats: cats, payers: payers, dates: dates, preview: preview, prevColor: prevColor,
+    splitShort: cur[3], splitAria: 'División: ' + cur[1] + '. Cambiar', openSplit: () => this.setState({ sheet: true }), closeSplit: () => this.setState({ sheet: false }), sheet: s.sheet,
+    splits: splits, pcts: pcts, isPct: s.split === 'pct',
+    noAmt: val ? 'false' : 'true', saveLabel: val ? 'Guardar gasto' : 'Escribe el monto',
+    saveStyle: { marginTop: '10px', width: '100%', height: '56px', borderRadius: '28px', border: 0, fontFamily: 'inherit', fontWeight: 700, fontSize: '16px', background: val ? '#121212' : '#D9D9D1', color: val ? '#FFFFFF' : '#67675F', transition: 'background .2s' },
+    save: () => { if (val) this.setState({ saved: true }); }, saved: s.saved,
+    savedLine: s.cat + ' · ' + fmt(val) + ' · ' + DAYS[s.day].toLowerCase(), savedEffect: preview,
+    again: () => this.setState({ saved: false, amt: '', split: 'half', day: 0, sheet: false, rep: 'no', repSheet: false }) };
+}
+}
+</script>
+</body>
+</html>

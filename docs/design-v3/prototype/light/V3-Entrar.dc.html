@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Crear cuenta o entrar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#121212}
+.n{font-variant-numeric:tabular-nums;letter-spacing:-0.04em}
+@keyframes mm-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes mm-jump{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-14px) scale(1.04,.96)}60%{transform:translateY(0) scale(.97,1.03)}}
+@keyframes mm-shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes mm-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03,.97)}}
+@keyframes mm-blinkk{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes mm-drop{0%{transform:translateY(0);opacity:1}100%{transform:translateY(16px);opacity:0}}
+@keyframes mm-tilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg)}60%{transform:rotate(3deg)}}
+@keyframes mm-lookk{0%,35%,100%{transform:translateX(0)}45%,80%{transform:translateX(5px)}}
+@keyframes mm-tw{0%,100%{transform:scale(.6) rotate(0);opacity:.5}50%{transform:scale(1.15) rotate(25deg);opacity:1}}
+@keyframes mm-wiggle{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-8deg)}93%{transform:rotate(7deg)}97%{transform:rotate(-3deg)}}
+@keyframes mm-z{0%{transform:translate(0,0);opacity:0}30%{opacity:1}100%{transform:translate(14px,-28px);opacity:0}}
+.mm-blink{transform-box:fill-box;transform-origin:center;animation:mm-blinkk 4s infinite}
+.mm-sweat{animation:mm-drop 1.6s ease-in infinite}
+.a-feliz{animation:mm-jump 1.4s ease-in-out infinite}
+.a-contento{animation:mm-bob 3s ease-in-out infinite}
+.a-preocupado{animation:mm-tilt 2.6s ease-in-out infinite;transform-origin:50% 90%}
+.a-dormido{animation:mm-breathe 3.5s ease-in-out infinite}
+.mm-look{animation:mm-lookk 3.2s ease-in-out infinite}
+.mm-twinkle{transform-box:fill-box;transform-origin:center;animation:mm-tw 1.8s ease-in-out infinite}
+.a-contento{animation:mm-bob 3s ease-in-out infinite, mm-wiggle 7s ease-in-out infinite}
+.mm-zz{animation:mm-z 2.4s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.a-feliz,.a-contento,.a-preocupado,.a-dormido,.mm-zz,.mm-sweat,.mm-blink,.mm-look,.mm-twinkle{animation:none}}
+.scroll::-webkit-scrollbar{display:none}.scroll{scrollbar-width:none}
+@keyframes cf-fall{0%{transform:translateY(-40px) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(760px) rotate(540deg);opacity:0}}
+.cf{position:absolute;top:0;width:8px;height:12px;border-radius:2px;animation:cf-fall 3.2s linear infinite;pointer-events:none}
+@keyframes in-l{0%{transform:translateX(-46px);opacity:0}60%{opacity:1}100%{transform:translateX(0)}}
+@keyframes in-r{0%{transform:translateX(46px);opacity:0}60%{opacity:1}100%{transform:translateX(0)}}
+@keyframes fade-in{0%,55%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1)}}
+@keyframes rise{0%{transform:translateY(14px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(255,140,110,.55)}100%{box-shadow:0 0 0 14px rgba(255,140,110,0)}}
+.in-l{animation:in-l .9s cubic-bezier(.2,.8,.2,1) both}.in-r{animation:in-r .9s cubic-bezier(.2,.8,.2,1) both}
+.face-in{transform-box:fill-box;transform-origin:center;animation:fade-in 1.3s ease-out both}
+.pop{animation:pop .5s cubic-bezier(.2,.8,.2,1) both}.rise{animation:rise .5s ease-out both}
+.ring{animation:pulse-ring 1.6s ease-out infinite}
+.wait-dash{animation:dash 1.8s linear infinite}@keyframes dash{to{stroke-dashoffset:-38}}
+/*focus*/:focus-visible{outline:3px solid #0E8C7A;outline-offset:2px}input:focus-visible{outline-offset:0}/*press*/button,a{-webkit-tap-highlight-color:transparent;transition:transform .14s cubic-bezier(.2,.8,.2,1)}button:active,a:active{transform:scale(.96)}@keyframes caret{50%{opacity:0}}.caret{animation:caret 1s steps(1) infinite}@media (prefers-reduced-motion: reduce){button:active,a:active{transform:none}.caret{animation:none}}
+@media (prefers-reduced-motion: reduce){.cf{display:none}.in-l,.in-r,.face-in,.pop,.rise,.ring,.wait-dash{animation:none}}
+
+/*touch*/button:not(.bar),[role=radio],[role=tab],[role=checkbox],a[href][style*="display: flex"],a[href][style*="display: inline-flex"]{min-height:44px}button:not(.bar):not([role=gridcell]){min-width:44px}[role=radiogroup][style*="height:"],[role=tablist][style*="height:"]{height:auto!important}
+</style>
+</helmet>
+<div style="width: 100vw; max-width: 100%; height: 100vh; min-height: 640px; position: relative; overflow: hidden; background: #EDEDE6; font-family: 'Hanken Grotesk', sans-serif; color: #121212">
+<div class="scroll" style="height: 100%; overflow-y: auto; box-sizing: border-box; padding: 54px 20px 120px"><div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 52px"><a href="V3-Bienvenida.dc.html" aria-label="Volver" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: 0 0 44px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div style="font-size: 17px; font-weight: 700; text-align: center; flex: 1 1 auto"></div><span style="width: 44px; flex: 0 0 44px"></span></div>
+<div style="margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px"><h1 style="margin: 0; font-size: 30px; letter-spacing: -0.03em; font-weight: 700">{{ title }}</h1><span class="a-feliz" style="display: inline-flex; flex: 0 0 auto"><svg class="" width="56" height="56" viewBox="0 0 200 200" role="img" aria-label="Miti te saluda" style="overflow: visible"><path d="M97 8A92 92 0 0 0 97 192C107 140 87 60 97 8Z" fill="#0E8C7A"/><path d="M103 8C93 60 113 140 103 192A92 92 0 0 0 103 8Z" fill="#FF8C6E"/><path d="M36 66Q44 44 62 30" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/><path d="M58 98Q72 84 86 98" fill="none" stroke="#1A2238" stroke-width="8" stroke-linecap="round"/><path d="M114 98Q128 84 142 98" fill="none" stroke="#1A2238" stroke-width="8" stroke-linecap="round"/><path d="M74 124Q100 158 126 124Z" fill="#1A2238"/><circle cx="50" cy="126" r="13" fill="#FFB8A6" opacity="0.6"/><circle cx="150" cy="126" r="13" fill="#FFE3DA" opacity="0.85"/></svg></span></div>
+<p style="margin: 6px 0 0; font-size: 15px; color: #55554E; line-height: 1.4">{{ lead }}</p>
+<div role="tablist" aria-label="Modo" style="margin-top: 18px; background: #E0E0D8; border-radius: 22px; padding: 4px; display: flex">
+<button role="tab" aria-selected="{{ t1.on }}" onClick="{{ t1.pick }}" style="{{ t1.style }}">Crear cuenta</button>
+<button role="tab" aria-selected="{{ t2.on }}" onClick="{{ t2.pick }}" style="{{ t2.style }}">Iniciar sesión</button>
+</div>
+<div style="margin-top: 16px; display: grid; gap: 8px"><a href="V3-Pareja.dc.html" style="width: 100%; min-height: 52px; border-radius: 26px; border: 0; background: #FFFFFF; color: #121212; font-family: inherit; font-weight: 600; font-size: 15px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; padding: 0 16px; "><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 4.5c-1 .1-2.2.8-2.8 1.6-.6.7-1 1.7-.9 2.7 1 .1 2.1-.6 2.8-1.4.6-.8 1-1.8.9-2.9zM12 9.3c-1-.1-2 .6-2.6.6-.6 0-1.6-.6-2.6-.6C5 9.4 3.5 10.7 3.5 13.5c0 3 2.1 6.5 3.7 6.5.9 0 1.3-.6 2.6-.6 1.2 0 1.5.6 2.6.6 1.6 0 3.4-3 3.8-4.6-1.8-.8-2.5-2.5-2.5-4 0-1.4.8-2.5 1.9-3.1-.8-1-1.9-1.5-3.6-1.5z"/></svg>Continuar con Apple</a><a href="V3-Pareja.dc.html" style="width: 100%; min-height: 52px; border-radius: 26px; border: 0; background: #FFFFFF; color: #121212; font-family: inherit; font-weight: 600; font-size: 15px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; padding: 0 16px; "><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 12h7"/></svg>Continuar con Google</a>
+</div>
+<div aria-hidden="true" style="margin: 18px 0 4px; display: flex; align-items: center; gap: 10px; font-size: 13px; color: #67675F"><span style="flex: 1; height: 1px; background: #D9D9D3"></span>o con tu correo<span style="flex: 1; height: 1px; background: #D9D9D3"></span></div>
+<label for="mail" style="display: block; margin-top: 10px; font-size: 13px; font-weight: 600; color: #3D3D38">Correo</label>
+<input id="mail" type="email" autocomplete="email" value="diegoab2010@gmail.com" style="margin-top: 6px; width: 100%; box-sizing: border-box; height: 52px; border-radius: 16px; border: 1.5px solid #D9D9D3; background: #FFFFFF; padding: 0 16px; font-family: inherit; font-size: 16px; color: #121212">
+<label for="pass" style="display: block; margin-top: 12px; font-size: 13px; font-weight: 600; color: #3D3D38">Contraseña</label>
+<div style="margin-top: 6px; position: relative">
+<input id="pass" type="{{ passType }}" autocomplete="{{ passAuto }}" value="mitimiti-2026" style="width: 100%; box-sizing: border-box; height: 52px; border-radius: 16px; border: 1.5px solid #D9D9D3; background: #FFFFFF; padding: 0 56px 0 16px; font-family: inherit; font-size: 16px; color: #121212">
+<button aria-label="{{ eyeLabel }}" onClick="{{ toggleEye }}" style="position: absolute; right: 4px; top: 4px; width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55554E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+</div>
+<sc-if value="{{ isNew }}"><div style="margin-top: 8px; display: flex; gap: 6px; align-items: center; font-size: 13px; color: #0A6E60"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A6E60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Segura: tiene más de 8 caracteres</div></sc-if>
+<sc-if value="{{ isLogin }}"><a href="V3-Olvide.dc.html" style="margin-top: 6px; min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">Olvidé mi contraseña</a></sc-if>
+<p style="margin: 16px 0 0; font-size: 12px; line-height: 1.5; color: #67675F">Al continuar aceptas los <a href="V3-Terminos.dc.html" style="font-weight: 600">Términos</a> y la <a href="V3-Privacidad.dc.html" style="font-weight: 600">Privacidad</a> de MitiMiti.</p>
+</div>
+<div style="position: absolute; left: 20px; right: 20px; bottom: 34px; display: flex; flex-direction: column; gap: 10px"><a href="{{ next }}" style="width: 100%; min-height: 56px; border-radius: 28px; background: #121212; color: #FFFFFF; font-weight: 700; font-size: 16px; text-decoration: none; display: flex; align-items: center; justify-content: center">{{ cta }}</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { mode: 'new', eye: false }; }
+renderVals() {
+  const s = this.state; const tab = (m) => ({ on: s.mode === m ? 'true' : 'false', pick: () => this.setState({ mode: m }),
+    style: { flex: 1, height: '40px', border: 0, borderRadius: '18px', fontFamily: 'inherit', fontSize: '14px', fontWeight: 600, background: s.mode === m ? '#FFFFFF' : 'transparent', color: '#121212', boxShadow: s.mode === m ? '0 1px 3px rgba(18,18,18,.12)' : 'none' } });
+  const isNew = s.mode === 'new';
+  return { t1: tab('new'), t2: tab('login'), isNew: isNew, isLogin: !isNew,
+    title: isNew ? 'Crea tu cuenta' : 'Hola de nuevo', lead: isNew ? 'En un minuto están llevando cuentas juntos.' : 'Entra para ver sus gastos y su saldo.',
+    cta: isNew ? 'Crear cuenta' : 'Iniciar sesión', next: isNew ? 'V3-Pareja.dc.html' : 'V3-Inicio.dc.html',
+    passType: s.eye ? 'text' : 'password', passAuto: isNew ? 'new-password' : 'current-password', eyeLabel: s.eye ? 'Ocultar contraseña' : 'Mostrar contraseña', toggleEye: () => this.setState({ eye: !s.eye }) };
+}
+}
+</script>
+</body>
+</html>

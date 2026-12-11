@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Avisos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#121212}
+.n{font-variant-numeric:tabular-nums;letter-spacing:-0.04em}
+@keyframes mm-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes mm-jump{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-14px) scale(1.04,.96)}60%{transform:translateY(0) scale(.97,1.03)}}
+@keyframes mm-shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes mm-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03,.97)}}
+@keyframes mm-blinkk{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes mm-drop{0%{transform:translateY(0);opacity:1}100%{transform:translateY(16px);opacity:0}}
+@keyframes mm-tilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg)}60%{transform:rotate(3deg)}}
+@keyframes mm-lookk{0%,35%,100%{transform:translateX(0)}45%,80%{transform:translateX(5px)}}
+@keyframes mm-tw{0%,100%{transform:scale(.6) rotate(0);opacity:.5}50%{transform:scale(1.15) rotate(25deg);opacity:1}}
+@keyframes mm-wiggle{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-8deg)}93%{transform:rotate(7deg)}97%{transform:rotate(-3deg)}}
+@keyframes mm-z{0%{transform:translate(0,0);opacity:0}30%{opacity:1}100%{transform:translate(14px,-28px);opacity:0}}
+.mm-blink{transform-box:fill-box;transform-origin:center;animation:mm-blinkk 4s infinite}
+.mm-sweat{animation:mm-drop 1.6s ease-in infinite}
+.a-feliz{animation:mm-jump 1.4s ease-in-out infinite}
+.a-contento{animation:mm-bob 3s ease-in-out infinite}
+.a-preocupado{animation:mm-tilt 2.6s ease-in-out infinite;transform-origin:50% 90%}
+.a-dormido{animation:mm-breathe 3.5s ease-in-out infinite}
+.mm-look{animation:mm-lookk 3.2s ease-in-out infinite}
+.mm-twinkle{transform-box:fill-box;transform-origin:center;animation:mm-tw 1.8s ease-in-out infinite}
+.a-contento{animation:mm-bob 3s ease-in-out infinite, mm-wiggle 7s ease-in-out infinite}
+.mm-zz{animation:mm-z 2.4s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.a-feliz,.a-contento,.a-preocupado,.a-dormido,.mm-zz,.mm-sweat,.mm-blink,.mm-look,.mm-twinkle{animation:none}}
+.scroll::-webkit-scrollbar{display:none}.scroll{scrollbar-width:none}
+@keyframes cf-fall{0%{transform:translateY(-40px) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(760px) rotate(540deg);opacity:0}}
+.cf{position:absolute;top:0;width:8px;height:12px;border-radius:2px;animation:cf-fall 3.2s linear infinite;pointer-events:none}
+@keyframes in-l{0%{transform:translateX(-46px);opacity:0}60%{opacity:1}100%{transform:translateX(0)}}
+@keyframes in-r{0%{transform:translateX(46px);opacity:0}60%{opacity:1}100%{transform:translateX(0)}}
+@keyframes fade-in{0%,55%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1)}}
+@keyframes rise{0%{transform:translateY(14px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(255,140,110,.55)}100%{box-shadow:0 0 0 14px rgba(255,140,110,0)}}
+.in-l{animation:in-l .9s cubic-bezier(.2,.8,.2,1) both}.in-r{animation:in-r .9s cubic-bezier(.2,.8,.2,1) both}
+.face-in{transform-box:fill-box;transform-origin:center;animation:fade-in 1.3s ease-out both}
+.pop{animation:pop .5s cubic-bezier(.2,.8,.2,1) both}.rise{animation:rise .5s ease-out both}
+.ring{animation:pulse-ring 1.6s ease-out infinite}
+.wait-dash{animation:dash 1.8s linear infinite}@keyframes dash{to{stroke-dashoffset:-38}}
+/*focus*/:focus-visible{outline:3px solid #0E8C7A;outline-offset:2px}input:focus-visible{outline-offset:0}/*touch*/button:not(.bar),[role=radio],[role=tab],[role=checkbox],a[href][style*="display: flex"],a[href][style*="display: inline-flex"]{min-height:44px}button:not(.bar):not([role=gridcell]){min-width:44px}[role=radiogroup][style*="height:"],[role=tablist][style*="height:"]{height:auto!important}/*press*/button,a{-webkit-tap-highlight-color:transparent;transition:transform .14s cubic-bezier(.2,.8,.2,1)}button:active,a:active{transform:scale(.96)}@keyframes caret{50%{opacity:0}}.caret{animation:caret 1s steps(1) infinite}@media (prefers-reduced-motion: reduce){button:active,a:active{transform:none}.caret{animation:none}}
+@media (prefers-reduced-motion: reduce){.cf{display:none}.in-l,.in-r,.face-in,.pop,.rise,.ring,.wait-dash{animation:none}}
+
+</style>
+</helmet>
+<div style="width: 100vw; max-width: 100%; height: 100vh; min-height: 640px; position: relative; overflow: hidden; background: #EDEDE6; font-family: 'Hanken Grotesk', sans-serif; color: #121212">
+<div class="scroll" style="height: 100%; overflow-y: auto; box-sizing: border-box; padding: 54px 20px 60px"><div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 52px"><a href="V3-Inicio.dc.html" aria-label="Volver" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: 0 0 44px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div style="font-size: 17px; font-weight: 700; text-align: center; flex: 1 1 auto">Avisos</div><button onClick="{{ markRead }}" aria-label="Marcar todo como leído" style="min-height: 44px; padding: 0 4px; border: 0; background: transparent; font-family: inherit; font-size: 13px; font-weight: 700; color: #0A6E60">{{ markLabel }}</button></div>
+<div style="margin-top: 10px; background: #121212; color: #FFFFFF; border-radius: 22px; padding: 12px 14px 12px 8px; display: flex; gap: 10px; align-items: center">
+<span class="a-contento" style="display: inline-flex; flex: 0 0 auto"><svg class="" width="56" height="56" viewBox="0 0 200 200" aria-hidden="true" style="overflow: visible"><path d="M97 8A92 92 0 0 0 97 192C107 140 87 60 97 8Z" fill="#0E8C7A"/><path d="M103 8C93 60 113 140 103 192A92 92 0 0 0 103 8Z" fill="#FF8C6E"/><path d="M36 66Q44 44 62 30" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/><g class="mm-blink"><ellipse cx="72" cy="98" rx="10.5" ry="13.5" fill="#1A2238"/><circle cx="75.5" cy="93" r="3.6" fill="#FFFFFF"/><ellipse cx="128" cy="98" rx="10.5" ry="13.5" fill="#1A2238"/><circle cx="131.5" cy="93" r="3.6" fill="#FFFFFF"/></g><path d="M82 130Q100 148 118 130" fill="none" stroke="#1A2238" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="126" r="13" fill="#FFB8A6" opacity="0.6"/><circle cx="150" cy="126" r="13" fill="#FFE3DA" opacity="0.85"/></svg></span>
+<span><span style="display: block; font-size: 15px; font-weight: 700">{{ headline }}</span><span style="display: block; font-size: 13px; color: #CFCFC7">Aquí ves lo que Melanie registra en su app.</span></span></div>
+<div style="margin: 14px 2px 6px; font-size: 13px; font-weight: 600; color: #55554E">Hoy</div><a href="V3-Detalle.dc.html" class="rise" style="margin-top: 6px; background: #FFFFFF; border-radius: 20px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; text-decoration: none; color: #121212; box-shadow: 0 1px 2px rgba(18,18,18,.04)"><span style="width: 40px; height: 40px; flex: 0 0 40px; border-radius: 20px; background: #FFE3DA; display: flex; align-items: center; justify-content: center; font-size: 19px" aria-hidden="true">👍</span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 700">Melanie comentó en Lidl</span><span class="n" style="display: block; font-size: 13px; color: #55554E">«¿Incluye lo del cumple de Ana?»</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8E8E86" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="V3-Recurrentes.dc.html" class="rise" style="margin-top: 6px; background: #FFFFFF; border-radius: 20px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; text-decoration: none; color: #121212; box-shadow: 0 1px 2px rgba(18,18,18,.04)"><span style="width: 40px; height: 40px; flex: 0 0 40px; border-radius: 20px; background: #DDEFEA; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A4F45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg></span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600">El 1 dic se anota Alquiler</span><span class="n" style="display: block; font-size: 13px; color: #55554E">Gasto fijo · 950,00 € · mitad y mitad</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8E8E86" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="V3-Detalle.dc.html" class="rise" style="margin-top: 6px; background: #FFFFFF; border-radius: 20px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; text-decoration: none; color: #121212; box-shadow: 0 1px 2px rgba(18,18,18,.04); animation-delay: 0.00s"><span style="position: relative; width: 40px; height: 40px; flex: 0 0 40px; border-radius: 20px; background: #FF8C6E; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.3 10.6a1.2 1.2 0 0 0 1.2 1H18a1.2 1.2 0 0 0 1.2-.9L21 8H6"/></svg><sc-if value="{{ unread }}"><span aria-hidden="true" style="position: absolute; top: -2px; right: -2px; width: 12px; height: 12px; border-radius: 6px; background: #0E8C7A; box-shadow: 0 0 0 2px #FFFFFF"></span></sc-if></span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 700">Melanie agregó Bombillos</span><span class="n" style="display: block; font-size: 13px; color: #55554E">Casa · 5,90 € · le debes 2,95 €</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8E8E86" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><div style="margin: 14px 2px 6px; font-size: 13px; font-weight: 600; color: #55554E">Ayer</div><a href="V3-Detalle.dc.html" class="rise" style="margin-top: 6px; background: #FFFFFF; border-radius: 20px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; text-decoration: none; color: #121212; box-shadow: 0 1px 2px rgba(18,18,18,.04); animation-delay: 0.06s"><span style="position: relative; width: 40px; height: 40px; flex: 0 0 40px; border-radius: 20px; background: #FF8C6E; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.3 10.6a1.2 1.2 0 0 0 1.2 1H18a1.2 1.2 0 0 0 1.2-.9L21 8H6"/></svg><sc-if value="{{ unread }}"><span aria-hidden="true" style="position: absolute; top: -2px; right: -2px; width: 12px; height: 12px; border-radius: 6px; background: #0E8C7A; box-shadow: 0 0 0 2px #FFFFFF"></span></sc-if></span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 700">Melanie agregó Kebab</span><span class="n" style="display: block; font-size: 13px; color: #55554E">Comida fuera · 12,91 € · le debes 6,46 €</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8E8E86" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><div style="margin: 14px 2px 6px; font-size: 13px; font-weight: 600; color: #55554E">Esta semana</div><a href="V3-Metas.dc.html" class="rise" style="margin-top: 6px; background: #FFFFFF; border-radius: 20px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; text-decoration: none; color: #121212; box-shadow: 0 1px 2px rgba(18,18,18,.04); animation-delay: 0.18s"><span style="position: relative; width: 40px; height: 40px; flex: 0 0 40px; border-radius: 20px; background: #FF8C6E; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600">Melanie aportó 50 € a «Viaje de verano»</span><span class="n" style="display: block; font-size: 13px; color: #55554E">Ya van 556 de 1.200 € · 46 %</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8E8E86" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><div style="margin: 14px 2px 6px; font-size: 13px; font-weight: 600; color: #55554E">Noviembre</div><a href="V3-Pagado.dc.html" class="rise" style="margin-top: 6px; background: #FFFFFF; border-radius: 20px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; text-decoration: none; color: #121212; box-shadow: 0 1px 2px rgba(18,18,18,.04); animation-delay: 0.24s"><span style="position: relative; width: 40px; height: 40px; flex: 0 0 40px; border-radius: 20px; background: #FF8C6E; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600">Melanie le pagó 20,00 € a Diego</span><span class="n" style="display: block; font-size: 13px; color: #55554E">Pago · Transferencia</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8E8E86" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+<div style="margin-top: 16px; background: #FFFFFF; border-radius: 22px; padding: 14px 16px; display: flex; gap: 12px; align-items: center">
+<span style="flex: 1; min-width: 0"><span style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700">Avisos en el teléfono<span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #E0E0D8; font-size: 11px; font-weight: 700; display: flex; align-items: center; color: #3D3D38">Pronto</span></span>
+<span style="display: block; margin-top: 2px; font-size: 13px; color: #55554E">Recordatorio para saldar cada domingo y aviso cuando Melanie registre un gasto.</span></span></div>
+<a href="V3-Ajustes.dc.html" style="margin-top: 8px; min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px">Ver en Ajustes</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { unread: true }; }
+renderVals() {
+  const u = this.state.unread;
+  return { unread: u, markRead: () => this.setState({ unread: !u }), markLabel: u ? 'Marcar leído' : 'Marcar no leído', headline: u ? '2 novedades de Melanie' : 'Estás al día ✓' };
+}
+}
+</script>
+</body>
+</html>

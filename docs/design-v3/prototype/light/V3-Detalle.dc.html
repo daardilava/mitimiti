@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Detalle del gasto</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#121212}
+.n{font-variant-numeric:tabular-nums;letter-spacing:-0.04em}
+@keyframes mm-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes mm-jump{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-14px) scale(1.04,.96)}60%{transform:translateY(0) scale(.97,1.03)}}
+@keyframes mm-shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes mm-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03,.97)}}
+@keyframes mm-blinkk{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes mm-drop{0%{transform:translateY(0);opacity:1}100%{transform:translateY(16px);opacity:0}}
+@keyframes mm-tilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg)}60%{transform:rotate(3deg)}}
+@keyframes mm-lookk{0%,35%,100%{transform:translateX(0)}45%,80%{transform:translateX(5px)}}
+@keyframes mm-tw{0%,100%{transform:scale(.6) rotate(0);opacity:.5}50%{transform:scale(1.15) rotate(25deg);opacity:1}}
+@keyframes mm-wiggle{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-8deg)}93%{transform:rotate(7deg)}97%{transform:rotate(-3deg)}}
+@keyframes mm-z{0%{transform:translate(0,0);opacity:0}30%{opacity:1}100%{transform:translate(14px,-28px);opacity:0}}
+.mm-blink{transform-box:fill-box;transform-origin:center;animation:mm-blinkk 4s infinite}
+.mm-sweat{animation:mm-drop 1.6s ease-in infinite}
+.a-feliz{animation:mm-jump 1.4s ease-in-out infinite}
+.a-contento{animation:mm-bob 3s ease-in-out infinite}
+.a-preocupado{animation:mm-tilt 2.6s ease-in-out infinite;transform-origin:50% 90%}
+.a-dormido{animation:mm-breathe 3.5s ease-in-out infinite}
+.mm-look{animation:mm-lookk 3.2s ease-in-out infinite}
+.mm-twinkle{transform-box:fill-box;transform-origin:center;animation:mm-tw 1.8s ease-in-out infinite}
+.a-contento{animation:mm-bob 3s ease-in-out infinite, mm-wiggle 7s ease-in-out infinite}
+.mm-zz{animation:mm-z 2.4s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.a-feliz,.a-contento,.a-preocupado,.a-dormido,.mm-zz,.mm-sweat,.mm-blink,.mm-look,.mm-twinkle{animation:none}}
+.scroll::-webkit-scrollbar{display:none}.scroll{scrollbar-width:none}
+@keyframes cf-fall{0%{transform:translateY(-40px) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(760px) rotate(540deg);opacity:0}}
+.cf{position:absolute;top:0;width:8px;height:12px;border-radius:2px;animation:cf-fall 3.2s linear infinite;pointer-events:none}
+@keyframes in-l{0%{transform:translateX(-46px);opacity:0}60%{opacity:1}100%{transform:translateX(0)}}
+@keyframes in-r{0%{transform:translateX(46px);opacity:0}60%{opacity:1}100%{transform:translateX(0)}}
+@keyframes fade-in{0%,55%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1)}}
+@keyframes rise{0%{transform:translateY(14px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(255,140,110,.55)}100%{box-shadow:0 0 0 14px rgba(255,140,110,0)}}
+.in-l{animation:in-l .9s cubic-bezier(.2,.8,.2,1) both}.in-r{animation:in-r .9s cubic-bezier(.2,.8,.2,1) both}
+.face-in{transform-box:fill-box;transform-origin:center;animation:fade-in 1.3s ease-out both}
+.pop{animation:pop .5s cubic-bezier(.2,.8,.2,1) both}.rise{animation:rise .5s ease-out both}
+.ring{animation:pulse-ring 1.6s ease-out infinite}
+.wait-dash{animation:dash 1.8s linear infinite}@keyframes dash{to{stroke-dashoffset:-38}}
+/*focus*/:focus-visible{outline:3px solid #0E8C7A;outline-offset:2px}input:focus-visible{outline-offset:0}/*press*/button,a{-webkit-tap-highlight-color:transparent;transition:transform .14s cubic-bezier(.2,.8,.2,1)}button:active,a:active{transform:scale(.96)}@keyframes caret{50%{opacity:0}}.caret{animation:caret 1s steps(1) infinite}@media (prefers-reduced-motion: reduce){button:active,a:active{transform:none}.caret{animation:none}}
+@media (prefers-reduced-motion: reduce){.cf{display:none}.in-l,.in-r,.face-in,.pop,.rise,.ring,.wait-dash{animation:none}}
+
+/*touch*/button:not(.bar),[role=radio],[role=tab],[role=checkbox],a[href][style*="display: flex"],a[href][style*="display: inline-flex"]{min-height:44px}button:not(.bar):not([role=gridcell]){min-width:44px}[role=radiogroup][style*="height:"],[role=tablist][style*="height:"]{height:auto!important}
+</style>
+</helmet>
+<div style="width: 100vw; max-width: 100%; height: 100vh; min-height: 640px; position: relative; overflow: hidden; background: #EDEDE6; font-family: 'Hanken Grotesk', sans-serif; color: #121212">
+<div class="scroll" style="height: 100%; overflow-y: auto; box-sizing: border-box; padding: 54px 20px 130px"><div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 52px"><a href="V3-Movimientos.dc.html" aria-label="Volver" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: 0 0 44px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div style="font-size: 17px; font-weight: 700; text-align: center; flex: 1 1 auto">Detalle</div><span style="display: flex; gap: 6px"><a href="V3-Nuevo.dc.html" aria-label="Editar gasto" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></a><button aria-label="Eliminar gasto" onClick="{{ ask }}" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A3361C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></span></div>
+<div style="margin-top: 16px; display: flex; flex-direction: column; align-items: center; text-align: center">
+<span style="width: 60px; height: 60px; border-radius: 20px; background: #DDEFEA; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0A6E60" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.3 10.6a1.2 1.2 0 0 0 1.2 1H18a1.2 1.2 0 0 0 1.2-.9L21 8H6"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg></span>
+<div style="margin-top: 10px; font-size: 17px; font-weight: 600; color: #3D3D38">Lidl</div>
+<div class="n" style="margin-top: 2px; font-size: clamp(40px, 12vw, 50px); font-weight: 700">23,50 €</div>
+<div style="margin-top: 2px; font-size: 14px; color: #55554E">Súper · viernes 27 de noviembre</div>
+</div>
+<div style="margin-top: 18px; background: #FFFFFF; border-radius: 22px; padding: 4px 16px 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; border-bottom: 1px solid #ECECE5"><span style="font-size: 14px; color: #55554E">Pagó</span><span style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600"><span aria-hidden="true" style="width: 28px; height: 28px; flex: 0 0 28px; border-radius: 50%; background: #0C8070; color: #FFFFFF; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center">D</span>Diego</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; min-height: 52px"><span style="font-size: 14px; color: #55554E">División</span><span style="font-size: 15px; font-weight: 600">Mitad y mitad</span></div>
+<div style="margin-top: 6px"><div style="display: flex; align-items: center; gap: 8px; font-size: 14px"><span aria-hidden="true" style="width: 24px; height: 24px; flex: 0 0 24px; border-radius: 50%; background: #0C8070; color: #FFFFFF; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center">D</span><span style="flex: 1">Le toca a Diego</span><span style="color: #55554E">50 %</span><span class="n" style="font-weight: 700; margin-left: 8px">11,75 €</span></div><div aria-hidden="true" style="margin-top: 6px; height: 6px; border-radius: 3px; background: #F1F1EB"><span style="display: block; width: 50%; height: 100%; border-radius: 3px; background: #0E8C7A"></span></div></div><div style="margin-top: 6px"><div style="display: flex; align-items: center; gap: 8px; font-size: 14px"><span aria-hidden="true" style="width: 24px; height: 24px; flex: 0 0 24px; border-radius: 50%; background: #FF8C6E; color: #121212; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center">M</span><span style="flex: 1">Le toca a Melanie</span><span style="color: #55554E">50 %</span><span class="n" style="font-weight: 700; margin-left: 8px">11,75 €</span></div><div aria-hidden="true" style="margin-top: 6px; height: 6px; border-radius: 3px; background: #F1F1EB"><span style="display: block; width: 50%; height: 100%; border-radius: 3px; background: #FF8C6E"></span></div></div>
+</div>
+<div style="margin-top: 10px; background: #DDEFEA; border-radius: 18px; padding: 14px 16px; display: flex; gap: 10px; align-items: center; font-size: 14px; font-weight: 600; color: #0A4F45"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A4F45" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>Por este gasto, Melanie te debe 11,75 €.</div>
+<div style="margin-top: 10px; background: #FFFFFF; border-radius: 22px; padding: 14px 14px 12px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 15px; font-weight: 700">Entre ustedes</span><span style="font-size: 12px; color: #67675F">Solo lo ven ustedes dos</span></div>
+<div role="group" aria-label="Reacciones" style="margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ reacts }}" as="r" hint-placeholder-count="4"><button aria-pressed="{{ r.on }}" aria-label="{{ r.aria }}" onClick="{{ r.tap }}" style="{{ r.style }}"><span aria-hidden="true" style="font-size: 18px; line-height: 1">{{ r.e }}</span><span class="n" style="{{ r.numStyle }}">{{ r.n }}</span></button></sc-for></div>
+<div role="log" aria-label="Notas" style="margin-top: 12px; display: grid; gap: 8px"><sc-for list="{{ msgs }}" as="m" hint-placeholder-count="1"><div class="rise" style="{{ m.row }}"><span aria-hidden="true" style="{{ m.av }}">{{ m.ini }}</span><span style="{{ m.bubble }}"><span style="display: block; font-size: 14px; line-height: 1.4">{{ m.t }}</span><span style="display: block; margin-top: 2px; font-size: 11px; color: #67675F">{{ m.when }}</span></span></div></sc-for></div>
+<sc-if value="{{ canReply }}"><div style="margin-top: 10px; font-size: 12px; font-weight: 600; color: #55554E">Responder rápido</div><div class="scroll" style="margin: 6px -14px 0; padding: 0 14px; display: flex; gap: 6px; overflow-x: auto"><sc-for list="{{ quick }}" as="q" hint-placeholder-count="3"><button onClick="{{ q.send }}" style="flex: 0 0 auto; min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1.5px solid #D9D9D1; background: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 600; color: #121212; white-space: nowrap">{{ q.t }}</button></sc-for></div></sc-if>
+</div>
+<a href="V3-Recibo.dc.html" style="margin-top: 10px; background: #FFFFFF; border-radius: 18px; min-height: 52px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; text-decoration: none; font-size: 14px; font-weight: 600">Ver el recibo escaneado<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8E8E86" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 120px; pointer-events: none; background: linear-gradient(to bottom, rgba(237,237,230,0), #EDEDE6 45%)"></div><div style="position: absolute; left: 20px; right: 20px; bottom: 34px; display: flex; flex-direction: column; gap: 10px"><a href="V3-Nuevo.dc.html" style="width: 100%; min-height: 52px; border-radius: 26px; border: 0; background: #FFFFFF; color: #121212; font-family: inherit; font-weight: 600; font-size: 15px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; padding: 0 16px; "><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Editar gasto</a></div>
+<sc-if value="{{ confirm }}">
+<div onClick="{{ cancel }}" style="position: absolute; inset: 0; background: rgba(18,18,18,.45)"></div>
+<div role="alertdialog" aria-label="¿Eliminar este gasto?" class="rise" style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; color: #121212; border-radius: 26px 26px 0 0; padding: 10px 20px 34px">
+<div aria-hidden="true" style="width: 36px; height: 5px; border-radius: 3px; background: #D9D9D3; margin: 0 auto 16px"></div>
+<div style="display: flex; gap: 14px; align-items: center"><svg class="a-preocupado" width="56" height="56" viewBox="0 0 200 200" aria-hidden="true" style="overflow: visible"><path d="M97 8A92 92 0 0 0 97 192C107 140 87 60 97 8Z" fill="#0E8C7A"/><path d="M103 8C93 60 113 140 103 192A92 92 0 0 0 103 8Z" fill="#FF8C6E"/><path d="M36 66Q44 44 62 30" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/><path d="M58 76Q72 66 86 74M114 74Q128 66 142 76" fill="none" stroke="#1A2238" stroke-width="6" stroke-linecap="round"/><g class="mm-look"><ellipse cx="73" cy="100" rx="11" ry="14" fill="#1A2238"/><circle cx="77" cy="94" r="4" fill="#FFFFFF"/><ellipse cx="127" cy="100" rx="11" ry="14" fill="#1A2238"/><circle cx="131" cy="94" r="4" fill="#FFFFFF"/></g><path d="M86 132Q100 142 114 132" fill="none" stroke="#1A2238" stroke-width="6.5" stroke-linecap="round"/><circle cx="50" cy="126" r="13" fill="#FFB8A6" opacity="0.6"/><circle cx="150" cy="126" r="13" fill="#FFE3DA" opacity="0.85"/><path class="mm-twinkle" d="M166 30l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#F3C64B"/></svg><div><div style="font-size: 19px; font-weight: 700">¿Eliminar este gasto?</div><div style="margin-top: 4px; font-size: 14px; line-height: 1.45; color: #55554E">Lidl · 23,50 €. El saldo se recalcula y no se puede deshacer.</div></div></div>
+<a href="V3-Movimientos.dc.html" style="margin-top: 18px; min-height: 54px; border-radius: 27px; background: #A3361C; color: #FFFFFF; font-weight: 700; font-size: 16px; text-decoration: none; display: flex; align-items: center; justify-content: center">Eliminar gasto</a>
+<button onClick="{{ cancel }}" style="margin-top: 8px; width: 100%; min-height: 52px; border-radius: 26px; border: 0; background: #F1F1EB; font-family: inherit; font-size: 15px; font-weight: 600; color: #121212">Cancelar</button>
+</div>
+</sc-if>
+<sc-if value="{{ toastOn }}"><div role="status" class="rise" style="position: absolute; left: 16px; right: 16px; top: 56px; z-index: 20; background: #121212; color: #FFFFFF; border-radius: 18px; padding: 10px 10px 10px 12px; display: flex; gap: 10px; align-items: center; box-shadow: 0 12px 30px rgba(18,18,18,.28)"><span class="a-feliz" style="display: inline-flex; flex: 0 0 auto"><svg class="" width="32" height="32" viewBox="0 0 200 200" aria-hidden="true" style="overflow: visible"><path d="M97 8A92 92 0 0 0 97 192C107 140 87 60 97 8Z" fill="#0E8C7A"/><path d="M103 8C93 60 113 140 103 192A92 92 0 0 0 103 8Z" fill="#FF8C6E"/><path d="M36 66Q44 44 62 30" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/><path d="M58 98Q72 84 86 98" fill="none" stroke="#1A2238" stroke-width="8" stroke-linecap="round"/><path d="M114 98Q128 84 142 98" fill="none" stroke="#1A2238" stroke-width="8" stroke-linecap="round"/><path d="M74 124Q100 158 126 124Z" fill="#1A2238"/><circle cx="50" cy="126" r="13" fill="#FFB8A6" opacity="0.6"/><circle cx="150" cy="126" r="13" fill="#FFE3DA" opacity="0.85"/></svg></span><span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600; line-height: 1.35">{{ toastText }}</span><button aria-label="Cerrar aviso" onClick="{{ toastClose }}" style="width: 44px; height: 44px; flex: 0 0 44px; border-radius: 22px; border: 0; background: #2A2A28; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { confirm: false, mine: '', msgs: [['M', '¿Incluye lo del cumple de Ana?', 'Hace 2 h']], toast: '' }; }
+renderVals() {
+  const s = this.state;
+  const EM = [['up', '👍', 'Me parece bien', 1], ['love', '❤️', 'Me encanta', 0], ['lol', '😅', 'Uy', 0], ['ask', '🤔', 'Tengo una duda', 0]];
+  const reacts = EM.map(([k, e, label, base]) => { const on = s.mine === k; const n = base + (on ? 1 : 0);
+    return { e: e, n: n ? String(n) : '', on: on ? 'true' : 'false', aria: label + (n ? ', ' + n + (n === 1 ? ' reacción' : ' reacciones') : ''),
+      tap: () => this.setState({ mine: on ? '' : k }),
+      style: { minHeight: '44px', minWidth: '52px', padding: '0 12px', borderRadius: '22px', border: 0, fontFamily: 'inherit', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', background: on ? '#121212' : '#F1F1EB', color: on ? '#FFFFFF' : '#121212', boxShadow: base && !on ? 'inset 0 0 0 1.5px #FF8C6E' : 'none', transform: on ? 'scale(1.06)' : 'scale(1)', transition: 'transform .18s cubic-bezier(.2,.8,.2,1), background .18s' },
+      numStyle: { fontSize: '13px', fontWeight: 700, display: n ? 'inline' : 'none' } }; });
+  const msgs = s.msgs.map(([w, t, when]) => { const me = w === 'D';
+    return { ini: w, t: t, when: when,
+      row: { display: 'flex', gap: '8px', alignItems: 'flex-end', flexDirection: me ? 'row-reverse' : 'row' },
+      av: { width: '26px', height: '26px', flex: '0 0 26px', borderRadius: '13px', background: me ? '#0C8070' : '#FF8C6E', color: me ? '#FFFFFF' : '#121212', fontSize: '11px', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' },
+      bubble: { maxWidth: '78%', padding: '8px 12px', borderRadius: me ? '16px 16px 4px 16px' : '16px 16px 16px 4px', background: me ? '#DDEFEA' : '#F6F6F1' } }; });
+  const send = (t) => () => { this.setState({ msgs: s.msgs.concat([['D', t, 'Ahora']]), toast: 'Listo. Melanie lo verá en sus avisos.' }); clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toast: '' }), 2800); };
+  const quick = ['Sí, va todo junto', 'No, eso lo pago yo', 'Lo miramos luego'].map((t) => ({ t: t, send: send(t) }));
+  return { confirm: s.confirm, ask: () => this.setState({ confirm: true }), cancel: () => this.setState({ confirm: false }),
+    reacts: reacts, msgs: msgs, quick: quick, canReply: s.msgs.length < 2, toastOn: !!s.toast, toastText: s.toast, toastClose: () => this.setState({ toast: '' }), };
+}
+}
+</script>
+</body>
+</html>
