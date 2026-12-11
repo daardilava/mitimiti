@@ -84,6 +84,10 @@ const light = {
   /** The MitiMiti wordmark on hero surfaces: brand teal, lifted to read on ink, and brand coral. */
   wordmarkGreen: '#3DC4A6',
   wordmarkCoral: '#FF8C6E',
+  /** The small wordmark on Inicio's header, on the background: brand teal and coral ink in light, the lifted pair in
+   * dark. A logotype (WCAG 1.4.3 exempt), still held to 3:1 in tokens.test.ts. */
+  logoMe: '#0E8C7A',
+  logoPartner: '#E4572E',
   /** Welcome, the brand screen (same in both modes): near-black behind, the coral "Crear cuenta" with ink text. */
   brandInk: '#121212',
   brandCoral: '#FF8C6E',
@@ -155,6 +159,8 @@ const dark: Palette = {
   negativeOnInk: '#FF9B80',
   wordmarkGreen: '#3DC4A6',
   wordmarkCoral: '#FF8C6E',
+  logoMe: '#3DC4A6',
+  logoPartner: '#FF8C6E',
   brandInk: '#121212',
   brandCoral: '#FF8C6E',
   onBrandCoral: '#121212',

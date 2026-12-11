@@ -1,26 +1,13 @@
-// Pieces shared by Escanear and Dictar (docs/PLAN.md › Scan + Dictate): the Premium badge with its crown, a bottom
-// sheet of choices, and the words for a split. A Free couple never gets here: the paywall opens instead. Colours from useTheme(); the crown always comes with the word "Premium".
+// Pieces shared by Escanear and Dictar (docs/PLAN.md › Scan + Dictate): a bottom sheet of choices, and the words for
+// a split. A Free couple never gets here: the paywall opens instead. Colours from useTheme().
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Couple } from '@/api/expenses';
 import type { SplitMode } from '@/lib/splits';
-import { Crown } from './Crown';
 import { BottomSheet } from './Sheet';
 import { font, radius, space, touch } from './tokens';
 import { makeStyles, useTheme } from './theme';
-import { useI18n, type Messages } from '@/i18n';
-
-/** "👑 Premium": a label, so the crown is never the only cue. */
-export function CrownBadge() {
-  const { m } = useI18n();
-  const styles = useStyles();
-  return (
-    <View style={styles.badge} aria-hidden>
-      <Crown size={14} />
-      <Text style={styles.badgeText}>{m.premium.badge}</Text>
-    </View>
-  );
-}
+import type { Messages } from '@/i18n';
 
 /** A sheet from the bottom with a title; tapping outside or the × closes it. The shared v3 sheet, scrolling. */
 export function Sheet({ visible, title, onClose, children }: { visible: boolean; title: string; onClose: () => void; children: ReactNode }) {
@@ -77,16 +64,6 @@ export function splitLabel(m: Messages, couple: Pick<Couple, 'me' | 'partner'>, 
 }
 
 const useStyles = makeStyles(({ color, type }) => StyleSheet.create({
-  badge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: space[2],
-    paddingVertical: 3,
-    borderRadius: radius.pill,
-    backgroundColor: color.goldTint,
-  },
-  badgeText: { ...type.effect, color: color.goldText },
   choice: {
     flexDirection: 'row',
     alignItems: 'center',

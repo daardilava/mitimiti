@@ -164,11 +164,18 @@ lighter hues on deep tiles (`categoryColors.dark`).
     role switch, 52 × 44 hit area. `ProgressBar` ([ProgressBar.tsx](../src/ui/ProgressBar.tsx)): `surface2` track,
     segments grow in (`fill`). `Card` ([Card.tsx](../src/ui/Card.tsx)): surface radius 22, or `highlight` (hero, 26).
   - `Crown` ([Crown.tsx](../src/ui/Crown.tsx)): the gold Premium coin (`crownArt`); `PremiumBadge` and Escanear /
-    Dictar's badge are gold chips with the crown and the word Premium.
+    Dictar's pills show the crown coin (their spoken label says Premium).
   - Toast: hero card, radius 18, a × to close, rises in; still 6 s on screen (v3's 2.8 s would shorten error
     messages).
-  - Not yet: the floating hero tab bar and the header avatar that opens Ajustes (with Inicio's restyle, since they
-    change every tab's layout), and haptics (native: next store build).
+  - `TabBar` ([TabBar.tsx](../src/ui/TabBar.tsx)): a floating `hero` pill, icons only (each tab keeps its spoken
+    name), the raised "+" with a ring in the background colour, a fade behind it; hidden while the keyboard is up.
+    Tab screens get bottom room from `Screen` (`InTabs`). Ajustes stays a tab until Metas exists (D8).
+  - `ProfileButton` ([ProfileButton.tsx](../src/ui/ProfileButton.tsx)): your 44 px avatar at the right of a tab
+    header (Inicio, Movimientos, Resumen); opens Ajustes.
+  - `ExpenseRow` / `PaymentRow`: the category on a neutral 40 px circle (D9); `onHero` for the Recientes card.
+  - Escanear / Dictar and Inicio's shortcuts are 48 px pills with the crown coin in a corner; the crown legend and
+    the spoken "Premium" stay.
+  - Not yet: haptics (native: next store build).
   Budgets: green up to 79 %, amber from 80 %, red when over; text always says the state. Premium locks say
   **Premium** in text, never only with an icon ([src/ui/Premium.tsx](../src/ui/Premium.tsx)).
 - **Icons:** 24 × 24 canvas, 1.8 px stroke, round caps.

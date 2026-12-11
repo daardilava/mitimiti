@@ -12,6 +12,7 @@ import { Chip, SearchField, Segmented } from '@/ui/Form';
 import { Icon } from '@/ui/Icon';
 import { PeriodNav } from '@/ui/PeriodNav';
 import { Pending, Screen } from '@/ui/Screen';
+import { ProfileButton } from '@/ui/ProfileButton';
 import { SpendCard } from '@/ui/SpendChart';
 import { font, radius, space } from '@/ui/tokens';
 import { makeStyles, useTheme } from '@/ui/theme';
@@ -63,7 +64,7 @@ export default function Activity() {
 
   if (!view || !couple.data) {
     return (
-      <Screen title={m.activityScreen.title}>
+      <Screen title={m.activityScreen.title} action={<ProfileButton />}>
         <Pending
           failed={couple.isError || expenses.isError || settlements.isError}
           onRetry={() => [coupleKey, expenseKeys.all, balanceKeys.settlements].forEach((queryKey) => client.invalidateQueries({ queryKey }))}
@@ -95,7 +96,7 @@ export default function Activity() {
   const move = (delta: number) => (period === 'range' ? setCustom(shiftRange(custom, delta, todayIso)) : setAnchor(shiftPeriod(period, anchor, delta)));
 
   return (
-    <Screen title={m.activityScreen.title}>
+    <Screen title={m.activityScreen.title} action={<ProfileButton />}>
       <Segmented label={m.activityScreen.periodLabel} options={periods} value={period} onChange={setPeriod} />
 
       <PeriodNav

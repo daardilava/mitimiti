@@ -581,6 +581,9 @@ coral) wait for one store release.
   Inicio's restyle.)
 - [ ] Restyle, one flow per PR, no behaviour change: Inicio → Nuevo gasto → Detalle → Movimientos → Resumen +
   Presupuestos → Saldar + Pagado → Ajustes + Perfil + Premium → onboarding → legal.
+  - [x] Inicio: floating hero tab bar (Ajustes still a tab, D8), header avatar → Ajustes on Inicio, Movimientos and
+    Resumen, the balance stack (coral card, or «Están a mano» with Miti feliz), pills for Escanear / Dictar and the
+    shortcuts, Recientes on the hero card; rows on neutral circles (D9).
 - [ ] Store release: `expo-haptics`, icons re-rendered with the new coral, splash; bump `version`.
 - [ ] New features, each with migration + RLS + SQL tests: Gastos fijos, reactions and notes, Avisos, couple streak
   with shields and achievements, Metas (then the tab bar per D8), custom categories.

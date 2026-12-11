@@ -1,20 +1,21 @@
-// Inicio › "Agregar un gasto" (docs/DESIGN.md › 05): Escanear and Dictar side by side, both Premium. A Free couple's
-// tap opens the paywall with that benefit first (src/lib/premium.ts decides). The badge says "Premium" in words, so the crown is never the
-// only cue; the legend line lives under the shortcut row below (src/ui/Shortcuts.tsx).
+// Inicio › "Agregar un gasto" (docs/DESIGN.md › 05): Escanear and Dictar side by side as v3 pills, both Premium. A
+// Free couple's tap opens the paywall with that benefit first (src/lib/premium.ts decides). The crown is never the
+// only cue: the spoken label says "Premium", and the legend line lives under the shortcut row (src/ui/Shortcuts.tsx).
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { usePlan } from '@/api/plan';
 import { canUse, type PremiumFeature } from '@/lib/premium';
-import { CrownBadge } from './Capture';
+import { Crown } from './Crown';
 import { Icon, type IconName } from './Icon';
+import { PressScale } from './Press';
 import { openPaywall } from './Premium';
-import { font, radius, space, touch } from './tokens';
+import { space } from './tokens';
 import { makeStyles, useTheme } from './theme';
 import { useI18n } from '@/i18n';
 
 export function CaptureCards() {
   const { m } = useI18n();
-  const { color, categories } = useTheme();
+  const { color } = useTheme();
   const styles = useStyles();
   const { gate } = usePlan();
   const t = m.capture.home;
@@ -24,35 +25,28 @@ export function CaptureCards() {
     router.push(feature === 'scan' ? '/expense/scan' : '/expense/dictate');
   };
 
-  // Icon tiles: pairs checked in tokens.test.ts (partner avatar, category tiles).
-  const cards: { id: PremiumFeature; icon: IconName; title: string; detail: string; a11y: string; fg: string; bg: string }[] = [
-    { id: 'scan', icon: 'camera', title: t.scan, detail: t.scanDetail, a11y: t.scanA11y, fg: color.partnerText, bg: color.partnerTint },
-    { id: 'dictate', icon: 'mic', title: t.dictate, detail: t.dictateDetail, a11y: t.dictateA11y, fg: categories.casa.color, bg: categories.casa.tint },
+  // v3 pills; the detail line moved into the spoken label. The crown and the "Premium" in that label say the same.
+  const pills: { id: PremiumFeature; icon: IconName; title: string; detail: string; a11y: string }[] = [
+    { id: 'scan', icon: 'camera', title: t.scan, detail: t.scanDetail, a11y: t.scanA11y },
+    { id: 'dictate', icon: 'mic', title: t.dictate, detail: t.dictateDetail, a11y: t.dictateA11y },
   ];
 
   return (
-    <View style={{ gap: space[3] }}>
+    <View style={{ gap: space[2] }}>
       <Text style={styles.title} accessibilityRole="header">
         {t.title}
       </Text>
       <View style={styles.row}>
-        {cards.map((c) => (
-          <Pressable
-            key={c.id}
-            accessibilityRole="button"
-            accessibilityLabel={`${c.a11y}. ${c.detail}`}
-            onPress={() => open(c.id)}
-            style={({ pressed }) => [styles.card, pressed && styles.pressed]}
-          >
-            <View style={styles.cardTop}>
-              <View style={[styles.icon, { backgroundColor: c.bg }]}>
-                <Icon name={c.icon} size={22} color={c.fg} />
-              </View>
-              <CrownBadge />
+        {pills.map((c) => (
+          <PressScale key={c.id} accessibilityRole="button" accessibilityLabel={`${c.a11y}. ${c.detail}`} onPress={() => open(c.id)} style={styles.pill}>
+            <Icon name={c.icon} size={18} color={color.ink} />
+            <Text style={styles.label} numberOfLines={1}>
+              {c.title}
+            </Text>
+            <View style={styles.crown} aria-hidden>
+              <Crown size={20} />
             </View>
-            <Text style={styles.cardTitle}>{c.title}</Text>
-            <Text style={styles.cardDetail}>{c.detail}</Text>
-          </Pressable>
+          </PressScale>
         ))}
       </View>
     </View>
@@ -60,21 +54,19 @@ export function CaptureCards() {
 }
 
 const useStyles = makeStyles(({ color, type }) => StyleSheet.create({
-  title: { ...type.label, color: color.textSecondary, textTransform: 'uppercase', letterSpacing: 0.6 },
-  row: { flexDirection: 'row', gap: space[3] },
-  card: {
+  title: { ...type.label, color: color.textSecondary },
+  row: { flexDirection: 'row', gap: space[2] },
+  pill: {
     flex: 1,
-    minHeight: touch * 3,
-    gap: space[2],
-    padding: space[4],
-    borderRadius: radius.card,
-    borderWidth: 1,
-    borderColor: color.line,
+    height: 48,
+    borderRadius: 24,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 7,
+    paddingHorizontal: space[4],
     backgroundColor: color.surface,
   },
-  pressed: { opacity: 0.7 },
-  cardTop: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: space[1], marginBottom: space[1] },
-  icon: { width: 44, height: 44, borderRadius: radius.tile, alignItems: 'center', justifyContent: 'center' },
-  cardTitle: { ...type.row, fontFamily: font.bodyBold, color: color.ink },
-  cardDetail: { ...type.label, fontFamily: font.body, color: color.textSecondary, lineHeight: 18 },
+  label: { ...type.row, fontSize: 15, color: color.ink, flexShrink: 1 },
+  crown: { position: 'absolute', top: -5, right: -3 },
 }));

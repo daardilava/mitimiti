@@ -1,14 +1,15 @@
-// Inicio's shortcut row (docs/DESIGN.md › 05): Presupuestos · Exportar · Historial. Where
+// Inicio's shortcut row (docs/DESIGN.md › 05): Presupuestos · Exportar · Historial, as v3 pills. Where
 // each goes is src/lib/shortcuts.ts. A Premium one shows a crown and opens the paywall on Free; its spoken label says
 // Premium, and a line under the row says what the crown means, so the icon is never the only cue.
 import { router } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { usePlan } from '@/api/plan';
 import { isLocked, shortcutIds, shortcutTarget, type ShortcutId } from '@/lib/shortcuts';
 import { Crown } from './Crown';
 import { Icon, type IconName } from './Icon';
+import { PressScale } from './Press';
 import { openPaywall } from './Premium';
-import { font, radius, space, touch } from './tokens';
+import { font, space } from './tokens';
 import { makeStyles, useTheme } from './theme';
 import { useI18n } from '@/i18n';
 
@@ -20,17 +21,10 @@ const ICON: Record<ShortcutId, IconName> = {
 
 export function Shortcuts() {
   const { m } = useI18n();
-  const { categories } = useTheme();
+  const { color } = useTheme();
   const styles = useStyles();
   const { gate } = usePlan();
   const ids = shortcutIds();
-
-  // Icon on its tile: pairs already checked at 3:1 in tokens.test.ts (avatar and category tiles).
-  const look: Record<ShortcutId, { fg: string; bg: string }> = {
-    budgets: { fg: categories.ocio.color, bg: categories.ocio.tint },
-    export: { fg: categories.transporte.color, bg: categories.transporte.tint },
-    history: { fg: categories.otros.color, bg: categories.otros.tint },
-  };
 
   const open = (id: ShortcutId) => {
     const target = shortcutTarget(id, gate);
@@ -43,28 +37,25 @@ export function Shortcuts() {
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.row}>
         {ids.map((id) => {
           const locked = isLocked(id, gate);
-          const { fg, bg } = look[id];
           const s = m.home.shortcuts[id];
           return (
-            <Pressable
+            <PressScale
               key={id}
               accessibilityRole="button"
               accessibilityLabel={locked ? `${s.a11y}, ${m.premium.badge}` : s.a11y}
               onPress={() => open(id)}
-              style={({ pressed }) => [styles.tile, pressed && styles.pressed]}
+              style={styles.pill}
             >
-              <View style={[styles.icon, { backgroundColor: bg }]}>
-                <Icon name={ICON[id]} size={22} color={fg} />
-                {locked && (
-                  <View style={styles.crown}>
-                    <Crown size={18} />
-                  </View>
-                )}
-              </View>
+              <Icon name={ICON[id]} size={18} color={color.ink} />
               <Text style={styles.label} numberOfLines={1}>
                 {s.label}
               </Text>
-            </Pressable>
+              {locked && (
+                <View style={styles.crown} aria-hidden>
+                  <Crown size={20} />
+                </View>
+              )}
+            </PressScale>
           );
         })}
       </ScrollView>
@@ -79,24 +70,23 @@ export function Shortcuts() {
 }
 
 const useStyles = makeStyles(({ color, type }) => StyleSheet.create({
-  // The row runs to the screen edges so a long row (Spanish labels, large text) scrolls instead of squeezing.
+  // The row runs to the screen edges so a long row (Spanish labels, large text) scrolls instead of squeezing. The
+  // top padding leaves room for a crown that pokes out of its pill.
   bleed: { marginHorizontal: -space[5] },
-  row: { flexGrow: 1, justifyContent: 'space-between', gap: space[1], paddingHorizontal: space[5] },
-  tile: { minWidth: 60, minHeight: touch, alignItems: 'center', gap: space[2], paddingVertical: space[1] },
-  pressed: { opacity: 0.7 },
-  icon: { width: 52, height: 52, borderRadius: radius.option, alignItems: 'center', justifyContent: 'center' },
-  crown: {
-    position: 'absolute',
-    top: -6,
-    right: -6,
-    width: 22,
-    height: 22,
-    borderRadius: 11,
+  row: { flexGrow: 1, gap: space[2], paddingHorizontal: space[5], paddingTop: 6 },
+  pill: {
+    flexGrow: 1,
+    height: 48,
+    borderRadius: 24,
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: color.background,
+    gap: 7,
+    paddingHorizontal: space[4],
+    backgroundColor: color.surface,
   },
-  label: { ...type.label, fontFamily: font.bodySemi, color: color.ink },
+  label: { ...type.row, fontSize: 15, color: color.ink },
+  crown: { position: 'absolute', top: -5, right: -3 },
   legend: { flexDirection: 'row', alignItems: 'center', gap: space[2] },
   legendText: { ...type.label, fontFamily: font.body, color: color.textSecondary },
 }));

@@ -8,6 +8,7 @@ import { monthSummary, sharedCountLabel } from '@/lib/summary';
 import { Icon, type IconName } from '@/ui/Icon';
 import { PeriodNav } from '@/ui/PeriodNav';
 import { NavButton, Pending, Screen } from '@/ui/Screen';
+import { ProfileButton } from '@/ui/ProfileButton';
 import { font, radius, space } from '@/ui/tokens';
 import { makeStyles, useTheme } from '@/ui/theme';
 import { useI18n } from '@/i18n';
@@ -28,7 +29,7 @@ export default function Summary() {
 
   if (!summary || !couple.data) {
     return (
-      <Screen title={m.summaryScreen.title}>
+      <Screen title={m.summaryScreen.title} action={<ProfileButton />}>
         <Pending failed={couple.isError || expenses.isError} onRetry={() => [coupleKey, expenseKeys.all].forEach((queryKey) => client.invalidateQueries({ queryKey }))} />
       </Screen>
     );
@@ -41,7 +42,7 @@ export default function Summary() {
   const overShare = summary.paid.mineMinor - summary.share.mineMinor;
 
   return (
-    <Screen title={m.summaryScreen.title}>
+    <Screen title={m.summaryScreen.title} action={<ProfileButton />}>
       <PeriodNav
         title={d.monthLabel(month)}
         onPrevious={() => setMonth(shiftMonth(month, -1))}

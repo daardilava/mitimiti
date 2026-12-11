@@ -89,6 +89,12 @@ const pairs: Pair[] = [
   ['switchOff', 'background', GRAPHIC, 'switch track off on the background'],
   ['onHero', 'hero', TEXT, 'toast text'],
   ['goldText', 'goldTint', TEXT, 'Premium badge'],
+  // Inicio (v3)
+  ['logoMe', 'background', GRAPHIC, 'first "Miti" of the header wordmark (logotype)'],
+  ['logoPartner', 'background', GRAPHIC, 'second "Miti" of the header wordmark (logotype)'],
+  ['brandInk', 'partner', GRAPHIC, '"Saldar cuentas" pill on the coral balance card'],
+  ['positiveOnInk', 'hero', TEXT, '"Te deben" under an amount on the Recientes card'],
+  ['negativeOnInk', 'hero', TEXT, '"Debes" under an amount on the Recientes card'],
 ];
 
 for (const scheme of ['light', 'dark'] as Scheme[]) {

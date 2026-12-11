@@ -1,9 +1,10 @@
 import { Link, router, type Href } from 'expo-router';
 import type { ReactNode } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from './Icon';
 import { PressScale } from './Press';
+import { tabBarSpace, useInTabs } from './TabBar';
 import { button, radius, space, touch } from './tokens';
 import { useI18n } from '@/i18n';
 import { makeStyles, useTheme } from './theme';
@@ -30,6 +31,9 @@ export function Screen({ title, back, step, lead, footer, header, action, childr
   const { color, type } = useTheme();
   const styles = useStyles();
   const large = step !== undefined || lead !== undefined;
+  const insets = useSafeAreaInsets();
+  // Tab screens scroll their last card out from under the floating tab bar.
+  const below = useInTabs() ? { paddingBottom: tabBarSpace(insets.bottom) } : null;
   return (
     <SafeAreaView style={styles.safe} edges={back || footer ? ['top', 'bottom'] : ['top']}>
       <View style={styles.header}>
@@ -53,7 +57,7 @@ export function Screen({ title, back, step, lead, footer, header, action, childr
         {action ?? (back ? <View style={styles.spacer} /> : null)}
       </View>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        <ScrollView contentContainerStyle={[styles.content, below]} keyboardShouldPersistTaps="handled">
           {large && (
             <View style={{ gap: space[2], marginBottom: space[2] }}>
               <Text style={type.screenTitle} accessibilityRole="header">

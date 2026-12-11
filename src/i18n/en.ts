@@ -308,7 +308,7 @@ export const en: Messages = {
     placeholder: 'E.g. AM482X',
   },
 
-  tabs: { home: 'Home', activity: 'Activity', summary: 'Summary', settings: 'Settings', add: 'Add expense' },
+  tabs: { home: 'Home', activity: 'Activity', summary: 'Summary', settings: 'Settings', add: 'Add expense', profile: 'Your profile and settings' },
 
   home: {
     title: 'Home',

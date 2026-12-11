@@ -311,7 +311,7 @@ export const de: Messages = {
     placeholder: 'z. B. AM482X',
   },
 
-  tabs: { home: 'Start', activity: 'Umsätze', summary: 'Übersicht', settings: 'Einstellungen', add: 'Ausgabe hinzufügen' },
+  tabs: { home: 'Start', activity: 'Umsätze', summary: 'Übersicht', settings: 'Einstellungen', add: 'Ausgabe hinzufügen', profile: 'Dein Profil und Einstellungen' },
 
   home: {
     title: 'Start',

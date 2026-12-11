@@ -333,7 +333,7 @@ export const es = {
     placeholder: 'Ej. AM482X',
   },
 
-  tabs: { home: 'Inicio', activity: 'Movimientos', summary: 'Resumen', settings: 'Ajustes', add: 'Agregar gasto' },
+  tabs: { home: 'Inicio', activity: 'Movimientos', summary: 'Resumen', settings: 'Ajustes', add: 'Agregar gasto', profile: 'Tu perfil y ajustes' },
 
   home: {
     title: 'Inicio',
