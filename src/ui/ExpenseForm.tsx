@@ -1,13 +1,16 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { type Couple, type Expense, type ExpenseInput } from '@/api/expenses';
 import { daysAgo } from '@/lib/dates';
 import { CURRENCY_SYMBOL, formatMoney, parseMoneyInput, toInputText } from '@/lib/money';
 import { expenseEffect, splitShares, type SplitMode } from '@/lib/splits';
 import { Avatar } from './Avatar';
+import { Chip } from './Form';
 import { Icon, type IconName } from './Icon';
+import { PressScale } from './Press';
+import { NavButton } from './Screen';
 import { font, radius, space, touch, type CategoryId, noFocusRing } from './tokens';
 import { makeStyles, useTheme } from './theme';
 import { useI18n } from '@/i18n';
@@ -94,27 +97,29 @@ export function ExpenseForm({ title, saveLabel, couple, initial, draft: prefill,
     });
   };
 
-  const categoryRows = chunk(Object.keys(categories) as CategoryId[], 3);
+  const categoryIds = Object.keys(categories) as CategoryId[];
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <View style={styles.header}>
-          <Pressable accessibilityRole="button" accessibilityLabel={m.ui.close} onPress={() => router.back()} style={styles.iconButton}>
-            <Icon name="close" size={22} color={color.ink} />
-          </Pressable>
-          <Text style={[type.bar, styles.flex]} accessibilityRole="header">
+          <PressScale accessibilityRole="button" accessibilityLabel={m.ui.close} onPress={() => router.back()} style={styles.roundButton}>
+            <Icon name="close" size={18} color={color.ink} />
+          </PressScale>
+          <Text style={[type.bar, styles.title]} accessibilityRole="header" numberOfLines={1}>
             {title}
           </Text>
+          <View style={styles.roundSpacer} />
         </View>
 
         <ScrollView style={styles.flex} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <View style={styles.field}>
+          {/* The amount first and large (DESIGN_V3.md §3, hero figure), the description under it. */}
+          <View style={styles.amountBlock}>
             <Text nativeID="amount-label" style={styles.label}>
               {m.expenseForm.amount}
             </Text>
             <View style={styles.amountRow}>
-              <Text style={[type.screenTitle, { color: color.textSecondary }]}>{CURRENCY_SYMBOL[currency]}</Text>
+              <Text style={styles.symbol}>{CURRENCY_SYMBOL[currency]}</Text>
               <TextInput
                 accessibilityLabel={m.expenseForm.amountA11y(currency)}
                 aria-labelledby="amount-label"
@@ -125,14 +130,11 @@ export function ExpenseForm({ title, saveLabel, couple, initial, draft: prefill,
                 keyboardType={currency === 'COP' ? 'number-pad' : 'decimal-pad'}
                 inputMode={currency === 'COP' ? 'numeric' : 'decimal'}
                 autoFocus={!initial}
-                style={styles.amountInput}
+                // Sized to its digits so the symbol and the code stay next to the number, centred together.
+                style={[styles.amountInput, { width: amountWidth(amountText) }]}
               />
-              <Text style={[type.label, { color: color.textSecondary, fontFamily: font.bodyBold }]}>{currency}</Text>
+              <Text style={styles.code}>{currency}</Text>
             </View>
-          </View>
-
-          <View style={styles.field}>
-            <Text style={styles.label}>{m.expenseForm.description}</Text>
             <TextInput
               accessibilityLabel={m.expenseForm.description}
               value={description}
@@ -145,12 +147,37 @@ export function ExpenseForm({ title, saveLabel, couple, initial, draft: prefill,
           </View>
 
           <View style={styles.field}>
+            <Text style={styles.label}>{m.expenseForm.category}</Text>
+            <View style={styles.chips} accessibilityRole="radiogroup">
+              {categoryIds.map((id) => {
+                const cat = categories[id];
+                const on = category === id;
+                return (
+                  <PressScale
+                    key={id}
+                    accessibilityRole="radio"
+                    accessibilityState={{ checked: on }}
+                    accessibilityLabel={cat.name}
+                    onPress={() => setCategory(id)}
+                    style={[styles.catChip, on && styles.chipOn]}
+                  >
+                    <Icon name={cat.icon as IconName} size={16} color={on ? color.onPrimary : color.ink} />
+                    <Text style={[styles.chipText, { color: on ? color.onPrimary : color.ink }]} numberOfLines={1}>
+                      {cat.name}
+                    </Text>
+                  </PressScale>
+                );
+              })}
+            </View>
+          </View>
+
+          <View style={styles.field}>
             <Text style={styles.label}>{m.expenseForm.whoPaid}</Text>
-            <View style={styles.row}>
+            <View style={styles.row} accessibilityRole="radiogroup">
               {[me, partner].map((p) => {
                 const on = paidBy === p.id;
                 return (
-                  <Pressable
+                  <PressScale
                     key={p.id || 'partner'}
                     accessibilityRole="radio"
                     accessibilityState={{ checked: on, disabled: !p.id }}
@@ -159,78 +186,50 @@ export function ExpenseForm({ title, saveLabel, couple, initial, draft: prefill,
                     // Until the partner joins they have no account, so only you can be the payer.
                     disabled={!p.id}
                     onPress={() => setPaidBy(p.id)}
-                    style={[styles.option, styles.payer, on && styles.optionOn, !p.id && { opacity: 0.5 }]}
+                    style={[styles.payer, on && styles.chipOn, !p.id && { opacity: 0.5 }]}
                   >
-                    <Avatar name={p.name} isMe={p.id === me.id} avatar={p.avatar} size={36} />
-                    <Text style={[type.row, { fontFamily: font.bodyBold, flexShrink: 1 }]} numberOfLines={1}>
+                    <Avatar name={p.name} isMe={p.id === me.id} avatar={p.avatar} size={30} />
+                    <Text style={[styles.chipText, { fontSize: 15, flexShrink: 1, color: on ? color.onPrimary : color.ink }]} numberOfLines={1}>
                       {p.name}
                     </Text>
-                  </Pressable>
+                  </PressScale>
                 );
               })}
             </View>
           </View>
 
           <View style={styles.field}>
-            <Text style={styles.label}>{m.expenseForm.category}</Text>
-            {categoryRows.map((rowIds) => (
-              <View key={rowIds[0]} style={styles.row}>
-                {rowIds.map((id) => {
-                  const cat = categories[id];
-                  const on = category === id;
-                  return (
-                    <Pressable
-                      key={id}
-                      accessibilityRole="radio"
-                      accessibilityState={{ checked: on }}
-                      accessibilityLabel={cat.name}
-                      onPress={() => setCategory(id)}
-                      style={[styles.option, styles.category, on && styles.optionOn]}
-                    >
-                      <View style={[styles.catTile, { backgroundColor: cat.tint }]}>
-                        <Icon name={cat.icon as IconName} size={20} color={cat.color} />
-                      </View>
-                      <Text style={[type.label, { color: color.ink }]} numberOfLines={1}>
-                        {cat.name}
-                      </Text>
-                    </Pressable>
-                  );
-                })}
-              </View>
-            ))}
-          </View>
-
-          <View style={styles.field}>
             <Text style={styles.label}>{m.expenseForm.howSplit}</Text>
-            {splitOptions.map((o) => {
-              const on = splitMode === o.id;
-              return (
-                <Pressable
-                  key={o.id}
-                  accessibilityRole="radio"
-                  accessibilityState={{ checked: on }}
-                  accessibilityLabel={`${o.title}. ${o.sub}`}
-                  onPress={() => setSplitMode(o.id)}
-                  style={[styles.option, styles.split, on && styles.optionOn]}
-                >
-                  <View style={[styles.ring, { borderColor: on ? color.ink : color.iconOff }]}>
-                    {on && <View style={styles.dot} />}
-                  </View>
-                  <View style={{ flex: 1, gap: 2 }}>
-                    <Text style={[type.row, { fontFamily: font.bodyBold, fontSize: 15 }]}>{o.title}</Text>
-                    <Text style={[type.label, { color: color.textSecondary, fontFamily: font.body }]}>{o.sub}</Text>
-                  </View>
-                </Pressable>
-              );
-            })}
+            <View style={{ gap: space[2] }} accessibilityRole="radiogroup">
+              {splitOptions.map((o) => {
+                const on = splitMode === o.id;
+                return (
+                  <PressScale
+                    key={o.id}
+                    accessibilityRole="radio"
+                    accessibilityState={{ checked: on }}
+                    accessibilityLabel={`${o.title}. ${o.sub}`}
+                    onPress={() => setSplitMode(o.id)}
+                    scaleTo={0.98}
+                    style={[styles.split, on && styles.splitOn]}
+                  >
+                    <View style={[styles.ring, { borderColor: on ? color.ink : color.iconOff }]}>{on && <View style={styles.dot} />}</View>
+                    <View style={{ flex: 1, gap: 2 }}>
+                      <Text style={[type.row, { fontFamily: font.bodyBold, fontSize: 15 }]}>{o.title}</Text>
+                      <Text style={[type.label, { color: color.textSecondary, fontFamily: font.body }]}>{o.sub}</Text>
+                    </View>
+                  </PressScale>
+                );
+              })}
+            </View>
             {splitMode === 'pct' && (
-              <View style={{ gap: space[2] }}>
-                <Text style={[type.label, { color: color.textSecondary, fontFamily: font.body }]}>
+              <View style={{ gap: space[2], marginTop: space[1] }}>
+                <Text style={styles.label}>
                   {me.name} / {partner.name}
                 </Text>
-                <View style={styles.chips}>
+                <View style={styles.chips} accessibilityRole="radiogroup">
                   {pctChips.map((p) => (
-                    <Chip key={p} label={`${p} / ${100 - p}`} on={myPct === p} onPress={() => setMyPct(p)} />
+                    <Chip key={p} label={`${p} / ${100 - p}`} selected={myPct === p} onPress={() => setMyPct(p)} />
                   ))}
                 </View>
               </View>
@@ -239,9 +238,9 @@ export function ExpenseForm({ title, saveLabel, couple, initial, draft: prefill,
 
           <View style={styles.field}>
             <Text style={styles.label}>{m.expenseForm.date}</Text>
-            <View style={styles.chips}>
+            <View style={styles.chips} accessibilityRole="radiogroup">
               {dateChips.map((d) => (
-                <Chip key={d} label={dl.chipDate(d)} on={spentOn === d} onPress={() => setSpentOn(d)} />
+                <Chip key={d} label={dl.chipDate(d)} selected={spentOn === d} onPress={() => setSpentOn(d)} />
               ))}
             </View>
           </View>
@@ -257,88 +256,64 @@ export function ExpenseForm({ title, saveLabel, couple, initial, draft: prefill,
               {preview}
             </Text>
           )}
-          <Pressable
-            accessibilityRole="button"
-            accessibilityState={{ disabled: !canSave }}
-            disabled={!canSave}
-            onPress={save}
-            style={[styles.primary, !canSave && styles.disabled]}
-          >
-            <Text style={[type.row, { color: color.onPrimary, fontFamily: font.bodyBold }]}>{saving ? m.expenseForm.saving : saveLabel}</Text>
-          </Pressable>
+          <NavButton label={saving ? m.expenseForm.saving : saveLabel} onPress={save} disabled={!canSave} />
         </View>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
 
-function Chip({ label, on, onPress }: { label: string; on: boolean; onPress: () => void }) {
-  const { color, type } = useTheme();
-  const styles = useStyles();
-  return (
-    <Pressable accessibilityRole="radio" accessibilityState={{ checked: on }} accessibilityLabel={label} onPress={onPress} style={[styles.chip, on && styles.chipOn]}>
-      <Text style={[type.label, { fontFamily: font.bodyBold, fontSize: 14, color: on ? color.onPrimary : color.ink }]}>{label}</Text>
-    </Pressable>
-  );
-}
-
-function chunk<T>(items: T[], size: number): T[][] {
-  const rows: T[][] = [];
-  for (let i = 0; i < items.length; i += size) rows.push(items.slice(i, i + size));
-  return rows;
+/** Roughly the width of the typed amount at the hero figure size (60 px, tabular digits ≈ 0.6 em), never under one digit. */
+function amountWidth(text: string) {
+  return Math.max(text.length, 1) * 36 + 8;
 }
 
 const useStyles = makeStyles(({ color, type }) => StyleSheet.create({
-  safe: { flex: 1, backgroundColor: color.surface },
+  safe: { flex: 1, backgroundColor: color.background },
   flex: { flex: 1 },
-  header: {
-    height: 56,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space[1],
-    paddingHorizontal: space[2],
-    borderBottomWidth: 1,
-    borderBottomColor: color.line,
-  },
-  iconButton: { width: touch, height: touch, alignItems: 'center', justifyContent: 'center' },
-  content: { padding: space[5], paddingBottom: 28, gap: space[6] },
+  header: { minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: space[2], paddingHorizontal: space[5] },
+  roundButton: { width: touch, height: touch, borderRadius: touch / 2, backgroundColor: color.surface, alignItems: 'center', justifyContent: 'center' },
+  roundSpacer: { width: touch, height: touch },
+  title: { flex: 1, textAlign: 'center' },
+  content: { paddingHorizontal: space[5], paddingTop: space[2], paddingBottom: 28, gap: space[5] },
+  amountBlock: { alignItems: 'center', gap: space[2] },
   field: { gap: space[2] },
   label: { ...type.label, color: color.textSecondary },
-  amountRow: { flexDirection: 'row', alignItems: 'center', gap: 6, borderBottomWidth: 2, borderBottomColor: color.ink, paddingBottom: 6 },
-  // The underline is the field's border; no focus ring on top of it on web.
-  amountInput: { ...type.hero, flex: 1, minWidth: 0, color: color.ink, padding: 0, minHeight: touch, ...noFocusRing },
+  amountRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch', gap: 6 },
+  symbol: { fontFamily: font.bodyMedium, fontSize: 28, color: color.textTertiary },
+  // A large figure with no box around it; no focus ring on web (the caret shows focus).
+  amountInput: { ...type.figureHero, flexShrink: 1, maxWidth: '78%', textAlign: 'center', padding: 0, minHeight: 64, ...noFocusRing },
+  code: { ...type.label, fontFamily: font.bodyBold, color: color.textTertiary },
   textInput: {
     ...type.body,
+    alignSelf: 'stretch',
     height: 52,
-    borderWidth: 1,
-    borderColor: color.fieldBorder,
-    borderRadius: radius.control,
-    paddingHorizontal: space[4],
+    borderRadius: 26,
+    paddingHorizontal: space[5],
+    backgroundColor: color.surface,
+    textAlign: 'center',
     color: color.ink,
   },
   row: { flexDirection: 'row', gap: space[2] },
-  option: { borderWidth: 1, borderColor: color.line, borderRadius: radius.option, backgroundColor: color.surface },
-  optionOn: { borderColor: color.ink, borderWidth: 2 },
-  payer: { flex: 1, height: 60, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: space[3] },
-  category: { flex: 1, alignItems: 'center', gap: 6, paddingVertical: space[3], paddingHorizontal: space[1] },
-  catTile: { width: 36, height: 36, borderRadius: radius.tile, alignItems: 'center', justifyContent: 'center' },
-  split: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 14, paddingHorizontal: space[4], minHeight: touch },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space[2] },
+  catChip: {
+    height: touch,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 14,
+    borderRadius: touch / 2,
+    backgroundColor: color.surface,
+  },
+  chipOn: { backgroundColor: color.ink },
+  chipText: { fontFamily: font.bodySemi, fontSize: 14 },
+  payer: { flex: 1, height: 52, flexDirection: 'row', alignItems: 'center', gap: 10, paddingLeft: 11, paddingRight: space[4], borderRadius: 26, backgroundColor: color.surface },
+  split: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 14, paddingHorizontal: space[4], minHeight: touch, borderRadius: radius.option, borderWidth: 2, borderColor: color.surface, backgroundColor: color.surface },
+  // Picked option: a 2 px ink ring (DESIGN_V3.md §4, "Selected").
+  splitOn: { borderColor: color.ink },
   ring: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   dot: { width: 10, height: 10, borderRadius: 5, backgroundColor: color.ink },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space[2] },
-  chip: {
-    height: touch,
-    paddingHorizontal: 18,
-    borderRadius: touch / 2,
-    borderWidth: 1,
-    borderColor: color.fieldBorder,
-    backgroundColor: color.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  chipOn: { backgroundColor: color.ink, borderColor: color.ink },
-  footer: { paddingHorizontal: space[5], paddingTop: space[3], paddingBottom: space[5], gap: 10, borderTopWidth: 1, borderTopColor: color.line },
+  // v3: the pinned button floats on the background, no rule above it.
+  footer: { paddingHorizontal: space[5], paddingTop: space[3], paddingBottom: space[3], gap: 10, backgroundColor: color.background },
   preview: { ...type.label, fontFamily: font.bodyBold, fontSize: 14, textAlign: 'center' },
-  primary: { height: 52, borderRadius: radius.control, backgroundColor: color.ink, alignItems: 'center', justifyContent: 'center' },
-  disabled: { opacity: 0.4 },
 }));
