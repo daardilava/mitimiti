@@ -15,6 +15,7 @@ import {
   verifySignUp,
   type SignUpInput,
 } from '@/lib/authFlow';
+import { DEV_BYPASS_AUTH } from '@/lib/session';
 import { rememberSignIn } from './lastSignIn';
 
 export { authErrorMessage } from '@/lib/authFlow';
@@ -73,7 +74,7 @@ export function usePasswordReset() {
 }
 
 /** Google or Apple in the system browser (a popup on web). Resolves false when the person closed it. */
-export function useOAuth() {
+function useClerkOAuth() {
   const { startSSOFlow } = useSSO();
 
   return useCallback(
@@ -97,6 +98,11 @@ export function useOAuth() {
     [startSSOFlow],
   );
 }
+
+/** Sample-data mode (EXPO_PUBLIC_DEV_BYPASS_AUTH=1) has no ClerkProvider, so useSSO would throw on Welcome. The flag is
+ * fixed at build time, so the same hook runs on every render. */
+const useNoOAuth = () => async (_provider: Provider): Promise<boolean> => false;
+export const useOAuth = DEV_BYPASS_AUTH ? useNoOAuth : useClerkOAuth;
 
 /** Ends the Clerk session on this device. The guards then show Welcome and the root layout clears cached data. */
 export async function signOut(): Promise<void> {

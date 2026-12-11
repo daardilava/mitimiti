@@ -188,7 +188,7 @@ describe('app and database agree on every split (gate: Balance is right)', () =>
       payments.push(net > 0 ? { fromUser: ANA, toUser: DIEGO, amountMinor: paid } : { fromUser: DIEGO, toUser: ANA, amountMinor: paid });
       await expectBalanceMatches();
     }
-  });
+  }, 60_000); // up to 60 sequential RPCs: over 5 s on a slower machine
 
   it('settling everything leaves both at zero', async () => {
     const net = netBalance([...model.values()], payments, DIEGO);

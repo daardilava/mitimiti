@@ -9,6 +9,7 @@ const EVE = 'user_eve';
 
 let as: As;
 let paymentId: string;
+let yesterday: string; // record_settlement only accepts today ± 1 day (20261204020000_security_hardening.sql)
 
 const net = async (user: string) => {
   const [row] = await as<{ net_minor: string }>(user, `select net_minor from balance_view where user_id = $1`, [user]);
@@ -21,14 +22,16 @@ beforeAll(async () => {
   await as(ANA, `select join_household($1, 'Ana')`, [h.join_code]);
   await as(DIEGO, `select upsert_expense(null, $1, 100000, 'super', 'Mercado', '2026-12-01', 'half')`, [DIEGO]);
   await as(EVE, `select create_household('Eve', 'Bob', 'COP', 'half', 50::smallint)`);
-  const [t] = await as<{ id: string }>(ANA, `select (record_settlement(30000, 'transfer', '2026-12-03')).id`);
+  const [d] = await as<{ day: string }>(ANA, `select (current_date - 1)::text as day`);
+  yesterday = d.day;
+  const [t] = await as<{ id: string }>(ANA, `select (record_settlement(30000, 'transfer', $1::date)).id`, [yesterday]);
   paymentId = t.id;
 }, 60_000);
 
 describe('delete_settlement', () => {
   it('keeps the date the phone sent', async () => {
     const [t] = await as<{ paid_on: string }>(ANA, `select paid_on::text from settlements where id = $1`, [paymentId]);
-    expect(t.paid_on).toBe('2026-12-03');
+    expect(t.paid_on).toBe(yesterday);
     expect(await net(DIEGO)).toBe(20000);
   });
 
