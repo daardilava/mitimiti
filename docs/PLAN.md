@@ -588,6 +588,9 @@ coral) wait for one store release.
     description under it, categories as wrapping chips, payer pills, split options with the 2 px ink ring, pill
     save button. Kept from today: the system keyboard and the split inline; V3-Nuevo's number pad, split sheet,
     «Repetir», «+ Crear» and «¡Gasto guardado!» screen are behaviour or new features, for later.
+  - [x] Detalle: round header buttons, the category on a neutral tile, a 48 px amount, the split card with
+    progress bars, Editar pinned at the bottom, Miti atento in the delete sheet. «Entre ustedes» (reactions, notes)
+    and the scanned-receipt link are later features.
 - [ ] Store release: `expo-haptics`, icons re-rendered with the new coral, splash; bump `version`.
 - [ ] New features, each with migration + RLS + SQL tests: Gastos fijos, reactions and notes, Avisos, couple streak
   with shields and achievements, Metas (then the tab bar per D8), custom categories.

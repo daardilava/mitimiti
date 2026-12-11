@@ -1,19 +1,22 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useCouple, useDeleteExpense, useExpense } from '@/api/expenses';
 import { formatMoney } from '@/lib/money';
 import { expenseEffect, splitShares } from '@/lib/splits';
 import { Avatar } from '@/ui/Avatar';
 import { Icon, type IconName } from '@/ui/Icon';
-import { Loading } from '@/ui/Screen';
+import { Miti } from '@/ui/Miti';
+import { PressScale } from '@/ui/Press';
+import { ProgressBar } from '@/ui/ProgressBar';
+import { Loading, NavButton } from '@/ui/Screen';
 import { BottomSheet } from '@/ui/Sheet';
 import { button, font, radius, space, touch } from '@/ui/tokens';
 import { makeStyles, useTheme } from '@/ui/theme';
 import { useI18n } from '@/i18n';
 
-// 07 · Detalle del gasto
+// 07 · Detalle del gasto (v3: V3-Detalle). «Entre ustedes» (reactions, notes) is a later feature.
 export default function ExpenseDetail() {
   const { m, d } = useI18n();
   const { color, type, categories } = useTheme();
@@ -77,94 +80,92 @@ export default function ExpenseDetail() {
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
       <View style={styles.header}>
-        <Pressable accessibilityRole="button" accessibilityLabel={m.ui.back} onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} style={styles.iconButton}>
-          <Icon name="back" size={22} color={color.ink} />
-        </Pressable>
-        <Text style={[type.bar, { flex: 1 }]} accessibilityRole="header">
+        <PressScale accessibilityRole="button" accessibilityLabel={m.ui.back} onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} style={styles.roundButton}>
+          <Icon name="back" size={18} color={color.ink} />
+        </PressScale>
+        <Text style={[type.bar, styles.title]} accessibilityRole="header" numberOfLines={1}>
           {m.expense.detailTitle}
         </Text>
-        <Pressable accessibilityRole="button" accessibilityLabel={m.expense.edit} onPress={openEdit} style={styles.iconButton}>
-          <Icon name="edit" size={22} color={color.ink} />
-        </Pressable>
-        <Pressable accessibilityRole="button" accessibilityLabel={m.expense.delete} onPress={() => setConfirming(true)} style={styles.iconButton}>
-          <Icon name="trash" size={22} color={color.negative} />
-        </Pressable>
+        <PressScale accessibilityRole="button" accessibilityLabel={m.expense.edit} onPress={openEdit} style={styles.roundButton}>
+          <Icon name="edit" size={18} color={color.ink} />
+        </PressScale>
+        <PressScale accessibilityRole="button" accessibilityLabel={m.expense.delete} onPress={() => setConfirming(true)} style={styles.roundButton}>
+          <Icon name="trash" size={18} color={color.danger} />
+        </PressScale>
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.hero}>
-          <View style={[styles.catTile, { backgroundColor: cat.tint }]}>
-            <Icon name={cat.icon as IconName} size={30} color={cat.color} />
+          {/* v3 (D9): the category on a neutral tile; its colour is kept for Resumen's charts. */}
+          <View style={styles.catTile}>
+            <Icon name={cat.icon as IconName} size={26} color={color.ink} />
           </View>
-          <Text style={[type.row, { fontSize: 17, color: color.textSecondary, textAlign: 'center' }]}>{expense.description}</Text>
-          <Text style={[type.balance, { color: color.ink }]} accessibilityLabel={m.expense.amountA11y(amountText)}>
+          <Text style={styles.description}>{expense.description}</Text>
+          <Text style={styles.amount} accessibilityLabel={m.expense.amountA11y(amountText)} adjustsFontSizeToFit numberOfLines={1}>
             {amountText}
           </Text>
-          <Text style={[type.label, { fontFamily: font.body, fontSize: 14, color: color.textSecondary }]}>
+          <Text style={styles.meta}>
             {cat.name} · {d.longDate(expense.spentOn)}
           </Text>
         </View>
 
         <View style={styles.card}>
-          <View style={styles.line}>
+          <View style={[styles.line, styles.divided]}>
             <Text style={styles.muted}>{m.expense.paid}</Text>
-            <Avatar name={payer.name} isMe={payerIsMe} avatar={payer.avatar} />
-            <Text style={[type.row, { fontFamily: font.bodyBold }]}>{payer.name}</Text>
+            <Avatar name={payer.name} isMe={payerIsMe} avatar={payer.avatar} size={28} />
+            <Text style={styles.value}>{payer.name}</Text>
           </View>
-          <View style={styles.divider} />
           <View style={styles.line}>
             <Text style={styles.muted}>{m.expense.split}</Text>
-            <Text style={[type.row, { fontFamily: font.bodyBold, fontSize: 15 }]}>{splitName}</Text>
+            <Text style={styles.value}>{splitName}</Text>
           </View>
-          {[
-            { person: me, isMe: true, amount: mine, pct: myPct, bar: color.me },
-            { person: partner, isMe: false, amount: expense.amountMinor - mine, pct: 100 - myPct, bar: color.partner },
-          ].map((s) => (
-            <View key={s.person.id} style={{ gap: space[2] }} accessible accessibilityLabel={m.expense.shareA11y(s.person.name, fmt(s.amount), s.pct)}>
-              <View style={styles.line}>
-                <Avatar name={s.person.name} isMe={s.isMe} avatar={s.person.avatar} size={28} />
-                <Text style={[type.row, { flex: 1, fontSize: 15 }]}>{m.expense.shareOf(s.person.name)}</Text>
-                <Text style={[type.label, { fontFamily: font.body, color: color.textSecondary }]}>{s.pct}%</Text>
-                <Text style={[type.row, styles.shareAmount]}>{fmt(s.amount)}</Text>
+          <View style={{ gap: space[3], marginTop: space[1] }}>
+            {[
+              { person: me, isMe: true, amount: mine, pct: myPct, bar: color.me },
+              { person: partner, isMe: false, amount: expense.amountMinor - mine, pct: 100 - myPct, bar: color.partner },
+            ].map((s) => (
+              <View key={s.person.id} style={{ gap: 6 }} accessible accessibilityLabel={m.expense.shareA11y(s.person.name, fmt(s.amount), s.pct)}>
+                <View style={[styles.line, { minHeight: 0, gap: space[2] }]}>
+                  <Avatar name={s.person.name} isMe={s.isMe} avatar={s.person.avatar} size={24} />
+                  <Text style={[type.body, { flex: 1, fontSize: 14 }]}>{m.expense.shareOf(s.person.name)}</Text>
+                  <Text style={[type.label, { fontFamily: font.body, fontSize: 14, color: color.textSecondary }]}>{s.pct}%</Text>
+                  <Text style={styles.shareAmount}>{fmt(s.amount)}</Text>
+                </View>
+                <ProgressBar segments={[{ value: s.pct / 100, color: s.bar }]} height={6} />
               </View>
-              <View style={styles.track}>
-                <View style={[styles.fill, { width: `${s.pct}%`, backgroundColor: s.bar }]} />
-              </View>
-            </View>
-          ))}
+            ))}
+          </View>
         </View>
 
         <View style={[styles.effect, { backgroundColor: effectColors.backgroundColor }]}>
-          <Icon name="swap" size={20} color={effectColors.color} />
-          <Text style={[type.row, { flex: 1, fontSize: 15, lineHeight: 21, color: effectColors.color }]}>{effectLine}</Text>
+          <Icon name="swap" size={18} color={effectColors.color} />
+          <Text style={[type.row, { flex: 1, fontSize: 14, lineHeight: 20, color: effectColors.color }]}>{effectLine}</Text>
         </View>
-
-        <Pressable accessibilityRole="button" onPress={openEdit} style={styles.secondary}>
-          <Icon name="edit" size={20} color={color.ink} />
-          <Text style={[type.row, { fontFamily: font.bodyBold }]}>{m.expense.edit}</Text>
-        </Pressable>
       </ScrollView>
 
+      {/* Editar pinned at the bottom (V3-Detalle); still also in the header. */}
+      <View style={styles.footer}>
+        <PressScale accessibilityRole="button" accessibilityLabel={m.expense.edit} onPress={openEdit} style={styles.secondary}>
+          <Icon name="edit" size={18} color={color.ink} />
+          <Text style={[type.row, { fontSize: 15 }]}>{m.expense.edit}</Text>
+        </PressScale>
+      </View>
+
       <BottomSheet visible={confirming} title={m.expense.confirmTitle} closeButton={false} onClose={() => setConfirming(false)}>
-          <Text style={[type.body, { fontSize: 15, color: color.textSecondary, marginBottom: 6 }]}>
+        <View style={styles.confirm}>
+          {/* Miti atento: careful confirmations (DESIGN_V3.md §7). */}
+          <Miti size={52} face="atento" animated />
+          <Text style={[type.body, { flex: 1, fontSize: 14, lineHeight: 20, color: color.textSecondary }]}>
             {m.expense.confirmBody(expense.description, amountText)}
           </Text>
-          {remove.error && (
-            <Text style={[type.label, { color: color.negative }]} accessibilityRole="alert">
-              {m.expense.deleteFailed}
-            </Text>
-          )}
-          <Pressable
-            accessibilityRole="button"
-            disabled={remove.isPending}
-            onPress={confirmDelete}
-            style={[styles.danger, remove.isPending && { opacity: 0.4 }]}
-          >
-            <Text style={[type.row, { fontFamily: font.bodyBold, color: color.onDanger }]}>{remove.isPending ? m.expense.deleting : m.expense.delete}</Text>
-          </Pressable>
-          <Pressable accessibilityRole="button" onPress={() => setConfirming(false)} style={styles.secondary}>
-            <Text style={[type.row, { fontFamily: font.bodyBold }]}>{m.expense.cancel}</Text>
-          </Pressable>
+        </View>
+        {remove.error && (
+          <Text style={[type.label, { color: color.negative }]} accessibilityRole="alert">
+            {m.expense.deleteFailed}
+          </Text>
+        )}
+        <NavButton kind="danger" label={remove.isPending ? m.expense.deleting : m.expense.delete} onPress={confirmDelete} disabled={remove.isPending} />
+        <NavButton kind="secondary" label={m.expense.cancel} onPress={() => setConfirming(false)} />
       </BottomSheet>
     </SafeAreaView>
   );
@@ -172,29 +173,32 @@ export default function ExpenseDetail() {
 
 const useStyles = makeStyles(({ color, type }) => StyleSheet.create({
   safe: { flex: 1, backgroundColor: color.background },
-  header: { height: 56, flexDirection: 'row', alignItems: 'center', gap: space[1], paddingHorizontal: space[2] },
-  iconButton: { width: touch, height: touch, alignItems: 'center', justifyContent: 'center' },
-  content: { paddingHorizontal: space[5], paddingTop: space[1], paddingBottom: 28, gap: space[4] },
-  hero: { alignItems: 'center', gap: 10, paddingTop: space[3], paddingBottom: 6 },
-  catTile: { width: 64, height: 64, borderRadius: radius.card, alignItems: 'center', justifyContent: 'center' },
-  card: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.line, borderRadius: radius.card, padding: 18, gap: space[4] },
-  line: { flexDirection: 'row', alignItems: 'center', gap: space[3] },
-  muted: { ...type.label, fontFamily: font.body, fontSize: 14, color: color.textSecondary, flex: 1 },
-  divider: { height: 1, backgroundColor: color.line },
-  shareAmount: { fontFamily: font.bodyBold, minWidth: 72, textAlign: 'right', fontVariant: ['tabular-nums'] },
-  track: { height: 6, borderRadius: 3, backgroundColor: color.neutralTint, overflow: 'hidden' },
-  fill: { height: '100%', borderRadius: 3 },
-  effect: { flexDirection: 'row', alignItems: 'center', gap: space[3], padding: space[4], borderRadius: radius.option },
+  header: { minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: space[5] },
+  roundButton: { width: touch, height: touch, borderRadius: touch / 2, backgroundColor: color.surface, alignItems: 'center', justifyContent: 'center' },
+  // Centred between the back button and the two actions on the right.
+  title: { flex: 1, textAlign: 'center', marginRight: -(touch + 6) },
+  content: { paddingHorizontal: space[5], paddingTop: space[2], paddingBottom: 28, gap: 10 },
+  hero: { alignItems: 'center', paddingTop: space[2], paddingBottom: space[2] },
+  catTile: { width: 60, height: 60, borderRadius: 20, backgroundColor: color.surface, alignItems: 'center', justifyContent: 'center' },
+  description: { fontFamily: font.bodySemi, fontSize: 17, color: color.textStrong2, textAlign: 'center', marginTop: 10 },
+  amount: { ...type.figureLarge, fontSize: 48, lineHeight: 52, marginTop: 2 },
+  meta: { fontFamily: font.body, fontSize: 14, color: color.textSecondary, marginTop: 2 },
+  card: { backgroundColor: color.surface, borderRadius: radius.card, paddingTop: space[1], paddingHorizontal: space[4], paddingBottom: 14 },
+  line: { flexDirection: 'row', alignItems: 'center', gap: space[2], minHeight: 52 },
+  divided: { borderBottomWidth: 1, borderBottomColor: color.line },
+  muted: { fontFamily: font.body, fontSize: 14, color: color.textSecondary, flex: 1 },
+  value: { ...type.row, fontSize: 15 },
+  shareAmount: { ...type.row, fontFamily: font.bodyBold, fontSize: 14, minWidth: 72, textAlign: 'right', fontVariant: ['tabular-nums'] },
+  effect: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 14, paddingHorizontal: space[4], borderRadius: radius.notice },
+  footer: { paddingHorizontal: space[5], paddingTop: space[3], paddingBottom: space[3], backgroundColor: color.background },
   secondary: {
     height: button.secondary,
     flexDirection: 'row',
     gap: space[2],
     borderRadius: button.secondary / 2,
-    borderWidth: 1,
-    borderColor: color.line,
     backgroundColor: color.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  danger: { height: button.danger, borderRadius: button.danger / 2, backgroundColor: color.danger, alignItems: 'center', justifyContent: 'center' },
+  confirm: { flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: space[2] },
 }));
