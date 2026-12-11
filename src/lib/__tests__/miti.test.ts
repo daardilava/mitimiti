@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MITI_COLORS, mitiSvg, WORDMARK_ON_LIGHT, wordmarkHtml } from '../miti';
+import { MITI_COLORS, MITI_FACES, mitiSvg, WORDMARK_ON_LIGHT, wordmarkHtml } from '../miti';
 
 describe('mitiSvg', () => {
   it('draws Miti at the requested size, on the 200-unit artboard', () => {
@@ -11,6 +11,22 @@ describe('mitiSvg', () => {
   it('uses the brand colours for the two halves and the face', () => {
     const svg = mitiSvg(100);
     for (const c of Object.values(MITI_COLORS)) expect(svg).toContain(`fill="${c}"`);
+  });
+
+  it('every face keeps the two halves and the navy face, in both modes alike', () => {
+    for (const face of MITI_FACES) {
+      const svg = mitiSvg(64, { face });
+      for (const c of Object.values(MITI_COLORS)) expect(svg, face).toContain(`fill="${c}"`);
+    }
+  });
+
+  it('the faces are different drawings, and contento is the default', () => {
+    expect(new Set(MITI_FACES.map((face) => mitiSvg(64, { face }))).size).toBe(MITI_FACES.length);
+    expect(mitiSvg(64)).toBe(mitiSvg(64, { face: 'contento' }));
+  });
+
+  it('only atento has the gold star', () => {
+    for (const face of MITI_FACES) expect(mitiSvg(64, { face }).includes('#F3C64B'), face).toBe(face === 'atento');
   });
 
   it('is hidden from screen readers: the name next to it says it', () => {

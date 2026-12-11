@@ -26,7 +26,7 @@ export function Avatar({ name, isMe, avatar, size = 32 }: { name: string; isMe: 
       {avatar ? (
         <AvatarArt id={avatar} size={size} />
       ) : (
-        <Text style={{ fontFamily: font.bodyBold, fontSize: Math.round(size * 0.42), color: isMe ? color.me : color.partnerText }}>
+        <Text style={{ fontFamily: font.bodyBold, fontSize: Math.round(size * 0.42), color: isMe ? color.meText : color.partnerText }}>
           {name.charAt(0).toUpperCase()}
         </Text>
       )}

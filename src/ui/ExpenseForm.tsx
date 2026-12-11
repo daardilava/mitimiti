@@ -121,7 +121,7 @@ export function ExpenseForm({ title, saveLabel, couple, initial, draft: prefill,
                 value={amountText}
                 onChangeText={setAmountText}
                 placeholder="0"
-                placeholderTextColor={color.disabled}
+                placeholderTextColor={color.textTertiary}
                 keyboardType={currency === 'COP' ? 'number-pad' : 'decimal-pad'}
                 inputMode={currency === 'COP' ? 'numeric' : 'decimal'}
                 autoFocus={!initial}
@@ -138,7 +138,7 @@ export function ExpenseForm({ title, saveLabel, couple, initial, draft: prefill,
               value={description}
               onChangeText={setDescription}
               placeholder={m.expenseForm.descriptionPlaceholder}
-              placeholderTextColor={color.disabled}
+              placeholderTextColor={color.textTertiary}
               maxLength={80}
               style={styles.textInput}
             />

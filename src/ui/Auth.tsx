@@ -18,7 +18,7 @@ export function TextLink({ label, href, onPress, disabled }: { label: string; hr
   // Link asChild rejects style arrays, so flatten.
   const link = (
     <Pressable accessibilityRole="link" onPress={onPress} disabled={disabled} hitSlop={12} style={StyleSheet.flatten([styles.textLink, disabled && { opacity: 0.4 }])}>
-      <Text style={StyleSheet.flatten([type.row, { color: color.me, fontFamily: font.bodyBold, fontSize: 15 }])}>{label}</Text>
+      <Text style={StyleSheet.flatten([type.row, { color: color.meText, fontFamily: font.bodyBold, fontSize: 15 }])}>{label}</Text>
     </Pressable>
   );
   return href ? (

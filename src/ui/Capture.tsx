@@ -62,7 +62,7 @@ export function Choice({ title, detail, selected, disabled, onPress }: { title: 
       onPress={onPress}
       style={[styles.choice, selected && styles.choiceOn, disabled && { opacity: 0.5 }]}
     >
-      <View style={[styles.ring, { borderColor: selected ? color.ink : color.disabled }]}>{selected && <View style={styles.dot} />}</View>
+      <View style={[styles.ring, { borderColor: selected ? color.ink : color.iconOff }]}>{selected && <View style={styles.dot} />}</View>
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={[type.row, { fontFamily: font.bodyBold, fontSize: 15 }]}>{title}</Text>
         {detail ? <Text style={[type.label, { color: color.textSecondary, fontFamily: font.body }]}>{detail}</Text> : null}

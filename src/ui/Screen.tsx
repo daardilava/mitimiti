@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Icon } from './Icon';
-import { radius, space } from './tokens';
+import { font, radius, space } from './tokens';
 import { useI18n } from '@/i18n';
 import { makeStyles, useTheme } from './theme';
 
@@ -140,7 +140,7 @@ export function NavButton({ href, label, kind = 'primary', onPress, disabled, lo
       {loading ? (
         <ActivityIndicator color={textColor} />
       ) : (
-        <Text style={StyleSheet.flatten([type.row, { color: textColor, fontFamily: 'DMSans_700Bold' }])}>{label}</Text>
+        <Text style={StyleSheet.flatten([type.row, { color: textColor, fontFamily: font.bodyBold }])}>{label}</Text>
       )}
     </Pressable>
   );

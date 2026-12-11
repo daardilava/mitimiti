@@ -59,6 +59,7 @@ checks are ticked.
 | 4. Private beta | TestFlight + Play internal, both of us daily ([iOS release](#ios-release)) | — |
 | 5. v1.1 | Budgets, notifications, defaults, CSV | **We trust it:** 2 weeks, 0 corrections |
 | **6. Billing (RevenueCat)** ← now, started early | Premium per couple through the stores, entitlements in Supabase | **Fair paywall:** both phones unlock within seconds; no plan changes the balance |
+| Design v3 — on request, alongside 6 | The v3 redesign ([design v3](#design-v3)): look first, then new features one at a time | **Same app, new look:** every screen in light and dark, no behaviour change |
 
 When a phase starts, give it a section below with goal, tasks as `- [ ]` and acceptance checks.
 
@@ -565,6 +566,30 @@ Program** membership is left for later: everything before step 3 works without i
 - [ ] Dictar on iOS asks for the microphone and speech recognition, and works after allowing both.
 - [ ] Bought on Android, Premium also shows on the partner's iPhone (Phase 6), and the other way round.
 - [ ] Approved by App Review.
+
+### Design v3
+
+Started 2026-12-11 on request, on the branch `design/v3`. Handoff: [design-v3/](design-v3/) (system in
+`DESIGN_V3.md`, decisions and order in `MIGRATION.md`). Decisions D1–D9 are recorded in [DESIGN.md](DESIGN.md).
+Look-only steps ship over the air; native pieces (splash colour, `expo-haptics`, regenerated icons with the new
+coral) wait for one store release.
+
+- [x] Foundations: decisions recorded, v3 tokens and contrast pairs, Hanken Grotesk, splash colours, Miti's four
+  faces with motion that respects Reduce Motion.
+- [ ] Shared components: pill buttons, cards, chips, segmented control, switch, sheet, toast, avatar (teal fill,
+  white letter), progress bar, crown, headers; press scale 0.96.
+- [ ] Restyle, one flow per PR, no behaviour change: Inicio → Nuevo gasto → Detalle → Movimientos → Resumen +
+  Presupuestos → Saldar + Pagado → Ajustes + Perfil + Premium → onboarding → legal.
+- [ ] Store release: `expo-haptics`, icons re-rendered with the new coral, splash; bump `version`.
+- [ ] New features, each with migration + RLS + SQL tests: Gastos fijos, reactions and notes, Avisos, couple streak
+  with shields and achievements, Metas (then the tab bar per D8), custom categories.
+
+**Acceptance checks**
+
+- [ ] Every restyled screen matches its `V3-*` / `V3D-*` prototype by eye, in light and dark.
+- [ ] No behaviour changed: `npm run check` passes after every step, and the balance, splits and payments tests are
+  untouched.
+- [ ] VoiceOver / TalkBack read every restyled screen; Reduce Motion stops every animation.
 
 ## Open questions
 

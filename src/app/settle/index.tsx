@@ -119,7 +119,7 @@ function SettleForm({ couple, direction }: { couple: NonNullable<ReturnType<type
             value={amountText}
             onChangeText={setAmountText}
             placeholder="0"
-            placeholderTextColor={color.disabled}
+            placeholderTextColor={color.textTertiary}
             keyboardType={currency === 'COP' ? 'number-pad' : 'decimal-pad'}
             inputMode={currency === 'COP' ? 'numeric' : 'decimal'}
             selectTextOnFocus

@@ -46,7 +46,7 @@ export function TextField({ ref, label, hint, error, style, icon, trailing, ...i
     <TextInput
       ref={ref}
       accessibilityLabel={label}
-      placeholderTextColor={color.disabled}
+      placeholderTextColor={color.textTertiary}
       style={icon || trailing ? [styles.inlineInput, style] : [styles.input, border, style]}
       {...input}
     />
@@ -80,7 +80,7 @@ export function SearchField({ value, onChangeText, placeholder, label }: { value
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
-        placeholderTextColor={color.disabled}
+        placeholderTextColor={color.textTertiary}
         autoCorrect={false}
         returnKeyType="search"
         style={styles.inlineInput}

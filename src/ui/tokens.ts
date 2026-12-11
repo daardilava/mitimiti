@@ -1,26 +1,50 @@
-// Design tokens from the "Sistema de diseño" board on the canvas, in a light and a dark palette with the same names.
+// Design tokens, v3 (docs/design-v3/DESIGN_V3.md §2): a light and a dark palette with the same names.
 // Screens read colours through useTheme() (src/ui/theme.tsx), never from here directly; no raw hex in components.
-// The dark palette is derived from the UI kit's hues; src/ui/__tests__/tokens.test.ts checks every text and mark
-// pair in both palettes against WCAG (4.5:1 text, 3:1 large text and graphics).
+// src/ui/__tests__/tokens.test.ts checks every text and mark pair in both palettes against WCAG (4.5:1 text, 3:1
+// large text and graphics).
 
 const light = {
-  /** Text and the primary action (buttons, selected chips). */
-  ink: '#1A2238',
+  /** Text and the primary action (buttons, selected chips). Near-black since v3 (was Tinta navy #1A2238). */
+  ink: '#121212',
   /** Text and icons on `ink` fills. */
   onPrimary: '#FFFFFF',
-  background: '#F3F5F4',
+  /** Warm cream behind every screen. */
+  background: '#EDEDE6',
   surface: '#FFFFFF',
-  line: '#E3E6E8',
-  fieldBorder: '#D5D9DD',
-  textSecondary: '#5A6275',
-  tabInactive: '#6B7079',
-  disabled: '#9AA0A8',
-  me: '#1F4FB8',
-  meTint: '#DCE5FA',
-  partner: '#FF7A59',
+  /** Inactive chips, segmented track, rows inside cards. */
+  surface2: '#F1F1EB',
+  /** The back card of a stack (Inicio). */
+  surface3: '#E0E0D8',
+  line: '#ECECE5',
+  fieldBorder: '#D9D9D3',
+  /** Strong secondary text, text buttons ("Deshacer este pago"). */
+  textStrong2: '#3D3D38',
+  textSecondary: '#55554E',
+  /** Small labels and placeholders. */
+  textTertiary: '#67675F',
+  /** Inactive tab labels on the current light tab bar (passes 4.5:1 on surface). */
+  tabInactive: '#67675F',
+  /** Inactive icons and chevrons on cards and on hero, never text (3:1 there). On the cream background it is 2.8:1:
+   * use `textTertiary` for icons drawn straight on the background. */
+  iconOff: '#8E8E86',
+  /** Switch track off; disabled controls. Not for text that must be read. */
+  disabled: '#C9C9C1',
+  /** You: teal, Miti's left half. Fills and marks (bars, dots, switch on); `meText` for text. */
+  me: '#0E8C7A',
+  /** Your avatar fill, and its letter: white in both modes (#F2F2EE on it would be 4.3:1). */
+  meAvatar: '#0C8070',
+  onMeAvatar: '#FFFFFF',
+  /** Teal text on surfaces and the background (links, "Escribir"). */
+  meText: '#0A6E60',
+  /** Info notices and recurring expenses; `meTintText` on it. */
+  meTint: '#DDEFEA',
+  meTintText: '#0A4F45',
+  /** Your partner: coral, Miti's right half. Text on coral is always `onBrandCoral` (#121212), never white. */
+  partner: '#FF8C6E',
   partnerTint: '#FFE3DA',
-  partnerText: '#9E3418',
-  /** Payments and "settled": fills (button, check, bars); `positiveText` for text. */
+  partnerText: '#A3361C',
+  /** Legacy payment / settled greens, kept until the screens that use them are restyled. v3: settled is said in words
+   * with Miti feliz, payment buttons use `ink` (CLAUDE.md, D3). Don't use them in new UI. */
   positive: '#0F7B6C',
   onPositive: '#FFFFFF',
   positiveText: '#0B6E60',
@@ -28,58 +52,75 @@ const light = {
   warning: '#B7791F',
   warningText: '#8A5A00',
   /** "Debes", errors, over budget: text and bars. */
-  negative: '#B4232C',
-  negativeTint: '#FBE4E5',
+  negative: '#A3361C',
+  negativeTint: '#FBE4DD',
   /** The delete button's fill, and its text. */
-  danger: '#B4232C',
+  danger: '#A3361C',
   onDanger: '#FFFFFF',
   info: '#1A3F94',
   infoTint: '#E3E9F8',
-  neutralTint: '#E8EAED',
-  /** The Tinta cards that stay dark in both modes: balance, Presupuestos' month. */
-  hero: '#1A2238',
+  neutralTint: '#F1F1EB',
+  /** Shields, medals, Miti's star (graphics only); `goldText` on `goldTint` for the shield counter chip. */
+  gold: '#F3C64B',
+  goldTint: '#FFF4D4',
+  goldText: '#6B4700',
+  /** The one highlighted card per screen and the tab bar: near-black in light, a raised grey in dark. */
+  hero: '#121212',
   onHero: '#FFFFFF',
+  /** Active tab pill, icon circles and tracks on hero. */
+  heroRaised: '#2A2A28',
   /** Borders on hero surfaces (the outline button on Welcome). */
-  heroLine: '#4A5573',
+  heroLine: '#3A3A37',
   /** Text on hero cards: secondary, then tertiary. */
-  onInk: '#CDD2DE',
-  onInkMuted: '#A9B0C0',
-  /** Bars on hero cards: track, and the three states. Validated with the dataviz script on #16181D, rechecked on Tinta #1A2238 (lightness band,
-   * ≥ 3:1); red↔amber is 7.4 for deutan, so the status text always rides along. */
-  inkTrack: '#36405C',
+  onInk: '#CFCFC7',
+  onInkMuted: '#9C9C94',
+  /** Bars on hero cards: track, and the three states (≥ 3:1 on hero; red↔amber is close for deutan, so the status
+   * text always rides along). */
+  inkTrack: '#2A2A28',
   positiveOnInk: '#2F9E86',
   warningOnInk: '#B8861A',
-  negativeOnInk: '#E5486A',
-  /** The MitiMiti wordmark on hero surfaces: brand green, lifted to read on ink, and brand coral. */
+  negativeOnInk: '#FF9B80',
+  /** The MitiMiti wordmark on hero surfaces: brand teal, lifted to read on ink, and brand coral. */
   wordmarkGreen: '#3DC4A6',
-  wordmarkCoral: '#FF7A59',
-  /** Welcome, the brand screen (same in both modes): Tinta behind, the coral "Crear cuenta" with Tinta text. */
-  brandInk: '#1A2238',
-  brandCoral: '#FF7A59',
-  onBrandCoral: '#1A2238',
+  wordmarkCoral: '#FF8C6E',
+  /** Welcome, the brand screen (same in both modes): near-black behind, the coral "Crear cuenta" with ink text. */
+  brandInk: '#121212',
+  brandCoral: '#FF8C6E',
+  onBrandCoral: '#121212',
   /** Outline button and slogan on brandInk. */
-  brandLine: '#3A4563',
-  onBrandInk: '#D5DAE3',
-  /** Behind sheets and dialogs. */
-  scrim: '#000000',
+  brandLine: '#3A3A37',
+  onBrandInk: '#CFCFC7',
+  /** Miti's eyes and mouth: the old Tinta navy, the same in both modes. */
+  mitiInk: '#1A2238',
+  /** Behind sheets and dialogs (at partial opacity). */
+  scrim: '#121212',
 };
 
 export type Palette = Record<keyof typeof light, string>;
 
 const dark: Palette = {
-  ink: '#ECEEF1',
-  onPrimary: '#1A2238',
-  background: '#0E1220',
-  surface: '#181E30',
-  line: '#283049',
-  fieldBorder: '#3A4360',
-  textSecondary: '#A3A9B3',
-  tabInactive: '#8C929C',
-  disabled: '#5F656E',
-  me: '#86A8F5',
-  meTint: '#22304F',
+  ink: '#F2F2EE',
+  onPrimary: '#121212',
+  background: '#101113',
+  surface: '#1C1D21',
+  surface2: '#26272B',
+  surface3: '#2A2B2F',
+  line: '#2C2D31',
+  fieldBorder: '#3A3B40',
+  textStrong2: '#C9C9C1',
+  textSecondary: '#B0B0A8',
+  textTertiary: '#A3A39B',
+  tabInactive: '#A3A39B',
+  iconOff: '#8E8E86',
+  disabled: '#4A4B50',
+  me: '#0E8C7A',
+  meAvatar: '#0C8070',
+  onMeAvatar: '#FFFFFF',
+  meText: '#4CC9AF',
+  meTint: '#16332E',
+  meTintText: '#7FD9C4',
   partner: '#FF8C6E',
-  partnerTint: '#45261F',
+  partnerTint: '#3A2420',
   partnerText: '#FFB8A6',
   positive: '#13806F',
   onPositive: '#FFFFFF',
@@ -87,30 +128,34 @@ const dark: Palette = {
   positiveTint: '#173A33',
   warning: '#C9922C',
   warningText: '#E9B95C',
-  negative: '#F07A82',
-  negativeTint: '#3D2124',
-  danger: '#C2303A',
-  onDanger: '#FFFFFF',
+  negative: '#FF9B80',
+  negativeTint: '#3A2420',
+  danger: '#FF9B80',
+  onDanger: '#121212',
   info: '#9DB7F5',
   infoTint: '#1D2945',
-  neutralTint: '#232A40',
-  // A step above the dark background, so the hero cards still read as cards.
-  hero: '#1F2740',
-  onHero: '#FFFFFF',
-  heroLine: '#4A5573',
-  onInk: '#CDD2DE',
-  onInkMuted: '#A9B0C0',
-  inkTrack: '#3A4562',
+  neutralTint: '#26272B',
+  gold: '#F3C64B',
+  goldTint: '#3A3220',
+  goldText: '#F3DFA8',
+  hero: '#232428',
+  onHero: '#F2F2EE',
+  heroRaised: '#3A3B40',
+  heroLine: '#3A3B40',
+  onInk: '#CFCFC7',
+  onInkMuted: '#A3A39B',
+  inkTrack: '#3A3B40',
   positiveOnInk: '#2F9E86',
   warningOnInk: '#B8861A',
-  negativeOnInk: '#E5486A',
+  negativeOnInk: '#FF9B80',
   wordmarkGreen: '#3DC4A6',
-  wordmarkCoral: '#FF7A59',
-  brandInk: '#1A2238',
-  brandCoral: '#FF7A59',
-  onBrandCoral: '#1A2238',
-  brandLine: '#3A4563',
-  onBrandInk: '#D5DAE3',
+  wordmarkCoral: '#FF8C6E',
+  brandInk: '#121212',
+  brandCoral: '#FF8C6E',
+  onBrandCoral: '#121212',
+  brandLine: '#3A3A37',
+  onBrandInk: '#CFCFC7',
+  mitiInk: '#1A2238',
   scrim: '#000000',
 };
 
@@ -228,16 +273,20 @@ export const avatarTiles: Record<Scheme, Record<keyof typeof avatarArt.character
 
 export const space = { 1: 4, 2: 8, 3: 12, 4: 16, 5: 20, 6: 24, 8: 32, 12: 48 } as const;
 
-export const radius = { tile: 12, control: 14, option: 16, card: 20, sheet: 24, pill: 28 } as const;
+/** v3 (D7): cards 22, sheets 26, category tiles 14. Buttons become pills in the shared components step; until then
+ * `control` keeps today's 14 so inputs and buttons don't change shape one screen at a time. */
+export const radius = { tile: 14, control: 14, option: 16, card: 22, sheet: 26, pill: 28 } as const;
 
+/** v3 (D6): Hanken Grotesk everywhere, Fredoka 600 only for the wordmark. Loaded in src/app/_layout.tsx. */
 export const font = {
   /** Only the MitiMiti wordmark. */
   brand: 'Fredoka_600SemiBold',
-  /** Titles and big amounts: round and friendly, like Miti. */
-  display: 'Fredoka_700Bold',
-  body: 'DMSans_400Regular',
-  bodySemi: 'DMSans_600SemiBold',
-  bodyBold: 'DMSans_700Bold',
+  /** Titles and big amounts. */
+  display: 'HankenGrotesk_700Bold',
+  body: 'HankenGrotesk_400Regular',
+  bodyMedium: 'HankenGrotesk_500Medium',
+  bodySemi: 'HankenGrotesk_600SemiBold',
+  bodyBold: 'HankenGrotesk_700Bold',
 } as const;
 
 /**

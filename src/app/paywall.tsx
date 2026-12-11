@@ -239,7 +239,7 @@ function PlanOption({ plan, selected, savings, onPress, disabled }: { plan: Plan
           <Text style={styles.saveText}>{m.paywall.save(savings)}</Text>
         </View>
       ) : null}
-      <View style={[styles.ring, { borderColor: selected ? color.ink : color.disabled }]}>{selected && <View style={styles.ringDot} />}</View>
+      <View style={[styles.ring, { borderColor: selected ? color.ink : color.iconOff }]}>{selected && <View style={styles.ringDot} />}</View>
       <View style={{ flex: 1, gap: space[1] }}>
         <Text style={[type.row, { fontFamily: font.bodyBold, fontSize: 17 }]}>{annual ? m.paywall.annual : m.paywall.monthly}</Text>
         {plan.trialDays ? (
