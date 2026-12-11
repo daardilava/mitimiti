@@ -1,9 +1,10 @@
 import { Link, router, type Href } from 'expo-router';
 import type { ReactNode } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Icon } from './Icon';
-import { font, radius, space } from './tokens';
+import { PressScale } from './Press';
+import { button, radius, space, touch } from './tokens';
 import { useI18n } from '@/i18n';
 import { makeStyles, useTheme } from './theme';
 
@@ -19,10 +20,12 @@ interface ScreenProps {
   footer?: ReactNode;
   /** Replaces the header's title text, e.g. Home's avatars and month. `title` still names the screen. */
   header?: ReactNode;
+  /** One control at the right of the header (e.g. the avatar that opens Ajustes). */
+  action?: ReactNode;
   children?: ReactNode;
 }
 
-export function Screen({ title, back, step, lead, footer, header, children }: ScreenProps) {
+export function Screen({ title, back, step, lead, footer, header, action, children }: ScreenProps) {
   const { m } = useI18n();
   const { color, type } = useTheme();
   const styles = useStyles();
@@ -31,19 +34,23 @@ export function Screen({ title, back, step, lead, footer, header, children }: Sc
     <SafeAreaView style={styles.safe} edges={back || footer ? ['top', 'bottom'] : ['top']}>
       <View style={styles.header}>
         {back && (
-          <Pressable accessibilityRole="button" accessibilityLabel={back === 'close' ? m.ui.close : m.ui.back} onPress={() => router.back()} style={styles.iconButton}>
-            <Icon name={back} size={22} color={color.ink} />
-          </Pressable>
+          <PressScale accessibilityRole="button" accessibilityLabel={back === 'close' ? m.ui.close : m.ui.back} onPress={() => router.back()} style={styles.roundButton}>
+            <Icon name={back} size={18} color={color.ink} />
+          </PressScale>
         )}
         {header ? (
-          header
+          <View style={{ flex: 1 }}>{header}</View>
         ) : large ? (
-          step ? <Text style={[type.label, { color: color.textSecondary, fontSize: 15 }]}>{step}</Text> : null
+          <View style={{ flex: 1, alignItems: back ? 'center' : 'flex-start' }}>
+            {step ? <Text style={[type.label, { color: color.textSecondary, fontSize: 15 }]}>{step}</Text> : null}
+          </View>
         ) : (
-          <Text style={back ? type.bar : type.screenTitle} accessibilityRole="header">
+          // Second-level screens centre a 17 px title between the back button and an action (or a spacer).
+          <Text style={[back ? type.bar : type.screenTitle, styles.title, back && { textAlign: 'center' }]} accessibilityRole="header" numberOfLines={1}>
             {title}
           </Text>
         )}
+        {action ?? (back ? <View style={styles.spacer} /> : null)}
       </View>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
@@ -109,11 +116,9 @@ export function Todo({ feature, children }: { feature: string; children: ReactNo
 interface NavButtonProps {
   href?: Href;
   label: string;
-  /** primary: ink · secondary: white with a border · outline: transparent, for dark backgrounds ·
-   * payment: green, only for recording a payment (the UI kit reserves green for that) ·
-   * inverse: white with dark text, for hero cards (balance, Welcome), in light and dark mode alike ·
-   * danger: red, only for deleting (the UI kit reserves red for that) ·
-   * brand: coral with Tinta text, only on the brand screen (Welcome). */
+  /** Pills (v3). primary: ink, 56 · secondary: surface, 52 · outline: transparent, for dark backgrounds ·
+   * payment: recording a payment; ink like primary since v3 (D3) · inverse: light with dark text, for hero cards ·
+   * danger: red, 54, only for deleting, inside a confirmation · brand: coral with ink text, only on Welcome. */
   kind?: 'primary' | 'secondary' | 'outline' | 'payment' | 'inverse' | 'danger' | 'brand';
   onPress?: () => void;
   /** Greyed out and not pressable, e.g. until a form is complete. */
@@ -127,9 +132,10 @@ export function NavButton({ href, label, kind = 'primary', onPress, disabled, lo
   const styles = useStyles();
   const inactive = disabled || loading;
   const textColor = kind === 'secondary' ? color.ink : kind === 'outline' ? color.onHero : kind === 'payment' ? color.onPositive : kind === 'inverse' ? color.hero : kind === 'danger' ? color.onDanger : kind === 'brand' ? color.onBrandCoral : color.onPrimary;
-  const button = (
-    // Link asChild rejects style arrays, so flatten.
-    <Pressable
+  const labelColor = disabled ? color.textTertiary : textColor;
+  const pill = (
+    // Link asChild rejects a style array on its child (it checks these props), so flatten here.
+    <PressScale
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityState={{ disabled: !!inactive, busy: !!loading }}
@@ -138,34 +144,40 @@ export function NavButton({ href, label, kind = 'primary', onPress, disabled, lo
       style={StyleSheet.flatten([styles.button, kind === 'secondary' && styles.buttonSecondary, kind === 'outline' && styles.buttonOutline, kind === 'payment' && styles.buttonPayment, kind === 'inverse' && styles.buttonInverse, kind === 'danger' && styles.buttonDanger, kind === 'brand' && styles.buttonBrand, disabled && styles.buttonDisabled])}
     >
       {loading ? (
-        <ActivityIndicator color={textColor} />
+        <ActivityIndicator color={labelColor} />
       ) : (
-        <Text style={StyleSheet.flatten([type.row, { color: textColor, fontFamily: font.bodyBold }])}>{label}</Text>
+        <Text style={StyleSheet.flatten([kind === 'secondary' ? type.row : type.button, { color: labelColor }, kind === 'secondary' && styles.secondaryLabel])} numberOfLines={1}>
+          {label}
+        </Text>
       )}
-    </Pressable>
+    </PressScale>
   );
   return href && !inactive ? (
     <Link href={href} asChild>
-      {button}
+      {pill}
     </Link>
   ) : (
-    button
+    pill
   );
 }
 
 const useStyles = makeStyles(({ color }) => StyleSheet.create({
   safe: { flex: 1, backgroundColor: color.background },
-  header: { minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: space[1], paddingHorizontal: space[5] },
-  iconButton: { width: 44, height: 44, marginLeft: -space[3], alignItems: 'center', justifyContent: 'center' },
+  header: { minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: space[2], paddingHorizontal: space[5] },
+  roundButton: { width: touch, height: touch, borderRadius: touch / 2, backgroundColor: color.surface, alignItems: 'center', justifyContent: 'center' },
+  spacer: { width: touch, height: touch },
+  title: { flex: 1 },
   content: { padding: space[5], gap: space[4] },
   todo: { gap: space[2], padding: space[4], borderRadius: radius.option, borderWidth: 1, borderStyle: 'dashed', borderColor: color.disabled },
-  button: { height: 52, borderRadius: radius.control, backgroundColor: color.ink, alignItems: 'center', justifyContent: 'center' },
-  buttonSecondary: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.fieldBorder },
+  button: { height: button.primary, borderRadius: button.primary / 2, paddingHorizontal: space[5], backgroundColor: color.ink, alignItems: 'center', justifyContent: 'center' },
+  buttonSecondary: { height: button.secondary, borderRadius: button.secondary / 2, backgroundColor: color.surface, borderWidth: 1, borderColor: color.line },
+  secondaryLabel: { fontSize: 15 },
   buttonOutline: { backgroundColor: 'transparent', borderWidth: 1, borderColor: color.heroLine },
   buttonPayment: { backgroundColor: color.positive },
   buttonInverse: { backgroundColor: color.onHero },
-  buttonDanger: { backgroundColor: color.danger },
+  buttonDanger: { height: button.danger, borderRadius: button.danger / 2, backgroundColor: color.danger },
   buttonBrand: { backgroundColor: color.brandCoral },
-  buttonDisabled: { backgroundColor: color.disabled, borderColor: color.disabled },
-  footer: { paddingHorizontal: space[5], paddingTop: space[3], paddingBottom: space[3], borderTopWidth: 1, borderTopColor: color.line },
+  buttonDisabled: { backgroundColor: color.surface2, borderColor: color.surface2 },
+  // v3: the pinned button floats on the background, no rule above it.
+  footer: { paddingHorizontal: space[5], paddingTop: space[3], paddingBottom: space[3], backgroundColor: color.background },
 }));

@@ -576,8 +576,9 @@ coral) wait for one store release.
 
 - [x] Foundations: decisions recorded, v3 tokens and contrast pairs, Hanken Grotesk, splash colours, Miti's four
   faces with motion that respects Reduce Motion.
-- [ ] Shared components: pill buttons, cards, chips, segmented control, switch, sheet, toast, avatar (teal fill,
-  white letter), progress bar, crown, headers; press scale 0.96.
+- [x] Shared components: pill buttons, cards, chips, segmented control, switch, sheet, toast, avatar (teal fill,
+  white letter), progress bar, crown, headers; press scale 0.96. (The floating tab bar and the header avatar move with
+  Inicio's restyle.)
 - [ ] Restyle, one flow per PR, no behaviour change: Inicio → Nuevo gasto → Detalle → Movimientos → Resumen +
   Presupuestos → Saldar + Pagado → Ajustes + Perfil + Premium → onboarding → legal.
 - [ ] Store release: `expo-haptics`, icons re-rendered with the new coral, splash; bump `version`.

@@ -213,7 +213,7 @@ export function ExpenseForm({ title, saveLabel, couple, initial, draft: prefill,
                   onPress={() => setSplitMode(o.id)}
                   style={[styles.option, styles.split, on && styles.optionOn]}
                 >
-                  <View style={[styles.ring, { borderColor: on ? color.ink : color.disabled }]}>
+                  <View style={[styles.ring, { borderColor: on ? color.ink : color.iconOff }]}>
                     {on && <View style={styles.dot} />}
                   </View>
                   <View style={{ flex: 1, gap: 2 }}>

@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useCouple, useDeleteExpense, useExpense } from '@/api/expenses';
 import { formatMoney } from '@/lib/money';
@@ -8,7 +8,8 @@ import { expenseEffect, splitShares } from '@/lib/splits';
 import { Avatar } from '@/ui/Avatar';
 import { Icon, type IconName } from '@/ui/Icon';
 import { Loading } from '@/ui/Screen';
-import { font, radius, space, touch } from '@/ui/tokens';
+import { BottomSheet } from '@/ui/Sheet';
+import { button, font, radius, space, touch } from '@/ui/tokens';
 import { makeStyles, useTheme } from '@/ui/theme';
 import { useI18n } from '@/i18n';
 
@@ -144,12 +145,7 @@ export default function ExpenseDetail() {
         </Pressable>
       </ScrollView>
 
-      <Modal visible={confirming} transparent animationType="slide" onRequestClose={() => setConfirming(false)}>
-        <Pressable accessibilityLabel={m.ui.close} style={styles.scrim} onPress={() => setConfirming(false)} />
-        <View style={styles.sheet} accessibilityViewIsModal role="dialog" aria-label={m.expense.confirmTitle}>
-          <Text style={[type.heading, { fontSize: 24 }]} accessibilityRole="header">
-            {m.expense.confirmTitle}
-          </Text>
+      <BottomSheet visible={confirming} title={m.expense.confirmTitle} closeButton={false} onClose={() => setConfirming(false)}>
           <Text style={[type.body, { fontSize: 15, color: color.textSecondary, marginBottom: 6 }]}>
             {m.expense.confirmBody(expense.description, amountText)}
           </Text>
@@ -169,8 +165,7 @@ export default function ExpenseDetail() {
           <Pressable accessibilityRole="button" onPress={() => setConfirming(false)} style={styles.secondary}>
             <Text style={[type.row, { fontFamily: font.bodyBold }]}>{m.expense.cancel}</Text>
           </Pressable>
-        </View>
-      </Modal>
+      </BottomSheet>
     </SafeAreaView>
   );
 }
@@ -191,25 +186,15 @@ const useStyles = makeStyles(({ color, type }) => StyleSheet.create({
   fill: { height: '100%', borderRadius: 3 },
   effect: { flexDirection: 'row', alignItems: 'center', gap: space[3], padding: space[4], borderRadius: radius.option },
   secondary: {
-    height: 52,
+    height: button.secondary,
     flexDirection: 'row',
     gap: space[2],
-    borderRadius: radius.control,
+    borderRadius: button.secondary / 2,
     borderWidth: 1,
-    borderColor: color.fieldBorder,
+    borderColor: color.line,
     backgroundColor: color.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  scrim: { flex: 1, backgroundColor: color.scrim, opacity: 0.5 },
-  sheet: {
-    backgroundColor: color.surface,
-    borderTopLeftRadius: radius.sheet,
-    borderTopRightRadius: radius.sheet,
-    paddingHorizontal: space[5],
-    paddingTop: space[6],
-    paddingBottom: 28,
-    gap: space[3],
-  },
-  danger: { height: 52, borderRadius: radius.control, backgroundColor: color.danger, alignItems: 'center', justifyContent: 'center' },
+  danger: { height: button.danger, borderRadius: button.danger / 2, backgroundColor: color.danger, alignItems: 'center', justifyContent: 'center' },
 }));

@@ -51,7 +51,7 @@ function Arrow({ icon, label, onPress, disabled }: { icon: 'back' | 'forward'; l
   const styles = useStyles();
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !!disabled }} disabled={disabled} onPress={onPress} style={styles.arrow}>
-      <Icon name={icon} size={22} color={disabled ? color.disabled : color.ink} />
+      <Icon name={icon} size={22} color={disabled ? color.iconOff : color.ink} />
     </Pressable>
   );
 }

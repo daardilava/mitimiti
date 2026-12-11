@@ -93,6 +93,10 @@ const light = {
   onBrandInk: '#CFCFC7',
   /** Miti's eyes and mouth: the old Tinta navy, the same in both modes. */
   mitiInk: '#1A2238',
+  /** The switch: knob, and the track when off (on, the track is `me`). Off is a mid grey, not `disabled`, so the
+   * control's state reads at 3:1 (WCAG 1.4.11). */
+  switchKnob: '#FFFFFF',
+  switchOff: '#80807A',
   /** Behind sheets and dialogs (at partial opacity). */
   scrim: '#121212',
 };
@@ -157,6 +161,8 @@ const dark: Palette = {
   brandLine: '#3A3A37',
   onBrandInk: '#CFCFC7',
   mitiInk: '#1A2238',
+  switchKnob: '#F2F2EE',
+  switchOff: '#7A7A73',
   scrim: '#000000',
 };
 
@@ -276,7 +282,13 @@ export const space = { 1: 4, 2: 8, 3: 12, 4: 16, 5: 20, 6: 24, 8: 32, 12: 48 } a
 
 /** v3 (D7): cards 22, sheets 26, category tiles 14. Buttons become pills in the shared components step; until then
  * `control` keeps today's 14 so inputs and buttons don't change shape one screen at a time. */
-export const radius = { tile: 14, control: 14, option: 16, card: 22, sheet: 26, pill: 28 } as const;
+export const radius = { tile: 14, control: 14, option: 16, notice: 18, card: 22, cardLarge: 26, sheet: 26, pill: 28 } as const;
+
+/** Button sizes (DESIGN_V3.md §6): pills, radius half the height. */
+export const button = { primary: 56, secondary: 52, danger: 54 } as const;
+
+/** The Premium crown: gold gradient (140°) with a cream crown. Artwork, the same in both modes. */
+export const crownArt = { stops: ['#FFF1BF', '#F3C64B', '#D49A16', '#A8700A'], crown: '#FFFDF5', edge: '#A8700A' } as const;
 
 /** v3 (D6): Hanken Grotesk everywhere, Fredoka 600 only for the wordmark. Loaded in src/app/_layout.tsx. */
 export const font = {
@@ -298,9 +310,19 @@ export function textStyles(c: Palette) {
   return {
     balance: { fontFamily: font.display, fontSize: 52, letterSpacing: -0.8, color: c.ink },
     hero: { fontFamily: font.display, fontSize: 44, letterSpacing: -0.6, color: c.ink },
-    screenTitle: { fontFamily: font.display, fontSize: 32, letterSpacing: -0.3, color: c.ink },
+    /** Tab titles and large onboarding titles (v3 tab title: 28 / 600, tight). */
+    screenTitle: { fontFamily: font.bodySemi, fontSize: 28, letterSpacing: -0.8, color: c.ink },
     heading: { fontFamily: font.display, fontSize: 20, color: c.ink },
+    /** Second-level headers, centred. */
     bar: { fontFamily: font.bodyBold, fontSize: 17, color: c.ink },
+    /** v3 scale (DESIGN_V3.md §3) for screens as they are restyled. Figures are tabular. */
+    figureHero: { fontFamily: font.display, fontSize: 60, lineHeight: 62, letterSpacing: -2.4, fontVariant: ['tabular-nums'] as 'tabular-nums'[], color: c.ink },
+    figureLarge: { fontFamily: font.display, fontSize: 44, lineHeight: 47, letterSpacing: -1.8, fontVariant: ['tabular-nums'] as 'tabular-nums'[], color: c.ink },
+    figureMedium: { fontFamily: font.display, fontSize: 30, lineHeight: 33, letterSpacing: -1.2, fontVariant: ['tabular-nums'] as 'tabular-nums'[], color: c.ink },
+    celebration: { fontFamily: font.display, fontSize: 30, letterSpacing: -0.9, color: c.ink },
+    sheetTitle: { fontFamily: font.bodyBold, fontSize: 19, color: c.ink },
+    button: { fontFamily: font.bodyBold, fontSize: 16, color: c.ink },
+    meta: { fontFamily: font.bodyMedium, fontSize: 12, color: c.ink },
     row: { fontFamily: font.bodySemi, fontSize: 16, color: c.ink },
     body: { fontFamily: font.body, fontSize: 16, lineHeight: 24, color: c.ink },
     label: { fontFamily: font.bodySemi, fontSize: 13, color: c.ink },

@@ -81,6 +81,14 @@ const pairs: Pair[] = [
   ['iconOff', 'hero', GRAPHIC, 'inactive tab icons on the hero tab bar'],
   ['me', 'surface2', GRAPHIC, 'my part of progress bars on their track'],
   ['me', 'background', GRAPHIC, 'my marks on the background'],
+  // Shared components (src/ui)
+  ['textTertiary', 'surface2', TEXT, 'disabled button label'],
+  ['switchKnob', 'me', GRAPHIC, 'switch knob, on'],
+  ['switchKnob', 'switchOff', GRAPHIC, 'switch knob, off'],
+  ['switchOff', 'surface', GRAPHIC, 'switch track off on a card'],
+  ['switchOff', 'background', GRAPHIC, 'switch track off on the background'],
+  ['onHero', 'hero', TEXT, 'toast text'],
+  ['goldText', 'goldTint', TEXT, 'Premium badge'],
 ];
 
 for (const scheme of ['light', 'dark'] as Scheme[]) {

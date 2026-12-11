@@ -5,6 +5,7 @@ import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { usePlan } from '@/api/plan';
 import { isLocked, shortcutIds, shortcutTarget, type ShortcutId } from '@/lib/shortcuts';
+import { Crown } from './Crown';
 import { Icon, type IconName } from './Icon';
 import { openPaywall } from './Premium';
 import { font, radius, space, touch } from './tokens';
@@ -19,7 +20,7 @@ const ICON: Record<ShortcutId, IconName> = {
 
 export function Shortcuts() {
   const { m } = useI18n();
-  const { color, categories } = useTheme();
+  const { categories } = useTheme();
   const styles = useStyles();
   const { gate } = usePlan();
   const ids = shortcutIds();
@@ -56,7 +57,7 @@ export function Shortcuts() {
                 <Icon name={ICON[id]} size={22} color={fg} />
                 {locked && (
                   <View style={styles.crown}>
-                    <Icon name="crown" size={12} color={color.warningText} />
+                    <Crown size={18} />
                   </View>
                 )}
               </View>
@@ -69,7 +70,7 @@ export function Shortcuts() {
       </ScrollView>
       {ids.some((id) => isLocked(id, gate)) && (
         <View style={styles.legend}>
-          <Icon name="crown" size={14} color={color.warningText} />
+          <Crown size={16} />
           <Text style={styles.legendText}>{m.home.shortcuts.crownLegend}</Text>
         </View>
       )}
@@ -93,9 +94,7 @@ const useStyles = makeStyles(({ color, type }) => StyleSheet.create({
     borderRadius: 11,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: color.surface,
-    borderWidth: 2,
-    borderColor: color.background,
+    backgroundColor: color.background,
   },
   label: { ...type.label, fontFamily: font.bodySemi, color: color.ink },
   legend: { flexDirection: 'row', alignItems: 'center', gap: space[2] },

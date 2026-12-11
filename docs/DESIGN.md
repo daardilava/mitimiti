@@ -147,6 +147,28 @@ lighter hues on deep tiles (`categoryColors.dark`).
   ships over the air.
 - **Components:** one primary button per screen. Teal only for you; settled is said in words. Red (`danger`) for
   deleting; the `payment` button kind now looks like `primary` (ink).
+- **Shared components (v3)** in `src/ui/`, so restyled screens reuse them instead of drawing their own:
+  - `PressScale` ([Press.tsx](../src/ui/Press.tsx)): Pressable that scales to 0.96 while pressed (still with
+    Reduce Motion). Under `Link asChild`, pass it a flattened style.
+  - `NavButton` ([Screen.tsx](../src/ui/Screen.tsx)): pills, primary 56 / secondary 52 / danger 54; disabled is
+    `surface2` with `textTertiary`. `Screen` headers: second level has a 44 px round back button, a centred 17 px
+    title and an `action` slot (or a spacer); tabs a 28 px title. The pinned footer has no rule above it.
+  - `BottomSheet` ([Sheet.tsx](../src/ui/Sheet.tsx)): scrim at 45 %, top radius 26, grabber, 19 px title, round ×
+    (off for confirmations with their own Cancelar), rises in. Used by the date picker, the delete confirmation and
+    Escanear's choices (`Sheet` in Capture.tsx wraps it).
+  - `Chip` (pill, 44 h), `Segmented` (pill track on `surface2`, ink selected), `Callout` (info is the teal tint,
+    radius 18), `Stepper` buttons on `surface2` ([Form.tsx](../src/ui/Form.tsx)).
+  - `Avatar`: an initial is a teal disc with a white letter for you, a coral disc with an ink letter for your
+    partner; characters keep the soft tint.
+  - `Switch` ([Switch.tsx](../src/ui/Switch.tsx)): 48 × 28, knob 22, `me` on, `switchOff` off (3:1 both modes),
+    role switch, 52 × 44 hit area. `ProgressBar` ([ProgressBar.tsx](../src/ui/ProgressBar.tsx)): `surface2` track,
+    segments grow in (`fill`). `Card` ([Card.tsx](../src/ui/Card.tsx)): surface radius 22, or `highlight` (hero, 26).
+  - `Crown` ([Crown.tsx](../src/ui/Crown.tsx)): the gold Premium coin (`crownArt`); `PremiumBadge` and Escanear /
+    Dictar's badge are gold chips with the crown and the word Premium.
+  - Toast: hero card, radius 18, a × to close, rises in; still 6 s on screen (v3's 2.8 s would shorten error
+    messages).
+  - Not yet: the floating hero tab bar and the header avatar that opens Ajustes (with Inicio's restyle, since they
+    change every tab's layout), and haptics (native: next store build).
   Budgets: green up to 79 %, amber from 80 %, red when over; text always says the state. Premium locks say
   **Premium** in text, never only with an icon ([src/ui/Premium.tsx](../src/ui/Premium.tsx)).
 - **Icons:** 24 × 24 canvas, 1.8 px stroke, round caps.
