@@ -1,5 +1,5 @@
 // The v3 press feedback (DESIGN_V3.md §6, §8): every touchable scales to 0.96 while pressed. A drop-in for
-// Pressable; with Reduce Motion on it stays still. Haptics join with the next store build (expo-haptics is native).
+// Pressable; with Reduce Motion on it stays still. Haptics live in haptics.ts (success on save and on settle).
 import { useState } from 'react';
 import { Animated, Platform, Pressable, StyleSheet, type GestureResponderEvent, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 import { easeOut, motion, useReduceMotion } from './motion';

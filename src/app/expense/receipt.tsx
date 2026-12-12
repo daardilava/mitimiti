@@ -12,6 +12,7 @@ import { canUseTotal, draftFromReading, type ReceiptReading } from '@/lib/receip
 import { expenseEffect, splitShares, type SplitMode } from '@/lib/splits';
 import { Choice, Sheet, splitLabel } from '@/ui/Capture';
 import { Callout, Chip } from '@/ui/Form';
+import { hapticSuccess } from '@/ui/haptics';
 import { Icon, type IconName } from '@/ui/Icon';
 import { Loading, NavButton } from '@/ui/Screen';
 import { showToast } from '@/ui/Toast';
@@ -118,6 +119,7 @@ function Review({ reading, couple, net }: { reading: ReceiptReading; couple: Cou
       },
       {
         onSuccess: (saved) => {
+          hapticSuccess();
           setReceipt(null);
           router.back();
           showToast(m.entry.toast.added(saved.description, formatMoney(saved.amountMinor, couple.currency)), [

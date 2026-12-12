@@ -624,7 +624,8 @@ coral) wait for one store release.
     card with lines between; Borrar cuenta with each thing that goes on a red-tint circle, borderless, and the
     confirmation box on its own card. Kept from today: every section open (V3 folds them; that is behaviour), no
     separate «Información legal» hub (Ajustes links both texts), the copy.
-- [ ] Store release: `expo-haptics`, icons re-rendered with the new coral, splash; bump `version`.
+- [x] Store release prep (1.0.2): `expo-haptics` (success on save and on settle), icons re-rendered with the new
+  coral, splash, SDK 58 packages updated, `version` 1.0.2. Then build and submit with `npm run ship:release`.
 - [ ] New features, each with migration + RLS + SQL tests: Gastos fijos, reactions and notes, Avisos, couple streak
   with shields and achievements, Metas (then the tab bar per D8), custom categories.
 

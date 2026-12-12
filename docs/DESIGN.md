@@ -57,7 +57,7 @@ for action, teal for you and coral for your partner (Miti's two halves), settled
   confirmations, with a gold star), `dormido` (empty states). Never sad, angry or worried; at most twice per screen.
   `<Miti animated>` gives each face its loop (float, jump, tilt, breathe); off by default and always still with
   Reduce Motion ([src/ui/motion.ts](../src/ui/motion.ts)). Pass `label` when Miti informs ("Miti feliz").
-- **App icon:** Miti on Tinta `#1A2238` (`assets/icon.png`; re-rendered with v3 colours at the next store build); Android adaptive icon with Tinta background and a monochrome layer
+- **App icon:** Miti on Tinta `#1A2238` (`assets/icon.png`; v3 coral `#FF8C6E` from 1.0.2); Android adaptive icon with Tinta background and a monochrome layer
   for themed icons; Google Play icon `assets/store/play-icon-512.png`; favicon for web (development only). All
   rendered from the SVGs by `python scripts/brand-assets.py` (needs Pillow and Google Chrome).
 - **Splash:** Miti (`assets/splash-icon.png`) on cream `#EDEDE6` in light mode and `#101113` in dark,
@@ -175,7 +175,8 @@ lighter hues on deep tiles (`categoryColors.dark`).
   - `ExpenseRow` / `PaymentRow`: the category on a neutral 40 px circle (D9); `onHero` for the Recientes card.
   - Escanear / Dictar and Inicio's shortcuts are 48 px pills with the crown coin in a corner; the crown legend and
     the spoken "Premium" stay.
-  - Not yet: haptics (native: next store build).
+  - Haptics (`src/ui/haptics.ts`, from 1.0.2): a success pulse when an expense is saved (Nuevo gasto, Editar,
+    Escanear) and when a payment is recorded. No keypad taps: amounts use the system keyboard.
   Budgets: green up to 79 %, amber from 80 %, red when over; text always says the state. Premium locks say
   **Premium** in text, never only with an icon ([src/ui/Premium.tsx](../src/ui/Premium.tsx)).
 - **Icons:** 24 × 24 canvas, 1.8 px stroke, round caps.

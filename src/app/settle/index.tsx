@@ -9,6 +9,7 @@ import { halfOf, paymentProblem, settleDirection, settleErrorMessage, settleLead
 import { Avatar } from '@/ui/Avatar';
 import type { AvatarId } from '@/lib/avatars';
 import { Callout, Chip } from '@/ui/Form';
+import { hapticSuccess } from '@/ui/haptics';
 import { Icon, type IconName } from '@/ui/Icon';
 import { NavButton, Pending, Screen } from '@/ui/Screen';
 import { amountWidth } from '@/ui/ExpenseForm';
@@ -71,8 +72,10 @@ function SettleForm({ couple, direction }: { couple: NonNullable<ReturnType<type
     record.mutate(
       { amountMinor, method },
       {
-        onSuccess: (saved) =>
-          router.replace({ pathname: '/settle/done', params: { id: saved.id, amount: String(saved.amountMinor), method: saved.method, from: saved.fromUser, to: saved.toUser } }),
+        onSuccess: (saved) => {
+          hapticSuccess();
+          router.replace({ pathname: '/settle/done', params: { id: saved.id, amount: String(saved.amountMinor), method: saved.method, from: saved.fromUser, to: saved.toUser } });
+        },
       },
     );
 
