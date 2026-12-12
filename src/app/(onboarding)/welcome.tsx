@@ -64,12 +64,18 @@ export default function Welcome() {
 
   return (
     <SafeAreaView style={styles.safe}>
-      {/* Tinta behind in both modes: light status bar text, whatever the phone's mode. */}
-      <StatusBar style="light" />
+      {/* v3: the cream background in light mode, so the status bar follows the phone's mode again. */}
+      <StatusBar style="auto" />
+      <View style={styles.top}>
+        <Wordmark size={26} onBackground />
+      </View>
       <View style={styles.hero}>
-        <Miti size={176} />
-        <Wordmark size={44} />
-        <Text style={[type.body, styles.tagline]}>{m.welcome.tagline}</Text>
+        <View style={styles.miti}>
+          <Miti size={150} animated />
+        </View>
+        <Text style={styles.tagline} accessibilityRole="header">
+          {m.welcome.tagline}
+        </Text>
       </View>
       {notice && (
         <View accessibilityLiveRegion="polite">
@@ -83,9 +89,9 @@ export default function Welcome() {
               <Text style={[type.label, styles.last]}>{provider ? m.welcome.lastWith(provider) : m.welcome.lastAs(returning.email ?? '')}</Text>
             )}
             {provider ? (
-              <NavButton label={m.authUi.continueWith(provider)} kind="brand" onPress={continueWithProvider} loading={oauthBusy} />
+              <NavButton label={m.authUi.continueWith(provider)} onPress={continueWithProvider} loading={oauthBusy} />
             ) : (
-              <NavButton href={{ pathname: '/sign-in', params: returning.email ? { email: returning.email } : {} }} label={m.welcome.signIn} kind="brand" />
+              <NavButton href={{ pathname: '/sign-in', params: returning.email ? { email: returning.email } : {} }} label={m.welcome.signIn} />
             )}
             {error && (
               <Text style={[type.label, styles.last]} accessibilityLiveRegion="polite">
@@ -94,8 +100,9 @@ export default function Welcome() {
             )}
           </>
         )}
-        <NavButton href={to('setup')} label={m.welcome.create} kind={returning ? 'outline' : 'brand'} disabled={oauthBusy} />
-        <NavButton href={to('join')} label={m.welcome.haveCode} kind="outline" />
+        {/* v3: one ink pill (the way back when returning, Crear cuenta otherwise), the rest white. */}
+        <NavButton href={to('setup')} label={m.welcome.create} kind={returning ? 'secondary' : 'primary'} disabled={oauthBusy} />
+        <NavButton href={to('join')} label={m.welcome.haveCode} kind="secondary" />
         {/* Sample-data mode has no Clerk to log in to. */}
         {!DEV_BYPASS_AUTH && (
           <Pressable accessibilityRole="link" hitSlop={12} style={styles.signIn} onPress={logIn} disabled={leaving || oauthBusy}>
@@ -108,10 +115,13 @@ export default function Welcome() {
 }
 
 const useStyles = makeStyles(({ color }) => StyleSheet.create({
-  safe: { flex: 1, backgroundColor: color.brandInk, padding: space[6], gap: space[6] },
-  hero: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: space[5] },
-  tagline: { color: color.onBrandInk, fontSize: 18, lineHeight: 27, textAlign: 'center', maxWidth: 320 },
-  last: { color: color.onBrandInk, textAlign: 'center' },
+  safe: { flex: 1, backgroundColor: color.background, paddingHorizontal: space[5], paddingBottom: space[5], gap: space[5] },
+  top: { height: 52, justifyContent: 'center' },
+  hero: { flex: 1, justifyContent: 'center', gap: space[6] },
+  miti: { alignItems: 'center' },
+  // v3: the promise as the screen's title, large and left-aligned.
+  tagline: { fontFamily: font.display, fontSize: 32, lineHeight: 36, letterSpacing: -0.9, color: color.ink },
+  last: { color: color.textSecondary, textAlign: 'center' },
   signIn: { minHeight: touch, alignItems: 'center', justifyContent: 'center' },
-  signInText: { color: color.wordmarkGreen, fontFamily: font.bodySemi, fontSize: 16, textDecorationLine: 'underline' },
+  signInText: { color: color.ink, fontFamily: font.bodySemi, fontSize: 15, textDecorationLine: 'underline' },
 }));

@@ -613,6 +613,13 @@ coral) wait for one store release.
     feature on the gold tile, borderless plans with the ink ring, no rule above the pinned button. Kept from today:
     the Ajustes tab (D8), the Premium plan card on surface (V3 puts it on the hero card), Restaurar compras in the
     footer. The avatar strip inside Ajustes and the «Así te ve …» preview on Perfil are later additions.
+  - [x] Onboarding: Bienvenida on the cream background (was ink in both modes) with the wordmark top left (logo
+    colours checked on the background), Miti contento, the tagline as a large left-aligned title, Crear cuenta as
+    the ink pill and the invitation as a white pill; Google / Apple as borderless white pills; Invitar's code boxes
+    and buttons borderless. Pareja (setup), Unirse, Olvidé, Iniciar sesión and Crea tu cuenta already use the
+    restyled shared pieces; Esperando is Inicio's waiting state, restyled with Inicio. Kept from today: the copy
+    (V3's new headline, the three «1 · 2 · 3» steps and Miti's notes are new text, for later), the step label
+    «Paso 1 de 2» (V3 shows a two-segment bar), WhatsApp not promoted to the main button on Invitar.
 - [ ] Store release: `expo-haptics`, icons re-rendered with the new coral, splash; bump `version`.
 - [ ] New features, each with migration + RLS + SQL tests: Gastos fijos, reactions and notes, Avisos, couple streak
   with shields and achievements, Metas (then the tab bar per D8), custom categories.

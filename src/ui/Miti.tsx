@@ -70,12 +70,13 @@ export function Miti({ size, face = 'contento', animated = false, label }: MitiP
 }
 
 /** "MitiMiti" in Fredoka, green then coral, for the dark brand and hero surfaces (Welcome). */
-export function Wordmark({ size = 28 }: { size?: number }) {
+/** `onBackground` uses the logo colours checked on the app background (cream / dark); the default suits ink. */
+export function Wordmark({ size = 28, onBackground = false }: { size?: number; onBackground?: boolean }) {
   const { color } = useTheme();
   return (
     <Text accessibilityRole="header" accessibilityLabel="MitiMiti" style={{ fontFamily: font.brand, fontSize: size, lineHeight: size * 1.2 }}>
-      <Text style={{ color: color.wordmarkGreen }}>Miti</Text>
-      <Text style={{ color: color.wordmarkCoral }}>Miti</Text>
+      <Text style={{ color: onBackground ? color.logoMe : color.wordmarkGreen }}>Miti</Text>
+      <Text style={{ color: onBackground ? color.logoPartner : color.wordmarkCoral }}>Miti</Text>
     </Text>
   );
 }

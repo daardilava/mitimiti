@@ -247,9 +247,8 @@ const useStyles = makeStyles(({ color }) => StyleSheet.create({
     gap: space[2],
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: radius.control,
-    borderWidth: 1,
-    borderColor: color.fieldBorder,
+    // v3: white pills, no outline.
+    borderRadius: 26,
     backgroundColor: color.surface,
   },
   code: { height: 64, fontFamily: font.display, fontSize: 28, letterSpacing: 10, textAlign: 'center', borderRadius: radius.option },
