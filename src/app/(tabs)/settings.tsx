@@ -47,7 +47,6 @@ export default function Settings() {
 
 function SettingsForm({ couple, joinCode, joinCodeExpiresAt }: { couple: Couple; joinCode: string | null; joinCodeExpiresAt: string | null }) {
   const { m } = useI18n();
-  const { color, categories } = useTheme();
   const styles = useStyles();
   const update = useUpdateCoupleSettings();
   const expenses = useExpenses();
@@ -70,12 +69,12 @@ function SettingsForm({ couple, joinCode, joinCodeExpiresAt }: { couple: Couple;
 
       <PlanCard partnerName={couple.partner.name} />
 
-      <Card title={m.settings.defaultSplit} detail={m.settings.defaultSplitDetail} icon={{ name: 'swap', fg: color.partnerText, bg: color.partnerTint }}>
+      <Card title={m.settings.defaultSplit} detail={m.settings.defaultSplitDetail}>
         <DefaultSplitChoice couple={couple} onSave={(input) => save('split', input)} />
         <Status status={status} section="split" />
       </Card>
 
-      <Card title={m.settings.currency} icon={{ name: 'cash', fg: categories.transporte.color, bg: categories.transporte.tint }}>
+      <Card title={m.settings.currency}>
         <View style={styles.row} accessibilityRole="radiogroup">
           {CURRENCIES.map((c) => (
             <Chip key={c} label={c} selected={couple.currency === c} disabled={hasMoney} onPress={() => save('currency', { currency: c })} />
@@ -93,16 +92,16 @@ function SettingsForm({ couple, joinCode, joinCodeExpiresAt }: { couple: Couple;
 
       <LanguageCard />
 
-      <Card title={m.settings.reminders} badge={m.settings.soon} icon={{ name: 'bell', fg: categories.otros.color, bg: categories.otros.tint }}>
+      <Card title={m.settings.reminders} badge={m.settings.soon}>
         <Coming title={m.settings.settleReminder} detail={m.settings.settleReminderDetail} />
         <Coming title={m.settings.newExpenseAlert} detail={m.settings.newExpenseAlertDetail(couple.partner.name)} />
       </Card>
 
       {DEV_BYPASS_AUTH && <DevPlanCard />}
 
-      <Card title={m.settings.legal} icon={{ name: 'doc', fg: categories.otros.color, bg: categories.otros.tint }}>
-        <NavButton label={m.terms.title} kind="secondary" href="/terms" />
-        <NavButton label={m.privacy.title} kind="secondary" href="/privacy" />
+      <Card title={m.settings.legal}>
+        <LinkRow label={m.terms.title} onPress={() => router.push('/terms')} />
+        <LinkRow label={m.privacy.title} onPress={() => router.push('/privacy')} divider />
       </Card>
 
       <SignOut email={email} />
@@ -185,14 +184,14 @@ function DefaultSplitChoice({ couple, onSave }: { couple: Couple; onSave: (input
 /** Automático follows the phone; Claro / Oscuro stay on this phone only (not shared with the partner). */
 function AppearanceCard() {
   const { m } = useI18n();
-  const { preference, setPreference, categories } = useTheme();
+  const { preference, setPreference } = useTheme();
   const options: { id: AppearancePreference; label: string; icon: IconName }[] = [
     { id: 'system', label: m.settings.automatic, icon: 'contrast' },
     { id: 'light', label: m.settings.light, icon: 'sun' },
     { id: 'dark', label: m.settings.dark, icon: 'moon' },
   ];
   return (
-    <Card title={m.settings.appearance} detail={m.settings.appearanceDetail} icon={{ name: 'contrast', fg: categories.ocio.color, bg: categories.ocio.tint }}>
+    <Card title={m.settings.appearance} detail={m.settings.appearanceDetail}>
       <Segmented label={m.settings.appearance} options={options} value={preference} onChange={setPreference} />
     </Card>
   );
@@ -201,13 +200,12 @@ function AppearanceCard() {
 /** Automático follows the phone's language; the others stay on this phone. Each language is named in itself. */
 function LanguageCard() {
   const { m, preference, setPreference } = useI18n();
-  const { color } = useTheme();
   const options: { id: LanguagePreference; label: string }[] = [
     { id: 'system', label: m.settings.automatic },
     ...LANGUAGES.map((l) => ({ id: l, label: messages[l].language.name })),
   ];
   return (
-    <Card title={m.settings.language} detail={m.settings.languageDetail} icon={{ name: 'globe', fg: color.me, bg: color.meTint }}>
+    <Card title={m.settings.language} detail={m.settings.languageDetail}>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space[2] }} accessibilityRole="radiogroup">
         {options.map((o) => (
           <Chip key={o.id} label={o.label} selected={preference === o.id} onPress={() => setPreference(o.id)} />
@@ -227,17 +225,14 @@ function ProfileHeader({ couple, email, code }: { couple: Couple; email: string 
     <View style={styles.card}>
       <View style={styles.profileRow}>
         <Pressable accessibilityRole="button" accessibilityLabel={m.settings.changeAvatarA11y} onPress={openProfile} style={({ pressed }) => [styles.profileAvatar, pressed && { opacity: 0.7 }]}>
-          <Avatar name={couple.me.name} isMe avatar={couple.me.avatar} size={64} />
-          <View style={styles.editBadge}>
-            <Icon name="edit" size={12} color={color.onPrimary} />
-          </View>
+          <Avatar name={couple.me.name} isMe avatar={couple.me.avatar} size={44} />
         </Pressable>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={type.heading} numberOfLines={1} accessibilityRole="header">
+          <Text style={[type.row, { fontFamily: font.bodyBold, fontSize: 15 }]} numberOfLines={1} accessibilityRole="header">
             {couple.me.name}
           </Text>
           {email && (
-            <Text style={[type.label, { color: color.textSecondary, fontFamily: font.body, fontSize: 14 }]} numberOfLines={1}>
+            <Text style={[type.label, { color: color.textSecondary, fontFamily: font.body, fontSize: 13 }]} numberOfLines={1}>
               {email}
             </Text>
           )}
@@ -248,8 +243,8 @@ function ProfileHeader({ couple, email, code }: { couple: Couple; email: string 
       </View>
       {couple.partnerJoined ? (
         <View style={styles.partnerRow}>
-          <Avatar name={couple.partner.name} isMe={false} avatar={couple.partner.avatar} size={36} />
-          <Text style={[type.row, { flex: 1 }]} numberOfLines={1}>
+          <Avatar name={couple.partner.name} isMe={false} avatar={couple.partner.avatar} size={40} />
+          <Text style={[type.row, { flex: 1, fontFamily: font.bodySemi, fontSize: 15 }]} numberOfLines={1}>
             {m.settings.sharingWith(couple.partner.name)}
           </Text>
         </View>
@@ -312,7 +307,7 @@ function CoupleCode({ partnerJoined, partnerName, code }: { partnerJoined: boole
 /** Cerrar sesión asks once more, so a stray tap doesn't sign the person out. */
 function SignOut({ email }: { email: string | null }) {
   const { m } = useI18n();
-  const { type, categories } = useTheme();
+  const { type } = useTheme();
   const styles = useStyles();
   const setHousehold = useSessionStore((s) => s.setHousehold);
   const [confirming, setConfirming] = useState(false);
@@ -326,7 +321,7 @@ function SignOut({ email }: { email: string | null }) {
   };
 
   return (
-    <Card title={m.settings.account} detail={email ? m.settings.signedInAs(email) : undefined} icon={{ name: 'user', fg: categories.otros.color, bg: categories.otros.tint }}>
+    <Card title={m.settings.account} detail={email ? m.settings.signedInAs(email) : undefined}>
       {confirming ? (
         <View style={{ gap: space[3] }}>
           <Text style={type.body}>{m.settings.signOutConfirm}</Text>
@@ -341,8 +336,8 @@ function SignOut({ email }: { email: string | null }) {
         </View>
       ) : (
         <>
-          <NavButton label={m.settings.signOut} kind="secondary" onPress={() => setConfirming(true)} />
-          <NavButton label={m.settings.deleteAccount} kind="secondary" href="/delete-account" />
+          <LinkRow label={m.settings.signOut} onPress={() => setConfirming(true)} />
+          <LinkRow label={m.settings.deleteAccount} onPress={() => router.push('/delete-account')} divider />
         </>
       )}
     </Card>
@@ -355,8 +350,7 @@ function SignOut({ email }: { email: string | null }) {
  */
 function PlanCard({ partnerName }: { partnerName: string }) {
   const { m, d } = useI18n();
-  const { color, type, categories } = useTheme();
-  const icon: CardIcon = { name: 'crown', fg: categories.servicios.color, bg: categories.servicios.tint };
+  const { color, type } = useTheme();
   const plan = usePlan();
   const restore = useRestorePurchases();
   const [note, setNote] = useState<string | null>(null);
@@ -386,12 +380,12 @@ function PlanCard({ partnerName }: { partnerName: string }) {
 
   if (line.kind === 'free') {
     return (
-      <Card title={m.settings.planTitle} icon={icon}>
+      <Card title={m.settings.planTitle}>
         <View style={{ gap: 2 }}>
           <Text style={[type.row, { fontFamily: font.bodyBold }]}>{m.settings.planFree}</Text>
           <Hint>{m.settings.planFreeDetail}</Hint>
         </View>
-        <NavButton label={m.premium.see} kind="secondary" onPress={() => openPaywall()} />
+        <NavButton label={m.premium.see} onPress={() => openPaywall()} />
         {restoreLink}
         {noteLine}
       </Card>
@@ -404,7 +398,7 @@ function PlanCard({ partnerName }: { partnerName: string }) {
     : line.kind === 'ends' ? m.settings.ends(day(line.date))
     : m.settings.trialEnds(day(line.date));
   return (
-    <Card title={m.settings.planTitle} icon={icon}>
+    <Card title={m.settings.planTitle}>
       <View style={{ gap: 2 }}>
         <Text style={[type.row, { fontFamily: font.bodyBold }]}>{m.settings.planPremium}</Text>
         <Hint>{info.isPayer ? m.settings.payerYou : m.settings.payerPartner(partnerName)}</Hint>
@@ -446,21 +440,14 @@ function DevPlanCard() {
   );
 }
 
-/** An icon on its tile: pairs checked at 3:1 in tokens.test.ts (category and avatar tiles). */
-type CardIcon = { name: IconName; fg: string; bg: string };
-
-function Card({ title, detail, badge, icon, children }: { title: string; detail?: string; badge?: string; icon?: CardIcon; children?: ReactNode }) {
+/** v3: a section title on the background (with an optional badge), then a borderless card. */
+function Card({ title, detail, badge, children }: { title: string; detail?: string; badge?: string; children?: ReactNode }) {
   const { color, type } = useTheme();
   const styles = useStyles();
   return (
-    <View style={styles.card}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[3] }}>
-        {icon && (
-          <View style={[styles.cardIcon, { backgroundColor: icon.bg }]}>
-            <Icon name={icon.name} size={20} color={icon.fg} />
-          </View>
-        )}
-        <Text style={[type.row, { fontFamily: font.bodyBold, fontSize: 17, flex: 1 }]} accessibilityRole="header">
+    <View style={{ gap: 6 }}>
+      <View style={styles.sectionHead}>
+        <Text style={styles.sectionTitle} accessibilityRole="header">
           {title}
         </Text>
         {badge && (
@@ -469,9 +456,23 @@ function Card({ title, detail, badge, icon, children }: { title: string; detail?
           </View>
         )}
       </View>
-      {detail && <Text style={[type.body, { color: color.textSecondary, fontSize: 15, marginTop: -space[2] }]}>{detail}</Text>}
-      {children}
+      <View style={styles.card}>
+        {detail && <Text style={[type.body, { color: color.textSecondary, fontSize: 14, lineHeight: 20 }]}>{detail}</Text>}
+        {children}
+      </View>
     </View>
+  );
+}
+
+/** A tappable row with a chevron, for screens and actions inside a card (Términos, Cerrar sesión…). */
+function LinkRow({ label, onPress, divider }: { label: string; onPress: () => void; divider?: boolean }) {
+  const { color, type } = useTheme();
+  const styles = useStyles();
+  return (
+    <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [styles.linkRow, divider && styles.divider, pressed && { opacity: 0.6 }]}>
+      <Text style={[type.row, { flex: 1, fontFamily: font.bodySemi, fontSize: 15 }]}>{label}</Text>
+      <Icon name="forward" size={18} color={color.iconOff} />
+    </Pressable>
   );
 }
 
@@ -502,17 +503,21 @@ function Status({ status, section }: { status: { section: Section; error?: strin
 }
 
 const useStyles = makeStyles(({ color }) => StyleSheet.create({
-  card: { backgroundColor: color.surface, borderRadius: radius.card, borderWidth: 1, borderColor: color.line, padding: space[4], gap: space[3] },
+  card: { backgroundColor: color.surface, borderRadius: radius.card, padding: space[4], gap: space[3] },
+  sectionHead: { flexDirection: 'row', alignItems: 'center', gap: space[2], marginTop: space[1], paddingHorizontal: space[1] },
+  sectionTitle: { fontFamily: font.bodySemi, fontSize: 13, color: color.textSecondary },
+  // Rows fill the card edge to edge vertically: the card's own padding sits around them.
+  linkRow: { flexDirection: 'row', alignItems: 'center', gap: space[3], minHeight: 52, marginVertical: -space[2] },
+  divider: { borderTopWidth: 1, borderTopColor: color.line },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: space[2] },
   codeBox: { backgroundColor: color.background, borderRadius: radius.option, padding: space[4], gap: 2 },
   codeRow: { flexDirection: 'row', alignItems: 'center', gap: space[3] },
   code: { fontFamily: font.display, fontSize: 24, letterSpacing: 6, color: color.ink },
   copy: { width: touch + 4, height: touch + 4, borderRadius: (touch + 4) / 2, borderWidth: 1, borderColor: color.fieldBorder, backgroundColor: color.surface, alignItems: 'center', justifyContent: 'center' },
   badge: { paddingHorizontal: space[2], paddingVertical: 2, borderRadius: radius.pill, backgroundColor: color.neutralTint },
-  cardIcon: { width: 36, height: 36, borderRadius: radius.tile - 2, alignItems: 'center', justifyContent: 'center' },
   profileRow: { flexDirection: 'row', alignItems: 'center', gap: space[3] },
   profileAvatar: { minWidth: touch, minHeight: touch },
-  editBadge: { position: 'absolute', right: -2, bottom: -2, width: 26, height: 26, borderRadius: 13, backgroundColor: color.ink, borderWidth: 3, borderColor: color.surface, alignItems: 'center', justifyContent: 'center' },
-  editButton: { minHeight: touch, minWidth: touch, paddingHorizontal: space[4], borderRadius: radius.pill, borderWidth: 1, borderColor: color.fieldBorder, alignItems: 'center', justifyContent: 'center' },
-  partnerRow: { flexDirection: 'row', alignItems: 'center', gap: space[3], minHeight: touch, paddingTop: space[3], borderTopWidth: 1, borderTopColor: color.line },
+  // v3: "Editar" is plain text with a 44 px target, no outline.
+  editButton: { minHeight: touch, minWidth: touch, paddingHorizontal: space[2], marginRight: -space[2], alignItems: 'center', justifyContent: 'center' },
+  partnerRow: { flexDirection: 'row', alignItems: 'center', gap: space[3], minHeight: 56, paddingTop: space[3], borderTopWidth: 1, borderTopColor: color.line },
 }));

@@ -46,18 +46,12 @@ function ProfileForm({ couple }: { couple: Couple }) {
 
   return (
     <Screen title={m.settings.profileTitle} back="back">
-      <View style={styles.card}>
-        <Text style={[type.row, { fontFamily: font.bodyBold, fontSize: 17 }]} accessibilityRole="header">
-          {m.settings.avatar}
-        </Text>
-        <Text style={[type.body, { color: color.textSecondary, fontSize: 15, marginTop: -space[2] }]}>{m.settings.avatarDetail(couple.partner.name)}</Text>
-        {/* Keyed on the saved avatar, so a failed save falls back to it once the couple refetches. */}
-        <AvatarChoice key={couple.me.avatar ?? 'initial'} me={couple.me} onSave={(avatar) => save('avatar', { avatar })} />
-        <Status status={status} section="avatar" />
-      </View>
+      {/* Keyed on the saved avatar, so a failed save falls back to it once the couple refetches. */}
+      <AvatarChoice key={couple.me.avatar ?? 'initial'} me={couple.me} partnerName={couple.partner.name} onSave={(avatar) => save('avatar', { avatar })} />
+      <Status status={status} section="avatar" />
 
-      <View style={styles.card}>
-        <Text style={[type.row, { fontFamily: font.bodyBold, fontSize: 17 }]} accessibilityRole="header">
+      <View style={{ gap: space[3] }}>
+        <Text style={styles.sectionTitle} accessibilityRole="header">
           {m.settings.you}
         </Text>
         {/* Keyed on the saved names: when they change elsewhere (the partner renames themselves), the fields follow. */}
@@ -70,7 +64,7 @@ function ProfileForm({ couple }: { couple: Couple }) {
 }
 
 /** A grid of characters, Duolingo style, plus the initial. The pick shows at once and saves on tap. */
-function AvatarChoice({ me, onSave }: { me: Couple['me']; onSave: (avatar: AvatarId | null) => void }) {
+function AvatarChoice({ me, partnerName, onSave }: { me: Couple['me']; partnerName: string; onSave: (avatar: AvatarId | null) => void }) {
   const { m } = useI18n();
   const { color, type } = useTheme();
   const styles = useStyles();
@@ -84,17 +78,22 @@ function AvatarChoice({ me, onSave }: { me: Couple['me']; onSave: (avatar: Avata
   const options: (AvatarId | null)[] = [null, ...AVATAR_IDS];
 
   return (
-    <View style={{ gap: space[4] }}>
+    <View style={{ gap: space[3] }}>
+      {/* v3: the chosen avatar large and centred, as the partner sees it. */}
       <View style={styles.avatarPreview}>
-        <Avatar name={me.name} isMe avatar={picked} size={72} />
-        <View style={{ flex: 1, gap: 2 }}>
-          <Text style={[type.row, { fontFamily: font.bodyBold }]} numberOfLines={1}>
-            {me.name}
-          </Text>
-          <Text style={[type.label, { color: color.textSecondary, fontFamily: font.body }]}>{picked ? m.avatars[picked] : m.settings.avatarInitial}</Text>
-        </View>
+        <Avatar name={me.name} isMe avatar={picked} size={112} />
+        <Text style={[type.heading, { fontSize: 22, marginTop: space[2] }]} numberOfLines={1}>
+          {me.name}
+        </Text>
+        <Text style={[type.label, { color: color.textSecondary, fontFamily: font.body, fontSize: 13 }]}>{picked ? m.avatars[picked] : m.settings.avatarInitial}</Text>
       </View>
-      <View style={styles.avatarGrid} accessibilityRole="radiogroup">
+      <View style={{ gap: 2, marginTop: space[2] }}>
+        <Text style={styles.sectionTitle} accessibilityRole="header">
+          {m.settings.avatar}
+        </Text>
+        <Text style={[type.body, { color: color.textSecondary, fontSize: 14 }]}>{m.settings.avatarDetail(partnerName)}</Text>
+      </View>
+      <View style={[styles.card, styles.avatarGrid]} accessibilityRole="radiogroup">
         {options.map((id) => {
           const selected = picked === id;
           const label = id ? m.avatars[id] : m.settings.avatarInitial;
@@ -138,15 +137,16 @@ function NameFields({ couple, onSave }: { couple: Couple; onSave: (input: Couple
 
   return (
     <View style={styles.names}>
-      <View style={{ flex: 1 }}>
+      <View>
         <TextField label={m.settings.myName} value={myName} onChangeText={setMyName} onBlur={saveNames} autoCapitalize="words" maxLength={40} returnKeyType="done" />
       </View>
-      <View style={{ flex: 1 }}>
+      <View>
         {couple.partnerJoined ? (
           <View style={{ gap: space[2] }}>
             <Text style={[type.label, { color: color.textSecondary }]}>{m.settings.partner}</Text>
             <View style={styles.readOnly}>
-              <Text style={type.body} numberOfLines={1}>
+              <Avatar name={couple.partner.name} isMe={false} avatar={couple.partner.avatar} size={30} />
+              <Text style={[type.body, { flex: 1 }]} numberOfLines={1}>
                 {couple.partner.name}
               </Text>
             </View>
@@ -171,11 +171,13 @@ function Status({ status, section }: { status: { section: Section; error?: strin
 }
 
 const useStyles = makeStyles(({ color }) => StyleSheet.create({
-  card: { backgroundColor: color.surface, borderRadius: radius.card, borderWidth: 1, borderColor: color.line, padding: space[4], gap: space[3] },
-  names: { flexDirection: 'row', gap: space[3] },
-  readOnly: { height: 52, borderRadius: radius.control, backgroundColor: color.background, paddingHorizontal: space[4], justifyContent: 'center' },
-  avatarPreview: { flexDirection: 'row', alignItems: 'center', gap: space[3] },
-  avatarGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: space[2] },
+  card: { backgroundColor: color.surface, borderRadius: radius.card, padding: space[3] },
+  sectionTitle: { fontFamily: font.bodyBold, fontSize: 17, color: color.ink },
+  names: { gap: space[3] },
+  // The partner's name, read only: a quiet field with their avatar.
+  readOnly: { height: 52, borderRadius: radius.control, backgroundColor: color.surface2, paddingHorizontal: space[3], flexDirection: 'row', alignItems: 'center', gap: space[3] },
+  avatarPreview: { alignItems: 'center', gap: 2, marginTop: space[2] },
+  avatarGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space[1] },
   // 56 px art inside a 3 px ring, with room for it: 68 × 68, well over the 44 px touch target.
   avatarOption: { width: 68, height: 68, borderRadius: 34, borderWidth: 3, borderColor: 'transparent', alignItems: 'center', justifyContent: 'center' },
   avatarOptionSelected: { borderColor: color.ink },

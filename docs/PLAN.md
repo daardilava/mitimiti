@@ -606,6 +606,13 @@ coral) wait for one store release.
     Miti instead of the green check (feliz when they end up even, contento after a partial payment), a borderless
     balance card. Kept from today: the «Pago registrado» title and copy, the editable amount. The shield («Saldar
     les da un escudo», «¡Ganaron un escudo!») comes with the streak feature.
+  - [x] Ajustes + Perfil + Premium: Ajustes' sections as small titles over borderless cards (no icon tiles), a 44 px
+    avatar row with a plain «Editar», «Ver Premium» as the ink pill, Términos / Privacidad / Cerrar sesión / Borrar
+    cuenta as rows with chevrons. Perfil: the chosen avatar large and centred, the grid on a card, the name fields
+    stacked, the partner's read-only name with their avatar. Premium: the hero card rounded at the bottom, every
+    feature on the gold tile, borderless plans with the ink ring, no rule above the pinned button. Kept from today:
+    the Ajustes tab (D8), the Premium plan card on surface (V3 puts it on the hero card), Restaurar compras in the
+    footer. The avatar strip inside Ajustes and the «Así te ve …» preview on Perfil are later additions.
 - [ ] Store release: `expo-haptics`, icons re-rendered with the new coral, splash; bump `version`.
 - [ ] New features, each with migration + RLS + SQL tests: Gastos fijos, reactions and notes, Avisos, couple streak
   with shields and achievements, Metas (then the tab bar per D8), custom categories.

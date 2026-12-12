@@ -192,14 +192,11 @@ function Hero({ onClose }: { onClose: () => void }) {
 
 function Benefits({ order, included }: { order: Benefit[]; included?: boolean }) {
   const { m } = useI18n();
-  const { color, categories, type } = useTheme();
+  const { color, type } = useTheme();
   const styles = useStyles();
-  // The same tiles as on Inicio: Escanear and Dictar cards, the Exportar shortcut (pairs checked in tokens.test.ts).
-  const tile: Record<Benefit, { fg: string; bg: string }> = {
-    scan: { fg: color.partnerText, bg: color.partnerTint },
-    dictate: { fg: categories.casa.color, bg: categories.casa.tint },
-    export: { fg: categories.transporte.color, bg: categories.transporte.tint },
-  };
+  // v3: every Premium feature on the same gold tile (goldText on goldTint, checked in tokens.test.ts).
+  const gold = { fg: color.goldText, bg: color.goldTint };
+  const tile: Record<Benefit, { fg: string; bg: string }> = { scan: gold, dictate: gold, export: gold };
   return (
     <View style={{ gap: space[4] }}>
       {order.map((b) => (
@@ -358,7 +355,7 @@ function ErrorLine({ children, tone = 'negative' }: { children: string; tone?: '
 
 const useStyles = makeStyles(({ color, type }) => StyleSheet.create({
   safe: { flex: 1, backgroundColor: color.background },
-  hero: { backgroundColor: color.hero, alignItems: 'center', paddingHorizontal: space[5], paddingBottom: space[6], gap: space[2], overflow: 'hidden' },
+  hero: { backgroundColor: color.hero, alignItems: 'center', paddingHorizontal: space[5], paddingBottom: space[6], gap: space[2], overflow: 'hidden', borderBottomLeftRadius: 32, borderBottomRightRadius: 32 },
   dot: { position: 'absolute', width: 7, height: 7, borderRadius: 4, opacity: 0.8 },
   close: { alignSelf: 'flex-start', width: touch, height: touch, borderRadius: touch / 2, alignItems: 'center', justifyContent: 'center' },
   closeBg: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderRadius: touch / 2, backgroundColor: color.onHero, opacity: 0.14 },
@@ -367,7 +364,7 @@ const useStyles = makeStyles(({ color, type }) => StyleSheet.create({
   heroLead: { ...type.body, color: color.onInk, textAlign: 'center', maxWidth: 300 },
   body: { paddingHorizontal: space[5], paddingTop: space[5], gap: space[4] },
   benefit: { flexDirection: 'row', gap: space[3], alignItems: 'center' },
-  benefitIcon: { width: 44, height: 44, borderRadius: radius.tile, alignItems: 'center', justifyContent: 'center' },
+  benefitIcon: { width: 40, height: 40, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   plan: {
     minHeight: touch + 28,
     flexDirection: 'row',
@@ -375,11 +372,12 @@ const useStyles = makeStyles(({ color, type }) => StyleSheet.create({
     gap: space[3],
     padding: space[4],
     borderRadius: radius.option,
-    borderWidth: 1,
-    borderColor: color.fieldBorder,
+    // v3: borderless; the chosen plan gets the 2 px ink ring (the border is always there, so nothing shifts).
+    borderWidth: 2,
+    borderColor: 'transparent',
     backgroundColor: color.surface,
   },
-  planOn: { borderColor: color.ink, borderWidth: 2, padding: space[4] - 1 },
+  planOn: { borderColor: color.ink },
   saveBadge: { position: 'absolute', top: -12, right: space[4], paddingHorizontal: space[3], paddingVertical: 3, borderRadius: 999, backgroundColor: color.brandCoral },
   saveText: { fontFamily: font.bodyBold, fontSize: 12, color: color.onBrandCoral },
   ring: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
@@ -387,7 +385,8 @@ const useStyles = makeStyles(({ color, type }) => StyleSheet.create({
   price: { fontFamily: font.display, fontSize: 22, color: color.ink },
   badge: { paddingHorizontal: space[2], paddingVertical: 2, borderRadius: radius.tile, backgroundColor: color.neutralTint },
   activating: { flexDirection: 'row', gap: space[3], alignItems: 'center', padding: space[4], borderRadius: radius.option, backgroundColor: color.surface },
-  footer: { paddingHorizontal: space[5], paddingTop: space[3], gap: space[2], borderTopWidth: 1, borderTopColor: color.line, backgroundColor: color.background },
+  // v3: the pinned buttons float on the background, no rule above them.
+  footer: { paddingHorizontal: space[5], paddingTop: space[3], gap: space[2], backgroundColor: color.background },
   links: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap' },
   link: { minHeight: touch, justifyContent: 'center', paddingHorizontal: space[2] },
   linkText: { fontFamily: font.body, fontSize: 13, color: color.textSecondary, textDecorationLine: 'underline' },
