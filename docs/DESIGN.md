@@ -41,82 +41,141 @@ The `+` in the tab bar always opens a new expense. Every routed screen is built;
 ## Brand
 
 Implemented in [src/ui/tokens.ts](../src/ui/tokens.ts) and [src/lib/miti.ts](../src/lib/miti.ts); sources in
-[assets/brand](../assets/brand). Same meanings as the UI kit, brand look: Tinta for action, blue for you, Coral Miti
-for your partner, green only for what is settled.
+[assets/brand](../assets/brand). **v3** (moving in; handoff in [design-v3/](design-v3/), decisions below): near-black
+for action, teal for you and coral for your partner (Miti's two halves), settled said in words with Miti feliz.
 
 - **Name:** MitiMiti (formerly "a medias", taken on Google Play). App id `com.mitimiti.app` on Android, `com.ceibastudio.mitimiti` on iOS (`com.mitimiti.app` was taken on Apple), link scheme
   `mitimiti://`. The EAS slug stays `a-medias`, tied to the EAS project id.
 - **Logo:** Miti, the two-colour mascot (markup in `src/lib/miti.ts`, drawn by `Miti` in
   [src/ui/Miti.tsx](../src/ui/Miti.tsx) and in the PDF), and the `Wordmark` "MitiMiti" in Fredoka 600: "Miti" in
   green, "Miti" in coral. Miti is decorative (hidden from screen readers); the wordmark carries the name.
-- **Brand colours** (`MITI_COLORS` in `src/lib/miti.ts`): Verde Miti `#0E8C7A`, Coral Miti `#FF7A59`, Tinta
-  `#1A2238`. On dark surfaces the wordmark uses `wordmarkGreen` `#3DC4A6` (Verde Miti lifted to read on Tinta) and
-  `wordmarkCoral` `#FF7A59`; on white (the PDF) Verde Miti and Coral texto `#E4572E` (`WORDMARK_ON_LIGHT`).
-- **App icon:** Miti on Tinta (`assets/icon.png`); Android adaptive icon with Tinta background and a monochrome layer
+- **Brand colours** (`MITI_COLORS` in `src/lib/miti.ts`): Verde Miti `#0E8C7A`, Coral Miti `#FF8C6E`, and
+  `#1A2238` (`mitiInk`) only for Miti's eyes and mouth. On dark surfaces the wordmark uses `wordmarkGreen` `#3DC4A6`
+  (Verde Miti lifted to read on near-black) and `wordmarkCoral` `#FF8C6E`; on white (the PDF) Verde Miti and Coral
+  texto `#E4572E` (`WORDMARK_ON_LIGHT`).
+- **Miti's faces** (`MitiFace`): `contento` (default), `feliz` (saved, settled, achievements), `atento` (careful
+  confirmations, with a gold star), `dormido` (empty states). Never sad, angry or worried; at most twice per screen.
+  `<Miti animated>` gives each face its loop (float, jump, tilt, breathe); off by default and always still with
+  Reduce Motion ([src/ui/motion.ts](../src/ui/motion.ts)). Pass `label` when Miti informs ("Miti feliz").
+- **App icon:** Miti on Tinta `#1A2238` (`assets/icon.png`; re-rendered with v3 colours at the next store build); Android adaptive icon with Tinta background and a monochrome layer
   for themed icons; Google Play icon `assets/store/play-icon-512.png`; favicon for web (development only). All
   rendered from the SVGs by `python scripts/brand-assets.py` (needs Pillow and Google Chrome).
-- **Splash:** Miti (`assets/splash-icon.png`) on Niebla `#F3F5F4` in light mode and Tinta `#1A2238` in dark,
-  configured in `app.json` › `expo-splash-screen`. It stays up until fonts and the session are ready, then fades
+- **Splash:** Miti (`assets/splash-icon.png`) on cream `#EDEDE6` in light mode and `#101113` in dark,
+  configured in `app.json` › `expo-splash-screen` (native: reaches phones with the next store build, not OTA). It stays up until fonts and the session are ready, then fades
   (`src/app/_layout.tsx`). Expo Go shows the app icon instead; check it in a development or release build.
-- **Welcome** is the brand screen: Tinta (`brandInk`) in both modes with a light status bar, Miti (176) and the
-  wordmark (44) centred, the slogan in `onBrandInk`, the coral `kind="brand"` button for Crear cuenta (Tinta text),
+- **Welcome** is the brand screen: near-black (`brandInk`) in both modes with a light status bar, Miti (176) and the
+  wordmark (44) centred, the slogan in `onBrandInk`, the coral `kind="brand"` button for Crear cuenta (`onBrandCoral` text),
   an outline button for Tengo una invitación de mi pareja, and Iniciar sesión as an underlined link in
   `wordmarkGreen`.
-- **PDF export:** Miti and the wordmark in the header and footer, the balance card in Tinta. Titles and figures use
+- **PDF export:** Miti and the wordmark in the header and footer, the balance card in `hero` (near-black). Titles and figures use
   the rounded system face (SF Pro Rounded on iPhone), the closest to Fredoka a print engine has.
 - **Voice:** "tú" for the person, "ustedes" for the couple; neutral, no blame (see `src/i18n/es.ts`).
 
-## Design system (UI kit v1)
+## Design system (v3, moving in)
 
-Red and green are never the only cue: always with text.
+The full v3 system is [design-v3/DESIGN_V3.md](design-v3/DESIGN_V3.md); the order of work is
+[design-v3/MIGRATION.md](design-v3/MIGRATION.md) §4. Screens move to it one flow at a time; until a screen is
+restyled it keeps its layout and only takes the new colours and type through the tokens.
+
+**Decisions** (MIGRATION.md §1, settled 2026-12-11):
+
+| # | Decision |
+| --- | --- |
+| D1 | Ink and primary: near-black `#121212`. Navy `#1A2238` survives only as `mitiInk` (Miti's face) |
+| D2 | You are teal `#0E8C7A` (Miti's left half); your partner is coral `#FF8C6E` (right half) |
+| D3 | Teal means *you*, so it can't mean "settled": settled is said in words («Están a mano») with Miti `feliz` on a neutral card; payment buttons use `ink`. The old `positive*` tokens keep their names but now hold neutral ink (the green was 1.2:1 from teal), so every payment, "te deben" and budget-on-track mark is neutral, with its words |
+| D4 | Partner coral `#FF8C6E` in both modes |
+| D5 | Background warm cream `#EDEDE6` (dark `#101113`), splash too |
+| D6 | Hanken Grotesk 400/500/600/700 for everything; Fredoka 600 only for the wordmark |
+| D7 | Pill buttons (radius 28 on 56 h), cards 22, sheets 26, category tiles 14. `radius.control` stays 14 until the shared components step |
+| D8 | Tabs stay Inicio · Movimientos · + · Resumen · Ajustes until Metas exists; the header avatar also opens Ajustes |
+| D9 | Category colours only on Resumen's charts; rows show categories on neutral tiles |
+
+Colour is never the only cue: always with text.
 
 ### Light and dark mode
 
 - The app follows the phone (`userInterfaceStyle: "automatic"` in `app.json`; `expo-system-ui` makes Android honour
   it). **Ajustes › Apariencia** can fix it to Claro or Oscuro on that phone; the choice is stored on the device and
   passed to `Appearance.setColorScheme`, so keyboards and alerts match.
-- `tokens.ts` has a light palette and a dark one with the **same token names**, plus dark category colours. The dark
-  palette keeps the brand's hues: lighter blue / coral / green / red for text and marks on deep navy (background
-  `#0E1220`, surface `#181E30`), deeper tints for tiles and notices.
+- `tokens.ts` has a light palette and a dark one with the **same token names**, plus dark category colours. Dark is
+  a neutral charcoal (background `#101113`, surface `#1C1D21`) with the same teal, coral and gold, deeper tints for
+  tiles and notices, and bone white `#F2F2EE` for ink.
 - Tokens by job, so each mode can treat them differently: `ink` (text, primary buttons; light in dark mode) with
-  `onPrimary` on it; `hero` (balance, Presupuestos' month; Tinta in light mode, `#1F2740` in dark so it still reads
+  `onPrimary` on it; `hero` (balance, Presupuestos' month; near-black in light mode, `#232428` in dark so it still reads
   as a card) with `onHero` / `onInk` / `onInkMuted`; `positive` (fills) vs `positiveText`; `danger` (delete button)
   vs `negative` (text, bars); bars on hero cards `inkTrack` / `positiveOnInk` / `warningOnInk` / `negativeOnInk`;
   Welcome's `brandInk` / `brandCoral` / `onBrandCoral` / `brandLine` / `onBrandInk` (same in both modes); `scrim`.
-- Button kinds (`NavButton` in [src/ui/Screen.tsx](../src/ui/Screen.tsx)): `primary` (Tinta), `secondary`,
-  `outline` (on hero surfaces), `payment` (green, recording payments only), `inverse` (white with dark text on hero
+- Button kinds (`NavButton` in [src/ui/Screen.tsx](../src/ui/Screen.tsx)): `primary` (ink), `secondary`,
+  `outline` (on hero surfaces), `payment` (recording payments only; same ink look as primary since v3), `inverse` (white with dark text on hero
   cards, both modes), `danger` (red, deleting only), `brand` (coral, Welcome only).
 - [src/ui/__tests__/tokens.test.ts](../src/ui/__tests__/tokens.test.ts) checks every text and mark pair per mode
   against WCAG (4.5:1 text, 3:1 icons and bars), every category icon on its tile, and the wordmark and Welcome
-  colours. Known exception from the UI kit: Coral Miti is 2.6:1 on white, so the partner's marks always come with a
+  colours. Known exception from the UI kit: Coral Miti is 2.3:1 on white, so the partner's marks always come with a
   legend and amounts (text uses `partnerText`).
 - Screens read colours with `useTheme()` and build styles with `makeStyles()` ([src/ui/theme.tsx](../src/ui/theme.tsx)).
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| Ink (Tinta) | `#1A2238` | `#ECEEF1` | Text, primary button |
-| Hero | `#1A2238` | `#1F2740` | Balance card, Presupuestos' month card |
-| Background (Niebla) | `#F3F5F4` | `#0E1220` | App background |
-| Surface | `#FFFFFF` | `#181E30` | Cards, sheets, fields |
-| Line | `#E3E6E8` | `#283049` | Card borders, dividers |
-| Text secondary | `#5A6275` | `#A3A9B3` | Labels, metadata |
-| Disabled | `#9AA0A8` | `#5F656E` | Off radios / switches; inactive tab `#6B7079` / `#8C929C` |
-| You / bg | `#1F4FB8` / `#DCE5FA` | `#86A8F5` / `#22304F` | What you pay or owe; your avatar's initial (until a character is picked) |
-| Partner (Coral Miti) / bg | `#FF7A59` / `#FFE3DA` (text `#9E3418`) | `#FF8C6E` / `#45261F` (text `#FFB8A6`) | What your partner pays or owes; their avatar's initial |
-| Positive | `#0F7B6C` (text `#0B6E60`) | `#13806F` (text `#4CC9AF`) | "Te deben", payments, settled, budget OK |
+| Ink | `#121212` | `#F2F2EE` | Text, primary button (`onPrimary` on it) |
+| Hero | `#121212` | `#232428` | The one highlighted card per screen, the v3 tab bar; `heroRaised` `#2A2A28` / `#3A3B40` on it |
+| Background | `#EDEDE6` | `#101113` | App background |
+| Surface / 2 / 3 | `#FFFFFF` / `#F1F1EB` / `#E0E0D8` | `#1C1D21` / `#26272B` / `#2A2B2F` | Cards; inactive chips and tracks; the back card of a stack |
+| Line / field border | `#ECECE5` / `#D9D9D3` | `#2C2D31` / `#3A3B40` | Dividers; outlined controls |
+| Text strong 2 / secondary / tertiary | `#3D3D38` / `#55554E` / `#67675F` | `#C9C9C1` / `#B0B0A8` / `#A3A39B` | Text buttons; metadata; small labels and placeholders |
+| Icon off | `#8E8E86` | `#8E8E86` | Inactive icons, chevrons on cards and hero (never text; on the background use text tertiary) |
+| Disabled | `#C9C9C1` | `#4A4B50` | Switch track off |
+| You / text / avatar | `#0E8C7A` / `#0A6E60` / `#0C8070` (white letter) | `#0E8C7A` / `#4CC9AF` / `#0C8070` | Your bars, dots, switch on; teal text; your avatar |
+| You tint / text | `#DDEFEA` / `#0A4F45` | `#16332E` / `#7FD9C4` | Info notices, recurring expenses |
+| Partner (Coral Miti) / bg | `#FF8C6E` / `#FFE3DA` (text `#A3361C`) | `#FF8C6E` / `#3A2420` (text `#FFB8A6`) | Your partner's marks; text on coral is always `#121212` |
+| Gold / tint / text | `#F3C64B` / `#FFF4D4` / `#6B4700` | `#F3C64B` / `#3A3220` / `#F3DFA8` | Shields, medals, Miti's star |
+| Positive (kept name) | `#121212` (tint `#F1F1EB`) | `#F2F2EE` (tint `#26272B`) | Payments, "te deben", budget on track: neutral, the words say it (D3); new UI uses `ink` / `surface2` |
 | Warning | `#B7791F` (text `#8A5A00`) | `#C9922C` (text `#E9B95C`) | Budget from 80 % |
-| Negative / danger | `#B4232C` | `#F07A82` / `#C2303A` | "Debes", over budget, the delete button |
+| Negative / danger | `#A3361C` | `#FF9B80` | "Lo debes", over budget, the delete button; never to scold |
 
 Categories (light): Súper `#2E7D5B` · Comida fuera `#B4501F` · Casa `#3E4BA0` · Servicios `#8A6100` ·
 Transporte `#22668A` · Salidas `#83347F` · Viajes `#17706F` · Regalos `#A8304F` · Otros `#4D525C`. Dark mode uses
 lighter hues on deep tiles (`categoryColors.dark`).
 
-- **Type:** Fredoka 700 for figures and titles (balance 52, hero 44, screen title 32, heading 20); Fredoka 600 only
-  for the wordmark; DM Sans for UI (top bar 17/700, row & button 16/600–700, body 16/400 at 1.5, label 13/600,
-  balance effect 12/700, tab 11/700). Figures use tabular numbers.
-- **Space & shape:** 4 px scale, 20 px side margins, every touch target ≥ 44 × 44. Radii: 12 category icon,
-  14 button/field, 16 option/notice, 20 card, 24 balance card/sheet, 28 chip/FAB.
-- **Components:** one primary button per screen. Green is reserved for recording payments; red for deleting.
+- **Type:** Hanken Grotesk (`font.body` / `bodyMedium` / `bodySemi` / `bodyBold`; `font.display` is Hanken 700 for
+  figures and titles); Fredoka 600 only for the wordmark. Sizes per screen still follow `textStyles` until each
+  screen moves to the v3 scale (DESIGN_V3.md §3). Figures use tabular numbers.
+- **Space & shape:** 4 px scale, 20 px side margins, every touch target ≥ 44 × 44. Radii (`radius`): 14 category
+  tile and (for now) button/field, 16 option/notice, 22 card, 26 sheet, 28 chip/FAB/pill.
+- **Motion:** [src/ui/motion.ts](../src/ui/motion.ts) holds the presets (press 0.96, rise, pop, fill, state change,
+  toast 2.8 s) and `useReduceMotion()`; with Reduce Motion on, nothing moves. Built on React Native `Animated`, so it
+  ships over the air.
+- **Components:** one primary button per screen. Teal only for you; settled is said in words. Red (`danger`) for
+  deleting; the `payment` button kind now looks like `primary` (ink).
+- **Shared components (v3)** in `src/ui/`, so restyled screens reuse them instead of drawing their own:
+  - `PressScale` ([Press.tsx](../src/ui/Press.tsx)): Pressable that scales to 0.96 while pressed (still with
+    Reduce Motion). Under `Link asChild`, pass it a flattened style.
+  - `NavButton` ([Screen.tsx](../src/ui/Screen.tsx)): pills, primary 56 / secondary 52 / danger 54; disabled is
+    `surface2` with `textTertiary`. `Screen` headers: second level has a 44 px round back button, a centred 17 px
+    title and an `action` slot (or a spacer); tabs a 28 px title. The pinned footer has no rule above it.
+  - `BottomSheet` ([Sheet.tsx](../src/ui/Sheet.tsx)): scrim at 45 %, top radius 26, grabber, 19 px title, round ×
+    (off for confirmations with their own Cancelar), rises in. Used by the date picker, the delete confirmation and
+    Escanear's choices (`Sheet` in Capture.tsx wraps it).
+  - `Chip` (pill, 44 h), `Segmented` (pill track on `surface2`, ink selected), `Callout` (info is the teal tint,
+    radius 18), `Stepper` buttons on `surface2` ([Form.tsx](../src/ui/Form.tsx)).
+  - `Avatar`: an initial is a teal disc with a white letter for you, a coral disc with an ink letter for your
+    partner; characters keep the soft tint.
+  - `Switch` ([Switch.tsx](../src/ui/Switch.tsx)): 48 × 28, knob 22, `me` on, `switchOff` off (3:1 both modes),
+    role switch, 52 × 44 hit area. `ProgressBar` ([ProgressBar.tsx](../src/ui/ProgressBar.tsx)): `surface2` track,
+    segments grow in (`fill`). `Card` ([Card.tsx](../src/ui/Card.tsx)): surface radius 22, or `highlight` (hero, 26).
+  - `Crown` ([Crown.tsx](../src/ui/Crown.tsx)): the gold Premium coin (`crownArt`); `PremiumBadge` and Escanear /
+    Dictar's pills show the crown coin (their spoken label says Premium).
+  - Toast: hero card, radius 18, a × to close, rises in; still 6 s on screen (v3's 2.8 s would shorten error
+    messages).
+  - `TabBar` ([TabBar.tsx](../src/ui/TabBar.tsx)): a floating `hero` pill, icons only (each tab keeps its spoken
+    name), the raised "+" with a ring in the background colour, a fade behind it; hidden while the keyboard is up.
+    Tab screens get bottom room from `Screen` (`InTabs`). Ajustes stays a tab until Metas exists (D8).
+  - `ProfileButton` ([ProfileButton.tsx](../src/ui/ProfileButton.tsx)): your 44 px avatar at the right of a tab
+    header (Inicio, Movimientos, Resumen); opens Ajustes.
+  - `ExpenseRow` / `PaymentRow`: the category on a neutral 40 px circle (D9); `onHero` for the Recientes card.
+  - Escanear / Dictar and Inicio's shortcuts are 48 px pills with the crown coin in a corner; the crown legend and
+    the spoken "Premium" stay.
+  - Not yet: haptics (native: next store build).
   Budgets: green up to 79 %, amber from 80 %, red when over; text always says the state. Premium locks say
   **Premium** in text, never only with an icon ([src/ui/Premium.tsx](../src/ui/Premium.tsx)).
 - **Icons:** 24 × 24 canvas, 1.8 px stroke, round caps.

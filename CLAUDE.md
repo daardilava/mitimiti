@@ -11,6 +11,9 @@ Supabase (Postgres + RLS + Realtime) for data. UI copy in Spanish; code, comment
 (RevenueCat), entitlements in Supabase, Free keeps the core. Phases 1–3 are built; their acceptance checks (and
 Phase 3 polish) are still open, and Phases 4–5 come before anyone is charged. One feature at a time; don't start
 work from a later phase unless asked.
+**Design v3** (on request, branch `design/v3`): the redesign is moving in, one step at a time
+([docs/design-v3/](docs/design-v3/), decisions in [docs/DESIGN.md](docs/DESIGN.md), steps in PLAN.md › Design v3).
+Restyles change the look only, never behaviour.
 Phase scope, status and acceptance checks: [docs/PLAN.md](docs/PLAN.md). When a task finishes a check
 there, tick it (`- [x]`) in the same change.
 
@@ -41,9 +44,11 @@ Section numbers like `§4` in code refer to the external *MitiMiti — Project P
 - Exactly two members per couple. No groups, no moving money, no web app (Expo web is for dev only).
 - Design: colours come from `useTheme()` and styles from `makeStyles()` (`src/ui/theme.tsx`), never raw hex and
   never a static palette: every screen works in light and dark mode. New colour pairs go in
-  `src/ui/__tests__/tokens.test.ts` (WCAG contrast, both modes). One primary button per screen.
-  Green only for payments/settled, red only for delete/over. Colour is never the only cue — always add text.
-  Touch targets ≥ 44 × 44.
+  `src/ui/__tests__/tokens.test.ts` (WCAG contrast, both modes). One primary button per screen, at most one
+  highlighted (`hero`) card. Teal only for you, coral only for your partner; settled is said in words (with Miti
+  `feliz`), not with a colour. Red (`danger`) only for delete/over. Colour is never the only cue — always add text
+  (and a name or initial for each person). Text on coral is always `#121212`. Touch targets ≥ 44 × 44. Motion
+  respects Reduce Motion (`useReduceMotion()` in `src/ui/motion.ts`).
 - Neutral, no-blame language in Spanish UI copy.
 
 ## Commands
@@ -79,8 +84,8 @@ add a new file under `supabase/migrations/`.
 - `src/app/` — Expo Router routes, one file per screen. `(onboarding)` signed-out, `(tabs)` main app
 - `src/api/` — calls to Clerk and Supabase
 - `src/lib/` — pure logic (money, splits, session, authFlow, joinCode, dates, quickEntry) + tests
-- `src/ui/` — tokens (light + dark palettes), theme (`useTheme`, `makeStyles`), Icon, Screen, Miti / Wordmark, Avatar,
-  form pieces
+- `src/ui/` — tokens (light + dark palettes), theme (`useTheme`, `makeStyles`), motion, Icon, Screen, Miti (four faces) /
+  Wordmark, Avatar, form pieces
 - `src/i18n/` — UI copy: `es.ts` is the source of truth, `en.ts` and `de.ts` must match it
 - `supabase/` — config, migrations, Edge Functions (billing), SQL tests
 - `assets/` — icons and splash rendered from `assets/brand` by `python scripts/brand-assets.py`

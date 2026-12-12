@@ -333,7 +333,7 @@ export const es = {
     placeholder: 'Ej. AM482X',
   },
 
-  tabs: { home: 'Inicio', activity: 'Movimientos', summary: 'Resumen', settings: 'Ajustes', add: 'Agregar gasto' },
+  tabs: { home: 'Inicio', activity: 'Movimientos', summary: 'Resumen', settings: 'Ajustes', add: 'Agregar gasto', profile: 'Tu perfil y ajustes' },
 
   home: {
     title: 'Inicio',
@@ -426,6 +426,7 @@ export const es = {
 
   budgetsScreen: {
     title: 'Presupuestos',
+    byCategory: 'Por categoría',
     /** "Octubre · quedan 17 días" */
     monthHeader: (month: string, daysLeft: string) => `${month.charAt(0).toUpperCase() + month.slice(1)} · ${daysLeft.toLowerCase()}`,
     noLimitsA11y: 'Sin límites este mes',

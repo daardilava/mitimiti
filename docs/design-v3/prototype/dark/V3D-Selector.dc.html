@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Oscuro · Elegir categoría</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#F2F2EE}
+input::placeholder{color:#8E8E86}
+/*press*/button,a{-webkit-tap-highlight-color:transparent;transition:transform .14s cubic-bezier(.2,.8,.2,1)}button:active,a:active{transform:scale(.96)}@keyframes caret{50%{opacity:0}}.caret{animation:caret 1s steps(1) infinite}@media (prefers-reduced-motion: reduce){button:active,a:active{transform:none}.caret{animation:none}}
+/*focus*/:focus-visible{outline:3px solid #0E8C7A;outline-offset:2px}input:focus-visible{outline-offset:0}
+/*touch*/button:not(.bar),[role=radio],[role=tab],[role=checkbox],a[href][style*="display: flex"],a[href][style*="display: inline-flex"]{min-height:44px}button:not(.bar):not([role=gridcell]){min-width:44px}[role=radiogroup][style*="height:"],[role=tablist][style*="height:"]{height:auto!important}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #232428; font-family: 'Hanken Grotesk', sans-serif; color: #F2F2EE">
+<div style="position: absolute; left: 0; right: 0; top: 58px; bottom: 0; background: #101113; border-radius: 28px 28px 0 0; padding: 10px 20px 0">
+<div style="width: 40px; height: 5px; border-radius: 3px; background: #3A3B40; margin: 0 auto"></div>
+
+<div style="margin-top: 6px; display: flex; align-items: center; justify-content: space-between; height: 48px">
+<a href="V3D-Recibo.dc.html" aria-label="Cerrar" style="width: 44px; height: 44px; border-radius: 22px; background: #1C1D21; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2F2EE" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+<span style="font-size: 17px; font-weight: 600">Categoría</span>
+<span style="width: 44px"></span>
+</div>
+
+<div style="margin-top: 10px; height: 48px; background: #1C1D21; border-radius: 24px; display: flex; align-items: center; gap: 10px; padding: 0 16px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A3A39B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<label for="buscar" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Buscar categoría</label>
+<input id="buscar" placeholder="Buscar o escribir una nueva" style="flex: 1 1 auto; border: 0; outline: none; background: transparent; font-family: 'Hanken Grotesk', sans-serif; font-size: 15px; color: #F2F2EE; min-width: 0">
+</div>
+
+<div style="margin-top: 14px; background: #232428; color: #FFFFFF; border-radius: 22px; padding: 12px 12px 12px 16px; display: flex; align-items: center; gap: 12px">
+<svg width="40" height="40" viewBox="0 0 200 200" aria-hidden="true"><path d="M97 8A92 92 0 0 0 97 192C107 140 87 60 97 8Z" fill="#0E8C7A"/><path d="M103 8C93 60 113 140 103 192A92 92 0 0 0 103 8Z" fill="#FF8C6E"/><ellipse cx="72" cy="100" rx="12" ry="15" fill="#1A2238"/><ellipse cx="128" cy="100" rx="12" ry="15" fill="#1A2238"/><path d="M80 132Q100 150 120 132" fill="none" stroke="#1A2238" stroke-width="9" stroke-linecap="round"/></svg>
+<span style="flex: 1 1 auto"><span style="display: block; font-size: 15px; font-weight: 600">Crear «Salud»</span><span style="display: block; font-size: 12px; color: #B9B9B1">Tal Apotheke es una farmacia</span></span>
+<a href="V3D-Categoria.dc.html" style="height: 44px; padding: 0 16px; border-radius: 22px; background: #1C1D21; color: #F2F2EE; font-size: 13px; font-weight: 700; text-decoration: none; display: flex; align-items: center">Crear</a>
+</div>
+
+<div style="margin-top: 16px; font-size: 14px; font-weight: 600">Tus categorías</div>
+<div role="radiogroup" aria-label="Categorías" style="margin-top: 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<a href="V3D-Recibo.dc.html" role="radio" aria-checked="false" style="text-decoration: none; box-sizing: border-box; height: 76px; border-radius: 18px; background: #1C1D21; font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; font-weight: 600; color: #F2F2EE; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 12px; text-align: left"><span style="width: 10px; height: 10px; border-radius: 5px; background: #2E7D5B"></span>Súper</a>
+<a href="V3D-Recibo.dc.html" role="radio" aria-checked="false" style="text-decoration: none; box-sizing: border-box; height: 76px; border-radius: 18px; background: #1C1D21; font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; font-weight: 600; color: #F2F2EE; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 12px; text-align: left"><span style="width: 10px; height: 10px; border-radius: 5px; background: #B4501F"></span>Comida fuera</a>
+<a href="V3D-Recibo.dc.html" role="radio" aria-checked="false" style="text-decoration: none; box-sizing: border-box; height: 76px; border-radius: 18px; background: #1C1D21; font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; font-weight: 600; color: #F2F2EE; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 12px; text-align: left"><span style="width: 10px; height: 10px; border-radius: 5px; background: #3E4BA0"></span>Casa</a>
+<a href="V3D-Recibo.dc.html" role="radio" aria-checked="false" style="text-decoration: none; box-sizing: border-box; height: 76px; border-radius: 18px; background: #1C1D21; font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; font-weight: 600; color: #F2F2EE; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 12px; text-align: left"><span style="width: 10px; height: 10px; border-radius: 5px; background: #8A6100"></span>Servicios</a>
+<a href="V3D-Recibo.dc.html" role="radio" aria-checked="false" style="text-decoration: none; box-sizing: border-box; height: 76px; border-radius: 18px; background: #1C1D21; font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; font-weight: 600; color: #F2F2EE; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 12px; text-align: left"><span style="width: 10px; height: 10px; border-radius: 5px; background: #22668A"></span>Transporte</a>
+<a href="V3D-Recibo.dc.html" role="radio" aria-checked="false" style="text-decoration: none; box-sizing: border-box; height: 76px; border-radius: 18px; background: #1C1D21; font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; font-weight: 600; color: #F2F2EE; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 12px; text-align: left"><span style="width: 10px; height: 10px; border-radius: 5px; background: #83347F"></span>Salidas</a>
+<a href="V3D-Recibo.dc.html" role="radio" aria-checked="false" style="text-decoration: none; box-sizing: border-box; height: 76px; border-radius: 18px; background: #1C1D21; font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; font-weight: 600; color: #F2F2EE; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 12px; text-align: left"><span style="width: 10px; height: 10px; border-radius: 5px; background: #17706F"></span>Viajes</a>
+<a href="V3D-Recibo.dc.html" role="radio" aria-checked="false" style="text-decoration: none; box-sizing: border-box; height: 76px; border-radius: 18px; background: #1C1D21; font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; font-weight: 600; color: #F2F2EE; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 12px; text-align: left"><span style="width: 10px; height: 10px; border-radius: 5px; background: #A8304F"></span>Regalos</a>
+<a href="V3D-Recibo.dc.html" role="radio" aria-checked="true" style="text-decoration: none; box-sizing: border-box; height: 76px; border-radius: 18px; background: #F2F2EE; font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; font-weight: 600; color: #121212; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 12px; text-align: left"><span style="display: flex; width: 100%; justify-content: space-between; align-items: center"><span style="width: 10px; height: 10px; border-radius: 5px; background: #A3A9B3"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>Otros</a>
+<a href="V3D-Categoria.dc.html" style="height: 76px; box-sizing: border-box; border-radius: 18px; border: 1.5px dashed #8E8E86; font-size: 13px; font-weight: 600; color: #F2F2EE; text-decoration: none; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 12px; text-align: left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2F2EE" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nueva categoría</a>
+</div>
+<div style="margin-top: 12px; font-size: 12px; color: #A3A39B; line-height: 17px">Cada categoría puede tener su propia forma de dividir. Las creadas por ustedes se pueden editar en Ajustes.</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

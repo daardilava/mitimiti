@@ -298,7 +298,7 @@ function Row({ label, value, accent, onPress }: { label: string; value: string; 
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={m.capture.receipt.rowA11y(label, value)} onPress={onPress} style={styles.row}>
       <Text style={[type.row, { color: color.textSecondary, flex: 1 }]}>{label}</Text>
-      <Text style={[type.row, { fontFamily: font.bodyBold, flexShrink: 1, textAlign: 'right', color: accent ? color.me : color.ink }]} numberOfLines={2}>
+      <Text style={[type.row, { fontFamily: font.bodyBold, flexShrink: 1, textAlign: 'right', color: accent ? color.meText : color.ink }]} numberOfLines={2}>
         {value}
       </Text>
       <Icon name="forward" size={18} color={color.textSecondary} />

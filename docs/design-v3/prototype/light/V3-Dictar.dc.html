@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Dictar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#121212}
+.n{font-variant-numeric:tabular-nums;letter-spacing:-0.04em}
+/*press*/button,a{-webkit-tap-highlight-color:transparent;transition:transform .14s cubic-bezier(.2,.8,.2,1)}button:active,a:active{transform:scale(.96)}@keyframes caret{50%{opacity:0}}.caret{animation:caret 1s steps(1) infinite}@media (prefers-reduced-motion: reduce){button:active,a:active{transform:none}.caret{animation:none}}
+/*focus*/:focus-visible{outline:3px solid #0E8C7A;outline-offset:2px}input:focus-visible{outline-offset:0}
+/*touch*/button:not(.bar),[role=radio],[role=tab],[role=checkbox],a[href][style*="display: flex"],a[href][style*="display: inline-flex"]{min-height:44px}button:not(.bar):not([role=gridcell]){min-width:44px}[role=radiogroup][style*="height:"],[role=tablist][style*="height:"]{height:auto!important}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #EDEDE6; font-family: 'Hanken Grotesk', sans-serif; color: #121212">
+<div style="padding: 54px 20px 0">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 48px">
+<a href="V3-Inicio.dc.html" aria-label="Cerrar" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+<div role="tablist" aria-label="Cómo agregar" style="height: 44px; padding: 4px; box-sizing: border-box; border-radius: 22px; background: #FFFFFF; display: flex; gap: 2px">
+<a href="V3-Nuevo.dc.html" role="tab" aria-selected="false" style="height: 36px; padding: 0 12px; border-radius: 18px; font-size: 13px; font-weight: 600; text-decoration: none; display: flex; align-items: center">Escribir</a>
+<a href="V3-Escanear.dc.html" role="tab" aria-selected="false" style="height: 36px; padding: 0 12px; border-radius: 18px; font-size: 13px; font-weight: 600; text-decoration: none; display: flex; align-items: center">Escanear</a>
+<span role="tab" aria-selected="true" style="height: 36px; padding: 0 14px; border-radius: 18px; background: #121212; color: #FFFFFF; font-size: 13px; font-weight: 600; display: flex; align-items: center">Dictar</span>
+</div>
+<span style="width: 44px"></span>
+</div>
+<div style="margin-top: 36px; display: flex; align-items: center; justify-content: center; gap: 14px">
+<div aria-hidden="true" style="display: flex; align-items: center; gap: 4px; height: 60px"><span style="width: 5px; height: 14px; border-radius: 3px; background: #0E8C7A"></span><span style="width: 5px; height: 32px; border-radius: 3px; background: #0E8C7A"></span><span style="width: 5px; height: 22px; border-radius: 3px; background: #0E8C7A"></span><span style="width: 5px; height: 46px; border-radius: 3px; background: #0E8C7A"></span><span style="width: 5px; height: 26px; border-radius: 3px; background: #0E8C7A"></span></div>
+<svg width="88" height="88" viewBox="0 0 200 200" aria-hidden="true"><path d="M97 8A92 92 0 0 0 97 192C107 140 87 60 97 8Z" fill="#0E8C7A"/><path d="M103 8C93 60 113 140 103 192A92 92 0 0 0 103 8Z" fill="#FF8C6E"/><ellipse cx="72" cy="100" rx="11" ry="14" fill="#1A2238"/><circle cx="75" cy="95" r="3.6" fill="#FFFFFF"/><ellipse cx="128" cy="100" rx="11" ry="14" fill="#1A2238"/><circle cx="131" cy="95" r="3.6" fill="#FFFFFF"/><ellipse cx="100" cy="140" rx="14" ry="11" fill="#1A2238"/></svg>
+<div aria-hidden="true" style="display: flex; align-items: center; gap: 4px; height: 60px"><span style="width: 5px; height: 20px; border-radius: 3px; background: #FF8C6E"></span><span style="width: 5px; height: 42px; border-radius: 3px; background: #FF8C6E"></span><span style="width: 5px; height: 26px; border-radius: 3px; background: #FF8C6E"></span><span style="width: 5px; height: 36px; border-radius: 3px; background: #FF8C6E"></span><span style="width: 5px; height: 14px; border-radius: 3px; background: #FF8C6E"></span></div>
+</div>
+<div style="margin-top: 12px; display: flex; justify-content: center"><span style="height: 32px; padding: 0 12px; border-radius: 16px; background: #FFFFFF; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #C2381F"></span>Te escucho</span></div>
+<p style="margin: 22px 0 0; font-size: 30px; font-weight: 700; letter-spacing: -0.8px; line-height: 36px">Almuerzo 25 euros, pagó Melanie<span style="display: inline-block; width: 3px; height: 28px; background: #121212; vertical-align: -4px; margin-left: 4px"></span></p>
+<div style="margin-top: 18px; background: #FFFFFF; border-radius: 22px; padding: 4px 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; border-bottom: 1px solid #ECECE5; font-size: 14px"><span style="color: #67675F">Monto</span><span class="n" style="font-weight: 700; font-size: 16px">25,00 €</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; border-bottom: 1px solid #ECECE5; font-size: 14px"><span style="color: #67675F">Pagó</span><span style="display: flex; align-items: center; gap: 6px; font-weight: 600"><span style="width: 22px; height: 22px; border-radius: 11px; background: #FF8C6E; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">M</span>Melanie</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; font-size: 14px"><span style="color: #67675F">Categoría · división</span><span style="font-weight: 600">Comida fuera · mitad</span></div>
+</div>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 34px; display: flex; flex-direction: column; align-items: center; gap: 8px">
+<a href="V3-Nuevo.dc.html" aria-label="Terminar de dictar" style="width: 72px; height: 72px; border-radius: 36px; background: #121212; display: flex; align-items: center; justify-content: center"><span style="width: 22px; height: 22px; border-radius: 4px; background: #FFFFFF"></span></a>
+<span style="font-size: 13px; color: #3D3D38">Toca para terminar y revisar</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

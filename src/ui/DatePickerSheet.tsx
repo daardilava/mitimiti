@@ -3,13 +3,14 @@
 // Día, Semana and Rango show a month of days (Monday first); Mes shows the twelve months of a year. Days with
 // movements carry a dot (and say so to screen readers); dates after today can't be picked.
 import { useState } from 'react';
-import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { draftRange, pickRangeDay, rangeLength, type DateRange, type Period, type RangeDraft } from '@/lib/activity';
 import { monthGrid, monthOf, shiftMonth, weekStart } from '@/lib/dates';
 import { useI18n } from '@/i18n';
 import { Icon } from './Icon';
 import { NavButton } from './Screen';
-import { font, radius, space, touch } from './tokens';
+import { BottomSheet } from './Sheet';
+import { button, font, radius, space, touch } from './tokens';
 import { makeStyles, useTheme } from './theme';
 
 interface Props {
@@ -56,17 +57,7 @@ export function DatePickerSheet({ visible, period, value, today, marked, onSelec
   };
 
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <Pressable accessibilityLabel={m.ui.close} style={styles.scrim} onPress={onClose} />
-      <View style={styles.sheet} accessibilityViewIsModal role="dialog" aria-label={title}>
-        <View style={styles.titleRow}>
-          <Text style={[type.heading, { flex: 1 }]} accessibilityRole="header">
-            {title}
-          </Text>
-          <Pressable accessibilityRole="button" accessibilityLabel={m.ui.close} onPress={onClose} style={styles.iconButton}>
-            <Icon name="close" size={22} color={color.ink} />
-          </Pressable>
-        </View>
+    <BottomSheet visible={visible} title={title} onClose={onClose}>
 
         <View style={styles.navRow}>
           <NavArrow icon="back" label={m.ui.previous} onPress={() => setMonth(shiftMonth(month, byYear ? -12 : -1))} />
@@ -121,8 +112,7 @@ export function DatePickerSheet({ visible, period, value, today, marked, onSelec
             <Text style={[type.row, { fontFamily: font.bodyBold }]}>{m.activityScreen.goToday}</Text>
           </Pressable>
         )}
-      </View>
-    </Modal>
+    </BottomSheet>
   );
 }
 
@@ -165,7 +155,7 @@ function DayGrid(props: { month: string; period: Period | 'range'; value: string
                   style={[styles.cell, between && styles.band]}
                 >
                   <View style={[styles.day, (period === 'day' || period === 'range') && on && styles.dayOn, day === today && !on && styles.today]}>
-                    <Text style={[type.row, { fontFamily: day === today || on ? font.bodyBold : font.body, color: on ? color.onPrimary : future ? color.disabled : color.ink }]}>
+                    <Text style={[type.row, { fontFamily: day === today || on ? font.bodyBold : font.body, color: on ? color.onPrimary : future ? color.iconOff : color.ink }]}>
                       {Number(day.slice(8))}
                     </Text>
                   </View>
@@ -204,7 +194,7 @@ function MonthGrid({ year, value, today, marked, onPick }: { year: number; value
             onPress={() => onPick(month === thisMonth ? today : `${month}-01`)}
             style={[styles.monthCell, on && styles.dayOn, month === thisMonth && !on && styles.today]}
           >
-            <Text style={[type.row, { fontFamily: on || month === thisMonth ? font.bodyBold : font.body, color: on ? color.onPrimary : future ? color.disabled : color.ink }]}>
+            <Text style={[type.row, { fontFamily: on || month === thisMonth ? font.bodyBold : font.body, color: on ? color.onPrimary : future ? color.iconOff : color.ink }]}>
               {cap(short)}
             </Text>
             <View style={[styles.dot, { backgroundColor: has ? (on ? color.onPrimary : color.textSecondary) : 'transparent' }]} />
@@ -220,23 +210,12 @@ function NavArrow({ icon, label, onPress, disabled }: { icon: 'back' | 'forward'
   const styles = useStyles();
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !!disabled }} disabled={disabled} onPress={onPress} style={styles.iconButton}>
-      <Icon name={icon} size={22} color={disabled ? color.disabled : color.ink} />
+      <Icon name={icon} size={22} color={disabled ? color.iconOff : color.ink} />
     </Pressable>
   );
 }
 
 const useStyles = makeStyles(({ color }) => StyleSheet.create({
-  scrim: { flex: 1, backgroundColor: color.scrim, opacity: 0.5 },
-  sheet: {
-    backgroundColor: color.surface,
-    borderTopLeftRadius: radius.sheet,
-    borderTopRightRadius: radius.sheet,
-    paddingHorizontal: space[5],
-    paddingTop: space[5],
-    paddingBottom: 28,
-    gap: space[3],
-  },
-  titleRow: { flexDirection: 'row', alignItems: 'center' },
   navRow: { flexDirection: 'row', alignItems: 'center' },
   iconButton: { width: touch, height: touch, alignItems: 'center', justifyContent: 'center' },
   week: { flexDirection: 'row', borderRadius: radius.pill },
@@ -253,12 +232,12 @@ const useStyles = makeStyles(({ color }) => StyleSheet.create({
   months: { flexDirection: 'row', flexWrap: 'wrap', rowGap: space[2] },
   monthCell: { width: '33.333%', height: 56, borderRadius: radius.control, alignItems: 'center', justifyContent: 'center', gap: 2 },
   secondary: {
-    height: 52,
+    height: button.secondary,
     flexDirection: 'row',
     gap: space[2],
-    borderRadius: radius.control,
+    borderRadius: button.secondary / 2,
     borderWidth: 1,
-    borderColor: color.fieldBorder,
+    borderColor: color.line,
     alignItems: 'center',
     justifyContent: 'center',
   },

@@ -187,7 +187,7 @@ function LegendItem({ dot, label, amount }: { dot: string; label: string; amount
 }
 
 const useStyles = makeStyles(({ color }) => StyleSheet.create({
-  card: { backgroundColor: color.surface, borderRadius: radius.card, borderWidth: 1, borderColor: color.line, padding: space[4], gap: space[3] },
+  card: { backgroundColor: color.surface, borderRadius: radius.card, padding: space[4], gap: space[3] },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: space[3] },
   tabular: { fontVariant: ['tabular-nums'] },
   tick: { position: 'absolute', left: 0, width: AXIS_WIDTH - space[2], textAlign: 'right', fontFamily: font.body, fontSize: 11, color: color.textSecondary, fontVariant: ['tabular-nums'] },

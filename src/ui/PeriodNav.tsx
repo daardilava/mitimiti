@@ -1,8 +1,8 @@
-// "‹ Octubre 2026 ›" card with a line under the title. Used by Movimientos and Resumen.
+// v3: "‹ Octubre 2026 ›" with round arrow buttons and a line under the title. Used by Movimientos and Resumen.
 // With onTitlePress the title becomes a button (Movimientos opens its calendar there).
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon } from './Icon';
-import { font, radius, space, touch } from './tokens';
+import { font, radius, touch } from './tokens';
 import { useI18n } from '@/i18n';
 import { makeStyles, useTheme } from './theme';
 
@@ -36,10 +36,10 @@ export function PeriodNav({ title, subtitle, onPrevious, onNext, nextDisabled, p
         accessibilityLiveRegion="polite"
       >
         <View style={styles.titleLine}>
-          {onTitlePress && <Icon name="calendar" size={18} color={color.ink} />}
-          <Text style={[type.row, { fontFamily: font.bodyBold, fontSize: 17 }]}>{title}</Text>
+          <Text style={[type.row, { fontFamily: font.bodyBold, fontSize: 16 }]}>{title}</Text>
+          {onTitlePress && <Icon name="calendar" size={16} color={color.ink} />}
         </View>
-        {subtitle && <Text style={[type.label, { color: color.textSecondary, fontFamily: font.body }]}>{subtitle}</Text>}
+        {subtitle && <Text style={[type.meta, styles.tabular, { color: color.textSecondary }]}>{subtitle}</Text>}
       </Pressable>
       <Arrow icon="forward" label={m.ui.next} disabled={nextDisabled} onPress={onNext} />
     </View>
@@ -50,24 +50,16 @@ function Arrow({ icon, label, onPress, disabled }: { icon: 'back' | 'forward'; l
   const { color } = useTheme();
   const styles = useStyles();
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !!disabled }} disabled={disabled} onPress={onPress} style={styles.arrow}>
-      <Icon name={icon} size={22} color={disabled ? color.disabled : color.ink} />
+    <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !!disabled }} disabled={disabled} onPress={onPress} style={[styles.arrow, disabled && { opacity: 0.45 }]}>
+      <Icon name={icon} size={20} color={disabled ? color.iconOff : color.ink} />
     </Pressable>
   );
 }
 
 const useStyles = makeStyles(({ color }) => StyleSheet.create({
-  card: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: color.surface,
-    borderRadius: radius.card,
-    borderWidth: 1,
-    borderColor: color.line,
-    paddingVertical: space[2],
-    paddingHorizontal: space[1],
-  },
-  arrow: { width: touch, height: touch, alignItems: 'center', justifyContent: 'center' },
+  card: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  arrow: { width: touch, height: touch, borderRadius: touch / 2, backgroundColor: color.surface, alignItems: 'center', justifyContent: 'center' },
   title: { flex: 1, minHeight: touch, alignItems: 'center', justifyContent: 'center', borderRadius: radius.control },
-  titleLine: { flexDirection: 'row', alignItems: 'center', gap: space[2] },
+  titleLine: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  tabular: { fontVariant: ['tabular-nums'] },
 }));

@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { Link, router } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { balanceKeys, useMyBalance, useSettlements } from '@/api/balance';
 import { useBudgets } from '@/api/budgets';
 import { useHousehold, useRegenerateJoinCode } from '@/api/household';
@@ -10,23 +10,27 @@ import { isoDate, monthOf } from '@/lib/dates';
 import { inviteCodeExpired } from '@/lib/joinCode';
 import { budgetStatus, daysLeftInMonth, daysLeftLabel, monthBudget, type BudgetTone } from '@/lib/budgets';
 import { formatMoney, type Currency } from '@/lib/money';
-import { TextLink } from '@/ui/Auth';
-import { Avatar } from '@/ui/Avatar';
 import { CaptureCards } from '@/ui/CaptureCards';
 import { ExpenseRow } from '@/ui/ExpenseRow';
 import { NavButton, Pending, Screen } from '@/ui/Screen';
 import { Icon } from '@/ui/Icon';
+import { Miti } from '@/ui/Miti';
+import { PressScale } from '@/ui/Press';
+import { ProfileButton } from '@/ui/ProfileButton';
+import { ProgressBar } from '@/ui/ProgressBar';
 import { Shortcuts } from '@/ui/Shortcuts';
-import { font, radius, space, type Palette } from '@/ui/tokens';
+import { font, radius, space, touch, type Palette } from '@/ui/tokens';
 import { makeStyles, useTheme } from '@/ui/theme';
 import { useI18n } from '@/i18n';
 
 const RECENT = 4;
 
-// 05 · Inicio: while the partner hasn't joined, the invite card first; then the live balance, Agregar un gasto (Escanear · Dictar), the shortcut row, this month's shared spending by who paid, and the latest expenses.
+// 05 · Inicio (v3: V3-Inicio, V3-AMano, V3-Gratis): while the partner hasn't joined, the invite card first; then the
+// stack of the live balance and this month's shared spending by who paid, Agregar un gasto (Escanear · Dictar), the
+// shortcut row, the month's budget, and the latest expenses on the hero card.
 export default function Home() {
   const { m, d } = useI18n();
-  const { color, type } = useTheme();
+  const { color } = useTheme();
   const styles = useStyles();
   const client = useQueryClient();
   const couple = useCouple();
@@ -40,7 +44,7 @@ export default function Home() {
 
   if (!couple.data || !expenses.data || balance.data === undefined || !settlements.data) {
     return (
-      <Screen title={m.home.title}>
+      <Screen title={m.home.title} action={<ProfileButton />}>
         <Pending
           failed={failed}
           onRetry={() => [coupleKey, expenseKeys.all, balanceKeys.balance, balanceKeys.settlements].forEach((queryKey) => client.invalidateQueries({ queryKey }))}
@@ -56,79 +60,112 @@ export default function Home() {
   const recent = expenses.data.slice(0, RECENT);
   const fmt = (minor: number) => formatMoney(minor, currency);
 
+  const paidSum = month.byMeMinor + month.byPartnerMinor;
+  const basis = balanceBasis(sharedCount(expenses.data), settlements.data.length, m);
+
   return (
     <Screen
       title={m.home.title}
       header={
         <View style={styles.header}>
-          <View style={styles.avatars} aria-hidden>
-            <Avatar name={me.name} isMe avatar={me.avatar} size={40} />
-            <View style={styles.overlap}>
-              <Avatar name={partner.name} isMe={false} avatar={partner.avatar} size={40} />
-            </View>
-          </View>
-          <View>
-            <Text style={[type.label, { color: color.textSecondary, fontSize: 15 }]}>{d.monthTitle(today)}</Text>
-            <Text style={type.heading} accessibilityRole="header">
+          <Miti size={40} animated />
+          <View style={{ flex: 1 }}>
+            <Text style={styles.logo} aria-hidden>
+              <Text style={{ color: color.logoMe }}>Miti</Text>
+              <Text style={{ color: color.logoPartner }}>Miti</Text>
+            </Text>
+            <Text style={styles.names} accessibilityRole="header" numberOfLines={1}>
               {me.name} y {partner.name}
             </Text>
           </View>
         </View>
       }
+      action={<ProfileButton />}
     >
       {!couple.data.partnerJoined && <InviteCard partnerName={partner.name} />}
 
-      <View style={styles.balance} accessible accessibilityLabel={`${headline} ${fmt(net)}`}>
-        <Text style={[type.row, { color: color.onInk, fontSize: 17 }]}>{headline}</Text>
-        <Text style={[type.balance, styles.tabular, { color: color.onHero }]} adjustsFontSizeToFit numberOfLines={1}>
-          {fmt(net)}
-        </Text>
-        <Text style={[type.body, { color: color.onInkMuted, fontSize: 15, lineHeight: 22 }]}>{balanceBasis(sharedCount(expenses.data), settlements.data.length, m)}</Text>
-        {net !== 0 && (
-          <View style={{ marginTop: space[2] }}>
-            <NavButton href="/settle" label={m.home.settle} kind="inverse" />
+      {/* Inicio's stack (DESIGN_V3.md §4): the balance on top, this month's shared spending tucked under it. */}
+      <View>
+        {net !== 0 ? (
+          <View style={styles.owe}>
+            <View accessible accessibilityLabel={`${headline} ${fmt(net)}. ${basis}`}>
+              <Text style={styles.oweHeadline}>{headline}</Text>
+              <Text style={styles.oweFigure} adjustsFontSizeToFit numberOfLines={1}>
+                {fmt(net)}
+              </Text>
+              <Text style={styles.oweBasis}>{basis}</Text>
+            </View>
+            <Link href="/settle" asChild>
+              <PressScale accessibilityRole="button" accessibilityLabel={m.home.settle} style={styles.settle}>
+                <Text style={styles.settleText}>{m.home.settle}</Text>
+                <Icon name="forward" size={16} color={color.onHero} />
+              </PressScale>
+            </Link>
+          </View>
+        ) : (
+          // Settled is said in words, with Miti happy, on a neutral card (D3).
+          <View style={styles.even} accessible accessibilityLabel={`${headline}. ${basis}`}>
+            <Miti size={56} face="feliz" animated />
+            <View style={{ flex: 1, gap: 6 }}>
+              <Text style={styles.evenTitle}>{headline}</Text>
+              <Text style={styles.evenBasis}>{basis}</Text>
+            </View>
           </View>
         )}
+
+        <View style={styles.spent}>
+          <View style={{ gap: 2 }}>
+            <Text style={styles.spentLabel}>{m.home.spentTogether(d.monthName(today))}</Text>
+            <Text style={styles.spentFigure}>{fmt(month.totalMinor)}</Text>
+          </View>
+          {month.totalMinor > 0 && paidSum > 0 ? (
+            <>
+              <ProgressBar
+                segments={[
+                  { value: month.byMeMinor / paidSum, color: color.me },
+                  { value: month.byPartnerMinor / paidSum, color: color.partner },
+                ]}
+              />
+              <View style={styles.legend}>
+                <Paid name={me.name} amount={fmt(month.byMeMinor)} dot={color.me} />
+                <Paid name={partner.name} amount={fmt(month.byPartnerMinor)} dot={color.partner} />
+              </View>
+            </>
+          ) : (
+            <Text style={styles.muted}>{m.home.noSharedThisMonth}</Text>
+          )}
+        </View>
       </View>
 
       <CaptureCards />
 
       <Shortcuts />
 
-      <View style={styles.card}>
-        <View style={styles.cardTitle}>
-          <Text style={[type.row, { fontFamily: font.bodyBold, flex: 1 }]}>{m.home.spentTogether(d.monthName(today))}</Text>
-          <Text style={[type.heading, styles.tabular]}>{fmt(month.totalMinor)}</Text>
-        </View>
-        {month.totalMinor > 0 ? (
-          <>
-            <View style={styles.bar} aria-hidden>
-              {month.byMeMinor > 0 && <View style={{ flex: month.byMeMinor, backgroundColor: color.me }} />}
-              {month.byPartnerMinor > 0 && <View style={{ flex: month.byPartnerMinor, backgroundColor: color.partner }} />}
-            </View>
-            <View style={styles.legend}>
-              <Paid name={me.name} amount={fmt(month.byMeMinor)} dot={color.me} />
-              <Paid name={partner.name} amount={fmt(month.byPartnerMinor)} dot={color.partner} />
-            </View>
-          </>
-        ) : (
-          <Text style={[type.body, { color: color.textSecondary, fontSize: 15 }]}>{m.home.noSharedThisMonth}</Text>
-        )}
-      </View>
-
       <BudgetCard expenses={expenses.data} month={monthOf(isoDate(today))} today={today} currency={currency} />
 
-      <View style={styles.sectionTitle}>
-        <Text style={[type.heading, { flex: 1 }]}>{m.home.recent}</Text>
-        {expenses.data.length > RECENT && <TextLink label={m.home.seeAll} href="/activity" />}
-      </View>
-      <View style={styles.card}>
-        {recent.length > 0 ? (
-          recent.map((e) => <ExpenseRow key={e.id} expense={e} couple={couple.data} />)
-        ) : (
-          <Text style={[type.body, { color: color.textSecondary, textAlign: 'center', paddingVertical: space[4] }]}>
-            {m.home.noExpenses}
+      {/* The screen's one hero card. */}
+      <View style={styles.recent}>
+        <View style={styles.recentTop}>
+          <Text style={styles.recentTitle} accessibilityRole="header">
+            {m.home.recent}
           </Text>
+          {expenses.data.length > RECENT && (
+            <Link href="/activity" asChild>
+              <PressScale accessibilityRole="link" accessibilityLabel={m.home.seeAll} style={styles.seeAll}>
+                <Text style={styles.seeAllText}>{m.home.seeAll}</Text>
+                <Icon name="forward" size={14} color={color.onInk} />
+              </PressScale>
+            </Link>
+          )}
+        </View>
+        {recent.length > 0 ? (
+          recent.map((e, i) => (
+            <View key={e.id} style={i > 0 ? styles.divider : undefined}>
+              <ExpenseRow expense={e} couple={couple.data} onHero />
+            </View>
+          ))
+        ) : (
+          <Text style={styles.recentEmpty}>{m.home.noExpenses}</Text>
         )}
       </View>
     </Screen>
@@ -157,13 +194,13 @@ function InviteCard({ partnerName }: { partnerName: string }) {
     <View style={styles.card}>
       <View style={styles.cardTitle}>
         <View style={[styles.inviteTile, { backgroundColor: color.partnerTint }]} aria-hidden>
-          <Icon name="share" size={20} color={color.partnerText} />
+          <Icon name="share" size={18} color={color.partnerText} />
         </View>
-        <Text style={[type.row, { fontFamily: font.bodyBold, flex: 1, alignSelf: 'center' }]} accessibilityRole="header">
+        <Text style={[styles.cardHeading, { alignSelf: 'center' }]} accessibilityRole="header">
           {m.home.invite.title(partnerName)}
         </Text>
       </View>
-      <Text style={[type.body, { color: color.textSecondary, fontSize: 15 }]}>
+      <Text style={styles.muted}>
         {expired ? m.home.invite.expired(partnerName) : m.home.invite.active(partnerName, joinCode ?? '', until)}
       </Text>
       {expired ? (
@@ -193,34 +230,31 @@ function BudgetCard({ expenses, month, today, currency }: { expenses: Expense[];
 
   return (
     <Link href="/budgets" asChild>
-      <Pressable
+      <PressScale
         accessibilityRole="button"
         accessibilityLabel={b.totalLimitMinor > 0 ? m.home.budgetA11y(b.pct, m.ui.amountOf(fmt(b.spentMinor), fmt(b.totalLimitMinor)), status.text) : m.home.budgetSetUpA11y}
+        scaleTo={0.98}
         style={styles.card}
       >
         <View style={styles.cardTitle}>
-          <Text style={[type.row, { fontFamily: font.bodyBold, flex: 1 }]}>{m.home.budgetTitle}</Text>
-          {b.totalLimitMinor > 0 && <Text style={[type.row, styles.tabular, { color: color.textSecondary }]}>{b.pct}%</Text>}
-          <Icon name="forward" size={20} color={color.textSecondary} />
+          <Text style={styles.cardHeading}>{m.home.budgetTitle}</Text>
+          {b.totalLimitMinor > 0 && <Text style={[type.row, styles.tabular, { color: color.textSecondary, fontSize: 15 }]}>{b.pct}%</Text>}
+          <Icon name="forward" size={16} color={color.iconOff} />
         </View>
         {b.totalLimitMinor > 0 ? (
           <>
-            <View style={styles.bar}>
-              <View style={{ width: `${Math.min(b.spentMinor / b.totalLimitMinor, 1) * 100}%`, backgroundColor: budgetBar(color)[status.tone] }} />
-            </View>
+            <ProgressBar segments={[{ value: Math.min(b.spentMinor / b.totalLimitMinor, 1), color: budgetBar(color)[status.tone] }]} />
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: space[3] }}>
-              <Text style={[type.body, styles.tabular, { color: color.textSecondary, fontSize: 15 }]}>
-                {m.ui.amountOf(fmt(b.spentMinor), fmt(b.totalLimitMinor))}
-              </Text>
-              <Text style={[type.body, { color: status.tone === 'ok' ? color.textSecondary : status.tone === 'over' ? color.negative : color.warningText, fontSize: 15 }]}>
+              <Text style={[styles.muted, styles.tabular]}>{m.ui.amountOf(fmt(b.spentMinor), fmt(b.totalLimitMinor))}</Text>
+              <Text style={[styles.muted, { color: status.tone === 'ok' ? color.textSecondary : status.tone === 'over' ? color.negative : color.warningText }]}>
                 {status.tone === 'ok' ? daysLeftLabel(daysLeftInMonth(today), m) : status.text}
               </Text>
             </View>
           </>
         ) : (
-          <Text style={[type.body, { color: color.textSecondary, fontSize: 15 }]}>{m.home.budgetSetUp}</Text>
+          <Text style={styles.muted}>{m.home.budgetSetUp}</Text>
         )}
-      </Pressable>
+      </PressScale>
     </Link>
   );
 }
@@ -233,26 +267,77 @@ function Paid({ name, amount, dot }: { name: string; amount: string; dot: string
     <View style={{ flex: 1, gap: 2 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[2] }}>
         <View style={[styles.dot, { backgroundColor: dot }]} />
-        <Text style={[type.body, { color: color.textSecondary, fontSize: 15 }]} numberOfLines={1}>
+        <Text style={[type.label, { color: color.textSecondary, fontFamily: font.body }]} numberOfLines={1}>
           {m.chart.paidBy(name)}
         </Text>
       </View>
-      <Text style={[type.row, styles.tabular, { fontFamily: font.bodyBold, fontSize: 17 }]}>{amount}</Text>
+      <Text style={[type.row, styles.tabular, { fontFamily: font.bodyBold, fontSize: 15 }]}>{amount}</Text>
     </View>
   );
 }
 
-const useStyles = makeStyles(({ color }) => StyleSheet.create({
-  header: { flexDirection: 'row', alignItems: 'center', gap: space[3], paddingTop: space[2] },
-  avatars: { flexDirection: 'row' },
-  overlap: { marginLeft: -10, borderRadius: 22, borderWidth: 2, borderColor: color.background },
-  balance: { backgroundColor: color.hero, borderRadius: radius.sheet, padding: 22, gap: space[2] },
+const useStyles = makeStyles(({ color, type }) => StyleSheet.create({
+  header: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  logo: { fontFamily: font.brand, fontSize: 15, lineHeight: 18 },
+  names: { fontFamily: font.bodySemi, fontSize: 20, lineHeight: 24, letterSpacing: -0.5, color: color.ink },
   tabular: { fontVariant: ['tabular-nums'] },
-  card: { backgroundColor: color.surface, borderRadius: radius.card, borderWidth: 1, borderColor: color.line, padding: space[4], gap: space[3] },
-  cardTitle: { flexDirection: 'row', alignItems: 'flex-start', gap: space[3] },
-  bar: { flexDirection: 'row', height: 10, borderRadius: 5, overflow: 'hidden', gap: 2, backgroundColor: color.line },
+  muted: { ...type.body, fontSize: 14, lineHeight: 20, color: color.textSecondary },
+  // Balance: large coral is kept for this card (text on coral is always onBrandCoral).
+  owe: { zIndex: 3, backgroundColor: color.partner, borderRadius: radius.cardLarge, paddingVertical: 18, paddingRight: 18, paddingLeft: space[5] },
+  oweHeadline: { fontFamily: font.bodySemi, fontSize: 14, color: color.onBrandCoral },
+  oweFigure: { ...type.figureLarge, color: color.onBrandCoral, marginTop: space[1] },
+  oweBasis: { fontFamily: font.body, fontSize: 13, lineHeight: 18, color: color.onBrandCoral, marginTop: 6 },
+  settle: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    height: touch,
+    marginTop: 14,
+    paddingLeft: space[5],
+    paddingRight: 18,
+    borderRadius: touch / 2,
+    backgroundColor: color.brandInk,
+  },
+  settleText: { fontFamily: font.bodySemi, fontSize: 15, color: color.onHero },
+  even: {
+    zIndex: 3,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space[4],
+    padding: space[5],
+    borderRadius: radius.cardLarge,
+    borderWidth: 1.5,
+    borderColor: color.ink,
+    backgroundColor: color.surface,
+  },
+  evenTitle: { fontFamily: font.display, fontSize: 28, lineHeight: 31, letterSpacing: -0.8, color: color.ink },
+  evenBasis: { fontFamily: font.body, fontSize: 13, lineHeight: 18, color: color.textSecondary },
+  // Tucked 26 px under the balance card; the extra top padding clears the part that hides behind it.
+  spent: {
+    zIndex: 2,
+    marginTop: -26,
+    paddingTop: 26 + 14,
+    paddingBottom: space[4],
+    paddingHorizontal: space[5],
+    gap: space[3],
+    backgroundColor: color.surface,
+    borderBottomLeftRadius: radius.cardLarge,
+    borderBottomRightRadius: radius.cardLarge,
+  },
+  spentLabel: { fontFamily: font.body, fontSize: 13, color: color.textTertiary },
+  spentFigure: { ...type.figureMedium, fontFamily: font.bodySemi, fontSize: 26, lineHeight: 30 },
+  card: { backgroundColor: color.surface, borderRadius: radius.card, padding: space[4], gap: space[3] },
+  cardTitle: { flexDirection: 'row', alignItems: 'center', gap: space[3] },
+  cardHeading: { ...type.row, fontSize: 15, fontFamily: font.bodyBold, flex: 1 },
   legend: { flexDirection: 'row', gap: space[4] },
   dot: { width: 10, height: 10, borderRadius: 5 },
-  inviteTile: { width: 36, height: 36, borderRadius: radius.tile, alignItems: 'center', justifyContent: 'center' },
-  sectionTitle: { flexDirection: 'row', alignItems: 'center', marginTop: space[2] },
+  inviteTile: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  recent: { backgroundColor: color.hero, borderRadius: radius.cardLarge, paddingTop: 14, paddingHorizontal: space[4], paddingBottom: space[1] },
+  recentTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: space[1] },
+  recentTitle: { fontFamily: font.bodySemi, fontSize: 16, color: color.onHero },
+  seeAll: { flexDirection: 'row', alignItems: 'center', gap: space[1], minHeight: touch, paddingLeft: space[2] },
+  seeAllText: { fontFamily: font.body, fontSize: 13, color: color.onInk },
+  divider: { borderTopWidth: 1, borderTopColor: color.heroRaised },
+  recentEmpty: { ...type.body, fontSize: 14, color: color.onInk, textAlign: 'center', paddingVertical: space[4] },
 }));

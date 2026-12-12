@@ -1,51 +1,20 @@
-// Pieces shared by Escanear and Dictar (docs/PLAN.md › Scan + Dictate): the Premium badge with its crown, a bottom
-// sheet of choices, and the words for a split. A Free couple never gets here: the paywall opens instead. Colours from useTheme(); the crown always comes with the word "Premium".
+// Pieces shared by Escanear and Dictar (docs/PLAN.md › Scan + Dictate): a bottom sheet of choices, and the words for
+// a split. A Free couple never gets here: the paywall opens instead. Colours from useTheme().
 import type { ReactNode } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Couple } from '@/api/expenses';
 import type { SplitMode } from '@/lib/splits';
-import { Icon } from './Icon';
+import { BottomSheet } from './Sheet';
 import { font, radius, space, touch } from './tokens';
 import { makeStyles, useTheme } from './theme';
-import { useI18n, type Messages } from '@/i18n';
+import type { Messages } from '@/i18n';
 
-/** "👑 Premium": a label, so the crown is never the only cue. */
-export function CrownBadge() {
-  const { m } = useI18n();
-  const { color } = useTheme();
-  const styles = useStyles();
-  return (
-    <View style={styles.badge} aria-hidden>
-      <Icon name="crown" size={12} color={color.warningText} />
-      <Text style={styles.badgeText}>{m.premium.badge}</Text>
-    </View>
-  );
-}
-
-/** A sheet from the bottom with a title; tapping outside or the × closes it. */
+/** A sheet from the bottom with a title; tapping outside or the × closes it. The shared v3 sheet, scrolling. */
 export function Sheet({ visible, title, onClose, children }: { visible: boolean; title: string; onClose: () => void; children: ReactNode }) {
-  const { m } = useI18n();
-  const { color, type } = useTheme();
-  const styles = useStyles();
-  const insets = useSafeAreaInsets();
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <View style={styles.sheetRoot}>
-        <Pressable style={styles.scrim} accessibilityRole="button" accessibilityLabel={m.ui.close} onPress={onClose} />
-        <View style={[styles.sheet, { paddingBottom: insets.bottom + space[5] }]}>
-          <View style={styles.sheetHeader}>
-            <Text style={[type.bar, { flex: 1 }]} accessibilityRole="header">
-              {title}
-            </Text>
-            <Pressable accessibilityRole="button" accessibilityLabel={m.ui.close} onPress={onClose} style={styles.iconButton}>
-              <Icon name="close" size={22} color={color.ink} />
-            </Pressable>
-          </View>
-          <ScrollView contentContainerStyle={{ gap: space[2] }}>{children}</ScrollView>
-        </View>
-      </View>
-    </Modal>
+    <BottomSheet visible={visible} title={title} onClose={onClose} scroll>
+      {children}
+    </BottomSheet>
   );
 }
 
@@ -62,7 +31,7 @@ export function Choice({ title, detail, selected, disabled, onPress }: { title: 
       onPress={onPress}
       style={[styles.choice, selected && styles.choiceOn, disabled && { opacity: 0.5 }]}
     >
-      <View style={[styles.ring, { borderColor: selected ? color.ink : color.disabled }]}>{selected && <View style={styles.dot} />}</View>
+      <View style={[styles.ring, { borderColor: selected ? color.ink : color.iconOff }]}>{selected && <View style={styles.dot} />}</View>
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={[type.row, { fontFamily: font.bodyBold, fontSize: 15 }]}>{title}</Text>
         {detail ? <Text style={[type.label, { color: color.textSecondary, fontFamily: font.body }]}>{detail}</Text> : null}
@@ -95,29 +64,6 @@ export function splitLabel(m: Messages, couple: Pick<Couple, 'me' | 'partner'>, 
 }
 
 const useStyles = makeStyles(({ color, type }) => StyleSheet.create({
-  badge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: space[2],
-    paddingVertical: 3,
-    borderRadius: radius.tile,
-    backgroundColor: color.neutralTint,
-  },
-  badgeText: { ...type.effect, color: color.textSecondary },
-  sheetRoot: { flex: 1, justifyContent: 'flex-end' },
-  scrim: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: color.scrim, opacity: 0.4 },
-  sheet: {
-    maxHeight: '80%',
-    gap: space[3],
-    paddingHorizontal: space[5],
-    paddingTop: space[3],
-    borderTopLeftRadius: radius.sheet,
-    borderTopRightRadius: radius.sheet,
-    backgroundColor: color.surface,
-  },
-  sheetHeader: { flexDirection: 'row', alignItems: 'center', minHeight: touch },
-  iconButton: { width: touch, height: touch, alignItems: 'center', justifyContent: 'center', marginRight: -space[3] },
   choice: {
     flexDirection: 'row',
     alignItems: 'center',

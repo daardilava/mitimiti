@@ -1,116 +1,174 @@
-// Design tokens from the "Sistema de diseño" board on the canvas, in a light and a dark palette with the same names.
+// Design tokens, v3 (docs/design-v3/DESIGN_V3.md §2): a light and a dark palette with the same names.
 // Screens read colours through useTheme() (src/ui/theme.tsx), never from here directly; no raw hex in components.
-// The dark palette is derived from the UI kit's hues; src/ui/__tests__/tokens.test.ts checks every text and mark
-// pair in both palettes against WCAG (4.5:1 text, 3:1 large text and graphics).
+// src/ui/__tests__/tokens.test.ts checks every text and mark pair in both palettes against WCAG (4.5:1 text, 3:1
+// large text and graphics).
 
 const light = {
-  /** Text and the primary action (buttons, selected chips). */
-  ink: '#1A2238',
+  /** Text and the primary action (buttons, selected chips). Near-black since v3 (was Tinta navy #1A2238). */
+  ink: '#121212',
   /** Text and icons on `ink` fills. */
   onPrimary: '#FFFFFF',
-  background: '#F3F5F4',
+  /** Warm cream behind every screen. */
+  background: '#EDEDE6',
   surface: '#FFFFFF',
-  line: '#E3E6E8',
-  fieldBorder: '#D5D9DD',
-  textSecondary: '#5A6275',
-  tabInactive: '#6B7079',
-  disabled: '#9AA0A8',
-  me: '#1F4FB8',
-  meTint: '#DCE5FA',
-  partner: '#FF7A59',
+  /** Inactive chips, segmented track, rows inside cards. */
+  surface2: '#F1F1EB',
+  /** The back card of a stack (Inicio). */
+  surface3: '#E0E0D8',
+  line: '#ECECE5',
+  fieldBorder: '#D9D9D3',
+  /** Strong secondary text, text buttons ("Deshacer este pago"). */
+  textStrong2: '#3D3D38',
+  textSecondary: '#55554E',
+  /** Small labels and placeholders. */
+  textTertiary: '#67675F',
+  /** Inactive tab labels on the current light tab bar (passes 4.5:1 on surface). */
+  tabInactive: '#67675F',
+  /** Inactive icons and chevrons on cards and on hero, never text (3:1 there). On the cream background it is 2.8:1:
+   * use `textTertiary` for icons drawn straight on the background. */
+  iconOff: '#8E8E86',
+  /** Switch track off; disabled controls. Not for text that must be read. */
+  disabled: '#C9C9C1',
+  /** You: teal, Miti's left half. Fills and marks (bars, dots, switch on); `meText` for text. */
+  me: '#0E8C7A',
+  /** Your avatar fill, and its letter: white in both modes (#F2F2EE on it would be 4.3:1). */
+  meAvatar: '#0C8070',
+  onMeAvatar: '#FFFFFF',
+  /** Teal text on surfaces and the background (links, "Escribir"). */
+  meText: '#0A6E60',
+  /** Info notices and recurring expenses; `meTintText` on it. */
+  meTint: '#DDEFEA',
+  meTintText: '#0A4F45',
+  /** Your partner: coral, Miti's right half. Text on coral is always `onBrandCoral` (#121212), never white. */
+  partner: '#FF8C6E',
   partnerTint: '#FFE3DA',
-  partnerText: '#9E3418',
-  /** Payments and "settled": fills (button, check, bars); `positiveText` for text. */
-  positive: '#0F7B6C',
+  partnerText: '#A3361C',
+  /** Payments, "te deben", budget on track. Was a green; v3 (D3) makes teal mean *you*, and the old green was 1.2:1
+   * from it, so these now point at neutral ink: the words beside them ("Pago", "Te deben", "Quedan") say it. The
+   * names stay so screens keep compiling; new UI uses `ink` / `surface2` directly. */
+  positive: '#121212',
   onPositive: '#FFFFFF',
-  positiveText: '#0B6E60',
-  positiveTint: '#DDF1EC',
+  positiveText: '#121212',
+  positiveTint: '#F1F1EB',
   warning: '#B7791F',
   warningText: '#8A5A00',
   /** "Debes", errors, over budget: text and bars. */
-  negative: '#B4232C',
-  negativeTint: '#FBE4E5',
+  negative: '#A3361C',
+  negativeTint: '#FBE4DD',
   /** The delete button's fill, and its text. */
-  danger: '#B4232C',
+  danger: '#A3361C',
   onDanger: '#FFFFFF',
   info: '#1A3F94',
   infoTint: '#E3E9F8',
-  neutralTint: '#E8EAED',
-  /** The Tinta cards that stay dark in both modes: balance, Presupuestos' month. */
-  hero: '#1A2238',
+  neutralTint: '#F1F1EB',
+  /** Shields, medals, Miti's star (graphics only); `goldText` on `goldTint` for the shield counter chip. */
+  gold: '#F3C64B',
+  goldTint: '#FFF4D4',
+  goldText: '#6B4700',
+  /** The one highlighted card per screen and the tab bar: near-black in light, a raised grey in dark. */
+  hero: '#121212',
   onHero: '#FFFFFF',
+  /** Active tab pill, icon circles and tracks on hero. */
+  heroRaised: '#2A2A28',
   /** Borders on hero surfaces (the outline button on Welcome). */
-  heroLine: '#4A5573',
+  heroLine: '#3A3A37',
   /** Text on hero cards: secondary, then tertiary. */
-  onInk: '#CDD2DE',
-  onInkMuted: '#A9B0C0',
-  /** Bars on hero cards: track, and the three states. Validated with the dataviz script on #16181D, rechecked on Tinta #1A2238 (lightness band,
-   * ≥ 3:1); red↔amber is 7.4 for deutan, so the status text always rides along. */
-  inkTrack: '#36405C',
-  positiveOnInk: '#2F9E86',
+  onInk: '#CFCFC7',
+  onInkMuted: '#9C9C94',
+  /** Bars on hero cards: track, and the three states (≥ 3:1 on hero; red↔amber is close for deutan, so the status
+   * text always rides along). */
+  inkTrack: '#2A2A28',
+  positiveOnInk: '#CFCFC7',
   warningOnInk: '#B8861A',
-  negativeOnInk: '#E5486A',
-  /** The MitiMiti wordmark on hero surfaces: brand green, lifted to read on ink, and brand coral. */
+  negativeOnInk: '#FF9B80',
+  /** The MitiMiti wordmark on hero surfaces: brand teal, lifted to read on ink, and brand coral. */
   wordmarkGreen: '#3DC4A6',
-  wordmarkCoral: '#FF7A59',
-  /** Welcome, the brand screen (same in both modes): Tinta behind, the coral "Crear cuenta" with Tinta text. */
-  brandInk: '#1A2238',
-  brandCoral: '#FF7A59',
-  onBrandCoral: '#1A2238',
+  wordmarkCoral: '#FF8C6E',
+  /** The small wordmark on Inicio's header, on the background: brand teal and coral ink in light, the lifted pair in
+   * dark. A logotype (WCAG 1.4.3 exempt), still held to 3:1 in tokens.test.ts. */
+  logoMe: '#0E8C7A',
+  logoPartner: '#E4572E',
+  /** Welcome, the brand screen (same in both modes): near-black behind, the coral "Crear cuenta" with ink text. */
+  brandInk: '#121212',
+  brandCoral: '#FF8C6E',
+  onBrandCoral: '#121212',
   /** Outline button and slogan on brandInk. */
-  brandLine: '#3A4563',
-  onBrandInk: '#D5DAE3',
-  /** Behind sheets and dialogs. */
-  scrim: '#000000',
+  brandLine: '#3A3A37',
+  onBrandInk: '#CFCFC7',
+  /** Miti's eyes and mouth: the old Tinta navy, the same in both modes. */
+  mitiInk: '#1A2238',
+  /** The switch: knob, and the track when off (on, the track is `me`). Off is a mid grey, not `disabled`, so the
+   * control's state reads at 3:1 (WCAG 1.4.11). */
+  switchKnob: '#FFFFFF',
+  switchOff: '#80807A',
+  /** Behind sheets and dialogs (at partial opacity). */
+  scrim: '#121212',
 };
 
 export type Palette = Record<keyof typeof light, string>;
 
 const dark: Palette = {
-  ink: '#ECEEF1',
-  onPrimary: '#1A2238',
-  background: '#0E1220',
-  surface: '#181E30',
-  line: '#283049',
-  fieldBorder: '#3A4360',
-  textSecondary: '#A3A9B3',
-  tabInactive: '#8C929C',
-  disabled: '#5F656E',
-  me: '#86A8F5',
-  meTint: '#22304F',
+  ink: '#F2F2EE',
+  onPrimary: '#121212',
+  background: '#101113',
+  surface: '#1C1D21',
+  surface2: '#26272B',
+  surface3: '#2A2B2F',
+  line: '#2C2D31',
+  fieldBorder: '#3A3B40',
+  textStrong2: '#C9C9C1',
+  textSecondary: '#B0B0A8',
+  textTertiary: '#A3A39B',
+  tabInactive: '#A3A39B',
+  iconOff: '#8E8E86',
+  disabled: '#4A4B50',
+  me: '#0E8C7A',
+  meAvatar: '#0C8070',
+  onMeAvatar: '#FFFFFF',
+  meText: '#4CC9AF',
+  meTint: '#16332E',
+  meTintText: '#7FD9C4',
   partner: '#FF8C6E',
-  partnerTint: '#45261F',
+  partnerTint: '#3A2420',
   partnerText: '#FFB8A6',
-  positive: '#13806F',
-  onPositive: '#FFFFFF',
-  positiveText: '#4CC9AF',
-  positiveTint: '#173A33',
+  positive: '#F2F2EE',
+  onPositive: '#121212',
+  positiveText: '#F2F2EE',
+  positiveTint: '#26272B',
   warning: '#C9922C',
   warningText: '#E9B95C',
-  negative: '#F07A82',
-  negativeTint: '#3D2124',
-  danger: '#C2303A',
-  onDanger: '#FFFFFF',
+  negative: '#FF9B80',
+  negativeTint: '#3A2420',
+  danger: '#FF9B80',
+  onDanger: '#121212',
   info: '#9DB7F5',
   infoTint: '#1D2945',
-  neutralTint: '#232A40',
-  // A step above the dark background, so the hero cards still read as cards.
-  hero: '#1F2740',
-  onHero: '#FFFFFF',
-  heroLine: '#4A5573',
-  onInk: '#CDD2DE',
-  onInkMuted: '#A9B0C0',
-  inkTrack: '#3A4562',
-  positiveOnInk: '#2F9E86',
+  neutralTint: '#26272B',
+  gold: '#F3C64B',
+  goldTint: '#3A3220',
+  goldText: '#F3DFA8',
+  hero: '#232428',
+  onHero: '#F2F2EE',
+  heroRaised: '#3A3B40',
+  heroLine: '#3A3B40',
+  onInk: '#CFCFC7',
+  onInkMuted: '#A3A39B',
+  inkTrack: '#3A3B40',
+  positiveOnInk: '#CFCFC7',
   warningOnInk: '#B8861A',
-  negativeOnInk: '#E5486A',
+  negativeOnInk: '#FF9B80',
   wordmarkGreen: '#3DC4A6',
-  wordmarkCoral: '#FF7A59',
-  brandInk: '#1A2238',
-  brandCoral: '#FF7A59',
-  onBrandCoral: '#1A2238',
-  brandLine: '#3A4563',
-  onBrandInk: '#D5DAE3',
+  wordmarkCoral: '#FF8C6E',
+  logoMe: '#3DC4A6',
+  logoPartner: '#FF8C6E',
+  brandInk: '#121212',
+  brandCoral: '#FF8C6E',
+  onBrandCoral: '#121212',
+  brandLine: '#3A3A37',
+  onBrandInk: '#CFCFC7',
+  mitiInk: '#1A2238',
+  switchKnob: '#F2F2EE',
+  switchOff: '#7A7A73',
   scrim: '#000000',
 };
 
@@ -228,16 +286,26 @@ export const avatarTiles: Record<Scheme, Record<keyof typeof avatarArt.character
 
 export const space = { 1: 4, 2: 8, 3: 12, 4: 16, 5: 20, 6: 24, 8: 32, 12: 48 } as const;
 
-export const radius = { tile: 12, control: 14, option: 16, card: 20, sheet: 24, pill: 28 } as const;
+/** v3 (D7): cards 22, sheets 26, category tiles 14. Buttons become pills in the shared components step; until then
+ * `control` keeps today's 14 so inputs and buttons don't change shape one screen at a time. */
+export const radius = { tile: 14, control: 14, option: 16, notice: 18, card: 22, cardLarge: 26, sheet: 26, pill: 28 } as const;
 
+/** Button sizes (DESIGN_V3.md §6): pills, radius half the height. */
+export const button = { primary: 56, secondary: 52, danger: 54 } as const;
+
+/** The Premium crown: gold gradient (140°) with a cream crown. Artwork, the same in both modes. */
+export const crownArt = { stops: ['#FFF1BF', '#F3C64B', '#D49A16', '#A8700A'], crown: '#FFFDF5', edge: '#A8700A' } as const;
+
+/** v3 (D6): Hanken Grotesk everywhere, Fredoka 600 only for the wordmark. Loaded in src/app/_layout.tsx. */
 export const font = {
   /** Only the MitiMiti wordmark. */
   brand: 'Fredoka_600SemiBold',
-  /** Titles and big amounts: round and friendly, like Miti. */
-  display: 'Fredoka_700Bold',
-  body: 'DMSans_400Regular',
-  bodySemi: 'DMSans_600SemiBold',
-  bodyBold: 'DMSans_700Bold',
+  /** Titles and big amounts. */
+  display: 'HankenGrotesk_700Bold',
+  body: 'HankenGrotesk_400Regular',
+  bodyMedium: 'HankenGrotesk_500Medium',
+  bodySemi: 'HankenGrotesk_600SemiBold',
+  bodyBold: 'HankenGrotesk_700Bold',
 } as const;
 
 /**
@@ -248,9 +316,19 @@ export function textStyles(c: Palette) {
   return {
     balance: { fontFamily: font.display, fontSize: 52, letterSpacing: -0.8, color: c.ink },
     hero: { fontFamily: font.display, fontSize: 44, letterSpacing: -0.6, color: c.ink },
-    screenTitle: { fontFamily: font.display, fontSize: 32, letterSpacing: -0.3, color: c.ink },
+    /** Tab titles and large onboarding titles (v3 tab title: 28 / 600, tight). */
+    screenTitle: { fontFamily: font.bodySemi, fontSize: 28, letterSpacing: -0.8, color: c.ink },
     heading: { fontFamily: font.display, fontSize: 20, color: c.ink },
+    /** Second-level headers, centred. */
     bar: { fontFamily: font.bodyBold, fontSize: 17, color: c.ink },
+    /** v3 scale (DESIGN_V3.md §3) for screens as they are restyled. Figures are tabular. */
+    figureHero: { fontFamily: font.display, fontSize: 60, lineHeight: 62, letterSpacing: -2.4, fontVariant: ['tabular-nums'] as 'tabular-nums'[], color: c.ink },
+    figureLarge: { fontFamily: font.display, fontSize: 44, lineHeight: 47, letterSpacing: -1.8, fontVariant: ['tabular-nums'] as 'tabular-nums'[], color: c.ink },
+    figureMedium: { fontFamily: font.display, fontSize: 30, lineHeight: 33, letterSpacing: -1.2, fontVariant: ['tabular-nums'] as 'tabular-nums'[], color: c.ink },
+    celebration: { fontFamily: font.display, fontSize: 30, letterSpacing: -0.9, color: c.ink },
+    sheetTitle: { fontFamily: font.bodyBold, fontSize: 19, color: c.ink },
+    button: { fontFamily: font.bodyBold, fontSize: 16, color: c.ink },
+    meta: { fontFamily: font.bodyMedium, fontSize: 12, color: c.ink },
     row: { fontFamily: font.bodySemi, fontSize: 16, color: c.ink },
     body: { fontFamily: font.body, fontSize: 16, lineHeight: 24, color: c.ink },
     label: { fontFamily: font.bodySemi, fontSize: 13, color: c.ink },

@@ -11,7 +11,8 @@ import type { AvatarId } from '@/lib/avatars';
 import { Callout, Chip } from '@/ui/Form';
 import { Icon, type IconName } from '@/ui/Icon';
 import { NavButton, Pending, Screen } from '@/ui/Screen';
-import { font, radius, space, touch, noFocusRing } from '@/ui/tokens';
+import { amountWidth } from '@/ui/ExpenseForm';
+import { font, space, noFocusRing } from '@/ui/tokens';
 import { makeStyles, useTheme } from '@/ui/theme';
 import { useI18n } from '@/i18n';
 
@@ -87,7 +88,6 @@ function SettleForm({ couple, direction }: { couple: NonNullable<ReturnType<type
             </Text>
           )}
           <NavButton
-            kind="payment"
             label={problem ? m.settleScreen.record : m.settleScreen.recordAmount(fmt(amountMinor))}
             onPress={submit}
             disabled={problem !== null || !couple.partnerJoined}
@@ -98,36 +98,39 @@ function SettleForm({ couple, direction }: { couple: NonNullable<ReturnType<type
     >
       <View style={styles.people} accessible accessibilityLabel={settleLead(from, to, owedMinor, currency, m)}>
         <Person name={from.name} avatar={from.avatar} isMe={from.id === couple.me.id} />
-        <Icon name="arrowRight" size={28} color={color.textSecondary} />
+        <Icon name="arrowRight" size={24} color={color.textSecondary} />
         <Person name={to.name} avatar={to.avatar} isMe={to.id === couple.me.id} />
       </View>
-      <Text style={[type.body, { color: color.textSecondary, textAlign: 'center', fontSize: 17 }]}>{settleLead(from, to, owedMinor, currency, m)}</Text>
+      <Text style={[type.body, { color: color.textSecondary, textAlign: 'center', fontSize: 15, marginTop: -space[2] }]}>{settleLead(from, to, owedMinor, currency, m)}</Text>
 
       {!couple.partnerJoined && (
         <Callout icon="bell">{m.settleScreen.waitingPartner(couple.partner.name)}</Callout>
       )}
 
-      <View style={{ gap: space[2] }}>
+      {/* v3: the amount as a centred hero figure, as in Nuevo gasto. */}
+      <View style={styles.amountBlock}>
         <Text nativeID="settle-amount-label" style={[type.label, { color: color.textSecondary }]}>
           {m.settleScreen.amount}
         </Text>
-        <View style={[styles.amountRow, problem === 'too_much' && { borderBottomColor: color.negative }]}>
-          <Text style={[type.screenTitle, { color: color.textSecondary }]}>{CURRENCY_SYMBOL[currency]}</Text>
+        <View style={styles.amountRow}>
+          <Text style={styles.symbol}>{CURRENCY_SYMBOL[currency]}</Text>
           <TextInput
             accessibilityLabel={m.settleScreen.amountA11y(currency)}
             aria-labelledby="settle-amount-label"
             value={amountText}
             onChangeText={setAmountText}
             placeholder="0"
-            placeholderTextColor={color.disabled}
+            placeholderTextColor={color.textTertiary}
             keyboardType={currency === 'COP' ? 'number-pad' : 'decimal-pad'}
             inputMode={currency === 'COP' ? 'numeric' : 'decimal'}
             selectTextOnFocus
-            style={styles.amountInput}
+            // Sized to its digits so the symbol and the code stay next to the number, centred together.
+            style={[styles.amountInput, { width: amountWidth(amountText) }]}
           />
+          <Text style={styles.code}>{currency}</Text>
         </View>
         {problem === 'too_much' && (
-          <Text style={[type.label, { color: color.negative }]} accessibilityLiveRegion="polite">
+          <Text style={[type.label, { color: color.negative, textAlign: 'center' }]} accessibilityLiveRegion="polite">
             {m.settleScreen.tooMuch(fmt(owedMinor))}
           </Text>
         )}
@@ -155,9 +158,9 @@ function SettleForm({ couple, direction }: { couple: NonNullable<ReturnType<type
                 onPress={() => setMethod(opt.id)}
                 style={[styles.method, on && styles.methodOn]}
               >
-                <Icon name={opt.icon} size={24} color={color.ink} />
+                <Icon name={opt.icon} size={22} color={on ? color.onPrimary : color.ink} />
                 {/* 14 px with tight tracking so "Transferencia" fits a third of a 360 px phone. */}
-                <Text style={[type.row, { fontFamily: font.bodyBold, fontSize: 14, letterSpacing: -0.2 }]} numberOfLines={1}>
+                <Text style={[type.row, { fontFamily: font.bodySemi, fontSize: 14, letterSpacing: -0.2, color: on ? color.onPrimary : color.ink }]} numberOfLines={1}>
                   {label}
                 </Text>
               </Pressable>
@@ -176,30 +179,33 @@ function SettleForm({ couple, direction }: { couple: NonNullable<ReturnType<type
 function Person({ name, avatar, isMe }: { name: string; avatar: AvatarId | null; isMe: boolean }) {
   const { type } = useTheme();
   return (
-    <View style={{ alignItems: 'center', gap: space[2] }}>
-      <Avatar name={name} isMe={isMe} avatar={avatar} size={64} />
-      <Text style={[type.row, { fontFamily: font.bodyBold }]}>{name}</Text>
+    <View style={{ alignItems: 'center', gap: 6 }}>
+      <Avatar name={name} isMe={isMe} avatar={avatar} size={56} />
+      <Text style={[type.row, { fontFamily: font.bodySemi, fontSize: 14 }]}>{name}</Text>
     </View>
   );
 }
 
 const useStyles = makeStyles(({ color, type }) => StyleSheet.create({
-  people: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space[6], marginTop: space[2] },
-  amountRow: { flexDirection: 'row', alignItems: 'center', gap: 6, borderBottomWidth: 2, borderBottomColor: color.ink, paddingBottom: 6 },
-  amountInput: { ...type.hero, flex: 1, minWidth: 0, color: color.ink, padding: 0, minHeight: touch, fontVariant: ['tabular-nums'], ...noFocusRing },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space[2] },
-  methods: { flexDirection: 'row', gap: space[3] },
+  people: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 14, marginTop: space[2] },
+  amountBlock: { alignItems: 'center', gap: space[1] },
+  amountRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch', gap: 6 },
+  symbol: { fontFamily: font.bodyMedium, fontSize: 28, color: color.textTertiary },
+  // A large figure with no box around it; no focus ring on web (the caret shows focus).
+  amountInput: { ...type.figureHero, flexShrink: 1, maxWidth: '78%', textAlign: 'center', color: color.ink, padding: 0, minHeight: 64, ...noFocusRing },
+  code: { ...type.label, fontFamily: font.bodyBold, color: color.textTertiary },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space[2] },
+  methods: { flexDirection: 'row', gap: space[2] },
   method: {
     flex: 1,
-    minHeight: 88,
+    minHeight: 76,
     alignItems: 'center',
     justifyContent: 'center',
     gap: space[2],
-    borderRadius: radius.option,
-    borderWidth: 1,
-    borderColor: color.line,
+    borderRadius: 18,
     backgroundColor: color.surface,
     paddingHorizontal: space[1],
   },
-  methodOn: { borderColor: color.ink, borderWidth: 2 },
+  // v3: the chosen way is filled with ink, like a selected chip.
+  methodOn: { backgroundColor: color.ink },
 }));

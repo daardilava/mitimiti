@@ -1,7 +1,8 @@
-// Form pieces from the "Componentes" board: labelled fields, pill chips, radio cards and notices.
+// Form pieces (v3, DESIGN_V3.md §6): labelled fields, pill chips, segmented control, radio cards and notices.
 import { useState, type ReactNode, type Ref } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View, type TextInputInstance, type TextInputProps } from 'react-native';
 import { Icon, type IconName } from './Icon';
+import { PressScale } from './Press';
 import { font, radius, space, touch, noFocusRing } from './tokens';
 import { useI18n } from '@/i18n';
 import { makeStyles, useTheme } from './theme';
@@ -46,7 +47,7 @@ export function TextField({ ref, label, hint, error, style, icon, trailing, ...i
     <TextInput
       ref={ref}
       accessibilityLabel={label}
-      placeholderTextColor={color.disabled}
+      placeholderTextColor={color.textTertiary}
       style={icon || trailing ? [styles.inlineInput, style] : [styles.input, border, style]}
       {...input}
     />
@@ -72,7 +73,7 @@ export function SearchField({ value, onChangeText, placeholder, label }: { value
   const { color } = useTheme();
   const styles = useStyles();
   return (
-    <View style={[styles.input, styles.inputRow]}>
+    <View style={[styles.input, styles.inputRow, styles.search]}>
       <Icon name="search" size={20} color={color.textSecondary} />
       <TextInput
         accessibilityLabel={label}
@@ -80,7 +81,7 @@ export function SearchField({ value, onChangeText, placeholder, label }: { value
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
-        placeholderTextColor={color.disabled}
+        placeholderTextColor={color.textTertiary}
         autoCorrect={false}
         returnKeyType="search"
         style={styles.inlineInput}
@@ -143,15 +144,15 @@ export function Chip({ label, selected, onPress, disabled }: { label: string; se
   const { color, type } = useTheme();
   const styles = useStyles();
   return (
-    <Pressable
+    <PressScale
       accessibilityRole="radio"
       accessibilityState={{ checked: selected, disabled: !!disabled }}
       disabled={disabled}
       onPress={onPress}
       style={[styles.chip, selected && styles.chipOn, disabled && !selected && { opacity: 0.4 }]}
     >
-      <Text style={[type.row, { fontFamily: font.bodyBold, color: selected ? color.onPrimary : color.ink }]}>{label}</Text>
-    </Pressable>
+      <Text style={[type.row, { fontSize: 15, fontFamily: font.bodySemi, color: selected ? color.onPrimary : color.ink }]}>{label}</Text>
+    </PressScale>
   );
 }
 
@@ -162,7 +163,7 @@ export function RadioCard({ title, detail, selected, onPress, children }: { titl
   return (
     <View style={[styles.option, selected && styles.optionOn]}>
       <Pressable accessibilityRole="radio" accessibilityState={{ checked: selected }} onPress={onPress} style={styles.radioRow}>
-        <View style={[styles.ring, { borderColor: selected ? color.ink : color.disabled }]}>{selected && <View style={styles.dot} />}</View>
+        <View style={[styles.ring, { borderColor: selected ? color.ink : color.iconOff }]}>{selected && <View style={styles.dot} />}</View>
         <View style={{ flex: 1 }}>
           <Text style={[type.row, { fontFamily: font.bodyBold, fontSize: 17 }]}>{title}</Text>
           <Text style={[type.body, { color: color.textSecondary, fontSize: 15, lineHeight: 22 }]}>{detail}</Text>
@@ -191,9 +192,9 @@ function StepButton({ icon, label, enabled, onPress }: { icon: IconName; label: 
   const { color } = useTheme();
   const styles = useStyles();
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !enabled }} disabled={!enabled} onPress={onPress} style={[styles.stepButton, !enabled && { opacity: 0.4 }]}>
+    <PressScale accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !enabled }} disabled={!enabled} onPress={onPress} style={[styles.stepButton, !enabled && { opacity: 0.4 }]}>
       <Icon name={icon} size={20} color={color.ink} />
-    </Pressable>
+    </PressScale>
   );
 }
 
@@ -225,13 +226,13 @@ export function Segmented<T extends string>({ label, options, value, onChange }:
   );
 }
 
-/** Info (blue) or neutral (grey) notice with an icon. */
+/** A notice with an icon: explains a consequence, never an error. Info is the v3 teal tint; neutral is grey. */
 export function Callout({ icon, tone = 'info', children }: { icon: IconName; tone?: 'info' | 'neutral'; children: ReactNode }) {
   const { color, type } = useTheme();
   const styles = useStyles();
-  const fg = tone === 'info' ? color.info : color.textSecondary;
+  const fg = tone === 'info' ? color.meTintText : color.textSecondary;
   return (
-    <View style={[styles.callout, { backgroundColor: tone === 'info' ? color.infoTint : color.neutralTint }]}>
+    <View style={[styles.callout, { backgroundColor: tone === 'info' ? color.meTint : color.neutralTint }]}>
       <Icon name={icon} size={20} color={fg} />
       <Text style={[type.body, { flex: 1, color: fg, fontSize: 15, lineHeight: 22 }]}>{children}</Text>
     </View>
@@ -240,8 +241,8 @@ export function Callout({ icon, tone = 'info', children }: { icon: IconName; ton
 
 const useStyles = makeStyles(({ color, type }) => StyleSheet.create({
   label: { ...type.label, color: color.textSecondary },
-  segmented: { flexDirection: 'row', gap: space[1], padding: space[1], borderRadius: radius.control, backgroundColor: color.background },
-  segment: { flex: 1, minHeight: touch, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingHorizontal: space[2], borderRadius: radius.control - space[1] },
+  segmented: { flexDirection: 'row', gap: space[1], padding: space[1], borderRadius: radius.pill, backgroundColor: color.surface2 },
+  segment: { flex: 1, minHeight: touch, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingHorizontal: space[2], borderRadius: radius.pill },
   segmentOn: { backgroundColor: color.ink },
   segmentText: { ...type.label, fontSize: 14, color: color.textSecondary },
   segmentTextOn: { color: color.onPrimary, fontFamily: font.bodyBold },
@@ -256,12 +257,14 @@ const useStyles = makeStyles(({ color, type }) => StyleSheet.create({
     color: color.ink,
   },
   inputRow: { flexDirection: 'row', alignItems: 'center', gap: space[3] },
+  // v3: search is a borderless pill.
+  search: { borderWidth: 0, borderRadius: radius.pill, paddingLeft: 18 },
   // The row draws the border; no second one around the inner input on web.
   inlineInput: { ...type.body, flex: 1, height: '100%', color: color.ink, ...noFocusRing },
   trailingButton: { width: touch, height: touch, marginRight: -space[3], alignItems: 'center', justifyContent: 'center' },
   checkRow: { flexDirection: 'row', alignItems: 'center', gap: space[3], minHeight: touch },
   checkHit: { width: touch, height: touch, marginLeft: -space[3], alignItems: 'center', justifyContent: 'center' },
-  box: { width: 22, height: 22, borderRadius: 6, borderWidth: 2, borderColor: color.disabled, alignItems: 'center', justifyContent: 'center' },
+  box: { width: 22, height: 22, borderRadius: 6, borderWidth: 2, borderColor: color.iconOff, alignItems: 'center', justifyContent: 'center' },
   boxOn: { backgroundColor: color.ink, borderColor: color.ink },
   chip: {
     height: touch,
@@ -269,7 +272,7 @@ const useStyles = makeStyles(({ color, type }) => StyleSheet.create({
     paddingHorizontal: 20,
     borderRadius: radius.pill,
     borderWidth: 1,
-    borderColor: color.fieldBorder,
+    borderColor: color.line,
     backgroundColor: color.surface,
     alignItems: 'center',
     justifyContent: 'center',
@@ -281,6 +284,6 @@ const useStyles = makeStyles(({ color, type }) => StyleSheet.create({
   ring: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   dot: { width: 10, height: 10, borderRadius: 5, backgroundColor: color.ink },
   stepper: { flexDirection: 'row', alignItems: 'center', gap: space[3], paddingHorizontal: space[4], paddingBottom: space[4] },
-  stepButton: { width: touch, height: touch, borderRadius: touch / 2, borderWidth: 1, borderColor: color.fieldBorder, alignItems: 'center', justifyContent: 'center' },
-  callout: { flexDirection: 'row', gap: space[3], padding: space[4], borderRadius: radius.option },
+  stepButton: { width: touch, height: touch, borderRadius: touch / 2, backgroundColor: color.surface2, alignItems: 'center', justifyContent: 'center' },
+  callout: { flexDirection: 'row', gap: space[3], paddingVertical: space[3], paddingHorizontal: 14, borderRadius: radius.notice },
 }));

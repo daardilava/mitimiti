@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Saldar cuentas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#121212}
+.n{font-variant-numeric:tabular-nums;letter-spacing:-0.04em}
+/*press*/button,a{-webkit-tap-highlight-color:transparent;transition:transform .14s cubic-bezier(.2,.8,.2,1)}button:active,a:active{transform:scale(.96)}@keyframes caret{50%{opacity:0}}.caret{animation:caret 1s steps(1) infinite}@media (prefers-reduced-motion: reduce){button:active,a:active{transform:none}.caret{animation:none}}
+/*focus*/:focus-visible{outline:3px solid #0E8C7A;outline-offset:2px}input:focus-visible{outline-offset:0}
+/*touch*/button:not(.bar),[role=radio],[role=tab],[role=checkbox],a[href][style*="display: flex"],a[href][style*="display: inline-flex"]{min-height:44px}button:not(.bar):not([role=gridcell]){min-width:44px}[role=radiogroup][style*="height:"],[role=tablist][style*="height:"]{height:auto!important}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #EDEDE6; font-family: 'Hanken Grotesk', sans-serif; color: #121212">
+<div style="padding: 54px 20px 0">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 52px">
+<a href="V3-Inicio.dc.html" aria-label="Volver" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+<span style="font-size: 17px; font-weight: 600">Saldar cuentas</span>
+<span style="width: 44px"></span>
+</div>
+<div style="margin-top: 18px; display: flex; align-items: center; justify-content: center; gap: 14px">
+<div style="text-align: center"><span style="width: 56px; height: 56px; border-radius: 28px; background: #FF8C6E; font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: center">M</span><div style="margin-top: 6px; font-size: 13px; font-weight: 600">Melanie</div></div>
+<svg width="96" height="24" viewBox="0 0 96 24" aria-hidden="true"><path d="M4 12h80" stroke="#121212" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/><path d="M78 5l8 7-8 7" fill="none" stroke="#121212" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div style="text-align: center"><span style="width: 56px; height: 56px; border-radius: 28px; background: #0C8070; color: #FFFFFF; font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: center">D</span><div style="margin-top: 6px; font-size: 13px; font-weight: 600">Diego</div></div>
+</div>
+<div style="margin-top: 16px; text-align: center">
+<div style="font-size: 14px; color: #55554E">Melanie le paga a Diego</div>
+<div class="n" style="margin-top: 2px; display: flex; justify-content: center; align-items: baseline; gap: 6px"><span style="font-size: 56px; font-weight: 700; line-height: 1">{{ amount }}</span><span style="font-size: 26px; font-weight: 500; color: #67675F">€</span></div>
+<div style="margin-top: 4px; font-size: 13px; color: #67675F">Lo que queda pendiente después de 10 gastos</div>
+</div>
+<div role="radiogroup" aria-label="Cuánto paga" style="margin-top: 16px; display: flex; justify-content: center; gap: 6px"><sc-for list="{{ amts }}" as="o" hint-placeholder-count="3"><button role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.label }}</button></sc-for></div>
+<div style="margin-top: 18px; font-size: 14px; font-weight: 600">¿Cómo se pagó?</div>
+<div role="radiogroup" aria-label="Cómo se pagó" style="margin-top: 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ ways }}" as="w" hint-placeholder-count="3"><button role="radio" aria-checked="{{ w.on }}" onClick="{{ w.pick }}" style="{{ w.style }}"><span style="font-size: 18px; line-height: 1">{{ w.icon }}</span>{{ w.label }}</button></sc-for></div>
+<div style="margin-top: 12px; display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 18px; color: #55554E; background: #E0E0D8; border-radius: 16px; padding: 10px 12px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#55554E" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: 0 0 16px; margin-top: 1px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>Esto solo registra el pago en MitiMiti. No mueve dinero entre sus cuentas.</div><div class="rise" style="margin-top: 14px; display: flex; gap: 10px; align-items: flex-end"><span class="a-contento" style="display: inline-flex; flex: 0 0 auto"><svg class="" width="58" height="58" viewBox="0 0 200 200" role="img" aria-label="Miti" style="overflow: visible"><path d="M97 8A92 92 0 0 0 97 192C107 140 87 60 97 8Z" fill="#0E8C7A"/><path d="M103 8C93 60 113 140 103 192A92 92 0 0 0 103 8Z" fill="#FF8C6E"/><path d="M36 66Q44 44 62 30" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/><g class="mm-blink"><ellipse cx="72" cy="98" rx="10.5" ry="13.5" fill="#1A2238"/><circle cx="75.5" cy="93" r="3.6" fill="#FFFFFF"/><ellipse cx="128" cy="98" rx="10.5" ry="13.5" fill="#1A2238"/><circle cx="131.5" cy="93" r="3.6" fill="#FFFFFF"/></g><path d="M82 130Q100 148 118 130" fill="none" stroke="#1A2238" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="126" r="13" fill="#FFB8A6" opacity="0.6"/><circle cx="150" cy="126" r="13" fill="#FFE3DA" opacity="0.85"/></svg></span><div style="position: relative; flex: 1; min-width: 0; background: #FFFFFF; border-radius: 18px 18px 18px 4px; padding: 12px 14px; box-shadow: 0 1px 2px rgba(18,18,18,.05)"><div style="font-size: 14px; font-weight: 700">Saldar les da un escudo</div><div style="margin-top: 2px; font-size: 13px; line-height: 1.4; color: #55554E">Cuida su racha de pareja de 6 semanas si alguna semana se les pasa anotar.</div></div></div>
+</div>
+<div style="position: absolute; left: 20px; right: 20px; bottom: 34px">
+<a href="V3-Pagado.dc.html" style="height: 56px; border-radius: 28px; background: #121212; color: #FFFFFF; font-weight: 700; font-size: 16px; text-decoration: none; display: flex; align-items: center; justify-content: center">{{ cta }}</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { opt: 'all', way: 'Transferencia' }; }
+renderVals() {
+  const s = this.state;
+  const pill = (on) => ({ flex: '0 0 auto', height: '44px', padding: '0 16px', borderRadius: '22px', border: 0, fontFamily: 'inherit', fontSize: '14px', fontWeight: 600, background: on ? '#121212' : '#FFFFFF', color: on ? '#FFFFFF' : '#121212' });
+  const amts = [['all', 'Todo'], ['half', 'La mitad · 22,02'], ['other', 'Otro']].map(([id, l]) => ({ label: l, on: s.opt === id ? 'true' : 'false', style: pill(s.opt === id), pick: () => this.setState({ opt: id }) }));
+  const ways = [['Transferencia', '⇄'], ['Efectivo', '€'], ['Otro', '…']].map(([l, i]) => ({ label: l, icon: i, on: s.way === l ? 'true' : 'false', pick: () => this.setState({ way: l }),
+    style: { height: '76px', borderRadius: '18px', border: 0, fontFamily: 'inherit', fontSize: '13px', fontWeight: 600, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px', background: s.way === l ? '#121212' : '#FFFFFF', color: s.way === l ? '#FFFFFF' : '#121212' } }));
+  const amount = s.opt === 'half' ? '22,02' : s.opt === 'other' ? '30,00' : '44,04';
+  return { amts: amts, ways: ways, amount: amount, cta: 'Registrar pago de ' + amount + ' €' };
+}
+}
+</script>
+</body>
+</html>

@@ -59,6 +59,7 @@ checks are ticked.
 | 4. Private beta | TestFlight + Play internal, both of us daily ([iOS release](#ios-release)) | — |
 | 5. v1.1 | Budgets, notifications, defaults, CSV | **We trust it:** 2 weeks, 0 corrections |
 | **6. Billing (RevenueCat)** ← now, started early | Premium per couple through the stores, entitlements in Supabase | **Fair paywall:** both phones unlock within seconds; no plan changes the balance |
+| Design v3 — on request, alongside 6 | The v3 redesign ([design v3](#design-v3)): look first, then new features one at a time | **Same app, new look:** every screen in light and dark, no behaviour change |
 
 When a phase starts, give it a section below with goal, tasks as `- [ ]` and acceptance checks.
 
@@ -565,6 +566,74 @@ Program** membership is left for later: everything before step 3 works without i
 - [ ] Dictar on iOS asks for the microphone and speech recognition, and works after allowing both.
 - [ ] Bought on Android, Premium also shows on the partner's iPhone (Phase 6), and the other way round.
 - [ ] Approved by App Review.
+
+### Design v3
+
+Started 2026-12-11 on request, on the branch `design/v3`. Handoff: [design-v3/](design-v3/) (system in
+`DESIGN_V3.md`, decisions and order in `MIGRATION.md`). Decisions D1–D9 are recorded in [DESIGN.md](DESIGN.md).
+Look-only steps ship over the air; native pieces (splash colour, `expo-haptics`, regenerated icons with the new
+coral) wait for one store release.
+
+- [x] Foundations: decisions recorded, v3 tokens and contrast pairs, Hanken Grotesk, splash colours, Miti's four
+  faces with motion that respects Reduce Motion.
+- [x] Shared components: pill buttons, cards, chips, segmented control, switch, sheet, toast, avatar (teal fill,
+  white letter), progress bar, crown, headers; press scale 0.96. (The floating tab bar and the header avatar move with
+  Inicio's restyle.)
+- [x] Restyle, one flow per PR, no behaviour change: Inicio → Nuevo gasto → Detalle → Movimientos → Resumen +
+  Presupuestos → Saldar + Pagado → Ajustes + Perfil + Premium → onboarding → legal.
+  - [x] Inicio: floating hero tab bar (Ajustes still a tab, D8), header avatar → Ajustes on Inicio, Movimientos and
+    Resumen, the balance stack (coral card, or «Están a mano» with Miti feliz), pills for Escanear / Dictar and the
+    shortcuts, Recientes on the hero card; rows on neutral circles (D9).
+  - [x] Nuevo gasto (and Editar, same form): cream background, round ×, the amount as a 60 px figure with the
+    description under it, categories as wrapping chips, payer pills, split options with the 2 px ink ring, pill
+    save button. Kept from today: the system keyboard and the split inline; V3-Nuevo's number pad, split sheet,
+    «Repetir», «+ Crear» and «¡Gasto guardado!» screen are behaviour or new features, for later.
+  - [x] Detalle: round header buttons, the category on a neutral tile, a 48 px amount, the split card with
+    progress bars, Editar pinned at the bottom, Miti atento in the delete sheet. «Entre ustedes» (reactions, notes)
+    and the scanned-receipt link are later features.
+  - [x] Movimientos: period switcher with round arrows (shared with Resumen), the chart card and search as
+    borderless surfaces, day cards with dividers, Miti dormido in the empty states. Kept from today: the search field
+    always visible (V3 hides it behind a button), the chart with its legend and totals, rows with category icons
+    (V3 shows a person dot). «Ver todo» to clear filters and the per-day total are later additions.
+  - [x] Resumen + Presupuestos: the month's total on the hero card, «Por categoría» as a list with dividers and
+    6 px bars, borderless cards, Gastos personales on the darker cream, Miti dormido when the month is empty.
+    Presupuestos: borderless category cards, 44 px round − / +, the how-it-works note as a footnote. Kept from today:
+    the two split cards (V3 merges them into «Quién puso qué»), category colours in bars and tiles. The week/month
+    chart and day stepper on Resumen, the budget alert card, the export shortcut, the gauge with Miti and the
+    monthly medal are new features, for later.
+  - [x] Saldar + Pagado: 56 px avatars, the amount as a centred hero figure (as in Nuevo gasto), centred Todo /
+    La mitad chips, payment ways as tiles filled with ink when chosen, the ink pill to record (was green). Pagado:
+    Miti instead of the green check (feliz when they end up even, contento after a partial payment), a borderless
+    balance card. Kept from today: the «Pago registrado» title and copy, the editable amount. The shield («Saldar
+    les da un escudo», «¡Ganaron un escudo!») comes with the streak feature.
+  - [x] Ajustes + Perfil + Premium: Ajustes' sections as small titles over borderless cards (no icon tiles), a 44 px
+    avatar row with a plain «Editar», «Ver Premium» as the ink pill, Términos / Privacidad / Cerrar sesión / Borrar
+    cuenta as rows with chevrons. Perfil: the chosen avatar large and centred, the grid on a card, the name fields
+    stacked, the partner's read-only name with their avatar. Premium: the hero card rounded at the bottom, every
+    feature on the gold tile, borderless plans with the ink ring, no rule above the pinned button. Kept from today:
+    the Ajustes tab (D8), the Premium plan card on surface (V3 puts it on the hero card), Restaurar compras in the
+    footer. The avatar strip inside Ajustes and the «Así te ve …» preview on Perfil are later additions.
+  - [x] Onboarding: Bienvenida on the cream background (was ink in both modes) with the wordmark top left (logo
+    colours checked on the background), Miti contento, the tagline as a large left-aligned title, Crear cuenta as
+    the ink pill and the invitation as a white pill; Google / Apple as borderless white pills; Invitar's code boxes
+    and buttons borderless. Pareja (setup), Unirse, Olvidé, Iniciar sesión and Crea tu cuenta already use the
+    restyled shared pieces; Esperando is Inicio's waiting state, restyled with Inicio. Kept from today: the copy
+    (V3's new headline, the three «1 · 2 · 3» steps and Miti's notes are new text, for later), the step label
+    «Paso 1 de 2» (V3 shows a two-segment bar), WhatsApp not promoted to the main button on Invitar.
+  - [x] Legal: Términos and Privacidad with the effective date as a chip, the intro in ink and every section on one
+    card with lines between; Borrar cuenta with each thing that goes on a red-tint circle, borderless, and the
+    confirmation box on its own card. Kept from today: every section open (V3 folds them; that is behaviour), no
+    separate «Información legal» hub (Ajustes links both texts), the copy.
+- [ ] Store release: `expo-haptics`, icons re-rendered with the new coral, splash; bump `version`.
+- [ ] New features, each with migration + RLS + SQL tests: Gastos fijos, reactions and notes, Avisos, couple streak
+  with shields and achievements, Metas (then the tab bar per D8), custom categories.
+
+**Acceptance checks**
+
+- [ ] Every restyled screen matches its `V3-*` / `V3D-*` prototype by eye, in light and dark.
+- [ ] No behaviour changed: `npm run check` passes after every step, and the balance, splits and payments tests are
+  untouched.
+- [ ] VoiceOver / TalkBack read every restyled screen; Reduce Motion stops every animation.
 
 ## Open questions
 

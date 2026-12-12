@@ -9,9 +9,10 @@ import { formatMoney } from '@/lib/money';
 import { ExpenseRow, PaymentRow } from '@/ui/ExpenseRow';
 import { DatePickerSheet } from '@/ui/DatePickerSheet';
 import { Chip, SearchField, Segmented } from '@/ui/Form';
-import { Icon } from '@/ui/Icon';
+import { Miti } from '@/ui/Miti';
 import { PeriodNav } from '@/ui/PeriodNav';
 import { Pending, Screen } from '@/ui/Screen';
+import { ProfileButton } from '@/ui/ProfileButton';
 import { SpendCard } from '@/ui/SpendChart';
 import { font, radius, space } from '@/ui/tokens';
 import { makeStyles, useTheme } from '@/ui/theme';
@@ -21,7 +22,6 @@ import { useI18n } from '@/i18n';
 // search and filters.
 export default function Activity() {
   const { m, d } = useI18n();
-  const { color, type } = useTheme();
   const styles = useStyles();
   const client = useQueryClient();
   const couple = useCouple();
@@ -63,7 +63,7 @@ export default function Activity() {
 
   if (!view || !couple.data) {
     return (
-      <Screen title={m.activityScreen.title}>
+      <Screen title={m.activityScreen.title} action={<ProfileButton />}>
         <Pending
           failed={couple.isError || expenses.isError || settlements.isError}
           onRetry={() => [coupleKey, expenseKeys.all, balanceKeys.settlements].forEach((queryKey) => client.invalidateQueries({ queryKey }))}
@@ -95,7 +95,7 @@ export default function Activity() {
   const move = (delta: number) => (period === 'range' ? setCustom(shiftRange(custom, delta, todayIso)) : setAnchor(shiftPeriod(period, anchor, delta)));
 
   return (
-    <Screen title={m.activityScreen.title}>
+    <Screen title={m.activityScreen.title} action={<ProfileButton />}>
       <Segmented label={m.activityScreen.periodLabel} options={periods} value={period} onChange={setPeriod} />
 
       <PeriodNav
@@ -141,21 +141,23 @@ export default function Activity() {
         />
       ) : (
         view.days.map((day) => (
-          <View key={day.date} style={{ gap: space[2] }}>
+          <View key={day.date} style={{ gap: 6 }}>
             {/* In the Día view the switcher already names the day. */}
             {period !== 'day' && (
-              <Text style={[type.label, { color: color.textSecondary, fontSize: 15 }]} accessibilityRole="header">
+              <Text style={styles.dayTitle} accessibilityRole="header">
                 {d.dayHeading(day.date, today)}
               </Text>
             )}
             <View style={styles.card}>
-              {day.items.map((item) =>
-                item.kind === 'expense' ? (
-                  <ExpenseRow key={item.expense.id} expense={item.expense} couple={couple.data} />
-                ) : (
-                  <PaymentRow key={item.payment.id} payment={item.payment} couple={couple.data} />
-                ),
-              )}
+              {day.items.map((item, i) => (
+                <View key={item.kind === 'expense' ? item.expense.id : item.payment.id} style={i > 0 ? styles.divider : undefined}>
+                  {item.kind === 'expense' ? (
+                    <ExpenseRow expense={item.expense} couple={couple.data} />
+                  ) : (
+                    <PaymentRow payment={item.payment} couple={couple.data} />
+                  )}
+                </View>
+              ))}
             </View>
           </View>
         ))
@@ -164,17 +166,15 @@ export default function Activity() {
   );
 }
 
-/** "Estado vacío: qué pasó y qué hacer." */
+/** "Estado vacío: qué pasó y qué hacer." Miti dormido: nothing happened here. */
 function Empty({ title, hint }: { title: string; hint: string }) {
   const { color, type } = useTheme();
   const styles = useStyles();
   return (
     <View style={styles.empty}>
-      <View style={styles.emptyIcon}>
-        <Icon name="list" size={24} color={color.textSecondary} />
-      </View>
-      <Text style={[type.row, { fontFamily: font.bodyBold }]}>{title}</Text>
-      <Text style={[type.body, { color: color.textSecondary, textAlign: 'center', fontSize: 15 }]}>{hint}</Text>
+      <Miti size={64} face="dormido" animated />
+      <Text style={[type.row, { fontFamily: font.bodyBold, fontSize: 18, marginTop: space[1] }]}>{title}</Text>
+      <Text style={[type.body, { color: color.textSecondary, textAlign: 'center', fontSize: 14, lineHeight: 20 }]}>{hint}</Text>
     </View>
   );
 }
@@ -183,7 +183,8 @@ const useStyles = makeStyles(({ color }) => StyleSheet.create({
   // Chips scroll edge to edge, past the screen's 20 px margin.
   chipsBleed: { marginHorizontal: -space[5], flexGrow: 0 },
   chips: { gap: space[2], paddingHorizontal: space[5] },
-  card: { backgroundColor: color.surface, borderRadius: radius.card, borderWidth: 1, borderColor: color.line, paddingHorizontal: space[4], paddingVertical: space[2] },
-  empty: { alignItems: 'center', gap: space[2], paddingVertical: space[8], paddingHorizontal: space[6] },
-  emptyIcon: { width: 52, height: 52, borderRadius: radius.option, backgroundColor: color.neutralTint, alignItems: 'center', justifyContent: 'center', marginBottom: space[2] },
+  dayTitle: { fontFamily: font.bodySemi, fontSize: 13, color: color.textSecondary, marginTop: space[1] },
+  card: { backgroundColor: color.surface, borderRadius: radius.card, paddingHorizontal: 14, paddingVertical: space[1] },
+  divider: { borderTopWidth: 1, borderTopColor: color.line },
+  empty: { alignItems: 'center', gap: space[1], paddingVertical: space[6], paddingHorizontal: space[5] },
 }));

@@ -7,7 +7,9 @@ import { formatMoney } from '@/lib/money';
 import { monthSummary, sharedCountLabel } from '@/lib/summary';
 import { Icon, type IconName } from '@/ui/Icon';
 import { PeriodNav } from '@/ui/PeriodNav';
+import { Miti } from '@/ui/Miti';
 import { NavButton, Pending, Screen } from '@/ui/Screen';
+import { ProfileButton } from '@/ui/ProfileButton';
 import { font, radius, space } from '@/ui/tokens';
 import { makeStyles, useTheme } from '@/ui/theme';
 import { useI18n } from '@/i18n';
@@ -28,7 +30,7 @@ export default function Summary() {
 
   if (!summary || !couple.data) {
     return (
-      <Screen title={m.summaryScreen.title}>
+      <Screen title={m.summaryScreen.title} action={<ProfileButton />}>
         <Pending failed={couple.isError || expenses.isError} onRetry={() => [coupleKey, expenseKeys.all].forEach((queryKey) => client.invalidateQueries({ queryKey }))} />
       </Screen>
     );
@@ -41,7 +43,7 @@ export default function Summary() {
   const overShare = summary.paid.mineMinor - summary.share.mineMinor;
 
   return (
-    <Screen title={m.summaryScreen.title}>
+    <Screen title={m.summaryScreen.title} action={<ProfileButton />}>
       <PeriodNav
         title={d.monthLabel(month)}
         onPrevious={() => setMonth(shiftMonth(month, -1))}
@@ -49,29 +51,33 @@ export default function Summary() {
         nextDisabled={month >= thisMonth}
       />
 
-      <View style={styles.card}>
-        <Text style={[type.label, { color: color.textSecondary, fontSize: 15 }]}>{m.summaryScreen.shared}</Text>
-        <Text style={[type.hero, styles.tabular]} adjustsFontSizeToFit numberOfLines={1}>
+      {/* v3: the month's total is the screen's one hero card. */}
+      <View style={styles.hero}>
+        <Text style={[type.label, { color: color.onInk, fontFamily: font.body, fontSize: 13 }]}>{m.summaryScreen.shared}</Text>
+        <Text style={[type.hero, styles.tabular, { color: color.onHero }]} adjustsFontSizeToFit numberOfLines={1}>
           {fmt(summary.sharedTotalMinor)}
         </Text>
-        <Text style={[type.body, { color: color.textSecondary, fontSize: 15 }]}>{sharedCountLabel(summary.sharedCount, m)}</Text>
+        <Text style={[type.body, { color: color.onInk, fontSize: 14 }]}>{sharedCountLabel(summary.sharedCount, m)}</Text>
       </View>
 
       {summary.sharedCount === 0 ? (
         <View style={styles.empty}>
-          <Text style={[type.row, { fontFamily: font.bodyBold, textAlign: 'center' }]}>{m.summaryScreen.emptyTitle(d.monthNameOf(month))}</Text>
+          <Miti size={64} face="dormido" animated />
+          <Text style={[type.row, { fontFamily: font.bodyBold, fontSize: 18, textAlign: 'center', marginTop: space[1] }]}>{m.summaryScreen.emptyTitle(d.monthNameOf(month))}</Text>
           <Text style={[type.body, { color: color.textSecondary, textAlign: 'center', fontSize: 15 }]}>
             {month >= thisMonth ? m.summaryScreen.emptyNow : m.summaryScreen.emptyPast}
           </Text>
         </View>
       ) : (
         <>
-          <View style={styles.card}>
-            <Text style={styles.cardTitle}>{m.summaryScreen.byCategory}</Text>
-            {summary.byCategory.map((c) => {
+          <Text style={styles.sectionTitle} accessibilityRole="header">
+            {m.summaryScreen.byCategory}
+          </Text>
+          <View style={styles.list}>
+            {summary.byCategory.map((c, i) => {
               const cat = categories[c.category];
               return (
-                <View key={c.category} style={{ gap: space[2] }} accessible accessibilityLabel={m.summaryScreen.categoryA11y(cat.name, fmt(c.totalMinor), c.pct)}>
+                <View key={c.category} style={[styles.categoryItem, i > 0 && styles.divider]} accessible accessibilityLabel={m.summaryScreen.categoryA11y(cat.name, fmt(c.totalMinor), c.pct)}>
                   <View style={styles.categoryRow}>
                     <View style={[styles.tile, { backgroundColor: cat.tint }]}>
                       <Icon name={cat.icon as IconName} size={20} color={cat.color} />
@@ -79,7 +85,7 @@ export default function Summary() {
                     <Text style={[type.row, { flex: 1 }]} numberOfLines={1}>
                       {cat.name}
                     </Text>
-                    <Text style={[type.body, styles.tabular, { color: color.textSecondary, fontSize: 15 }]}>{c.pct}%</Text>
+                    <Text style={[type.meta, styles.tabular, { color: color.textSecondary, fontSize: 13 }]}>{c.pct}%</Text>
                     <Text style={[type.row, styles.tabular, styles.amount]}>{fmt(c.totalMinor)}</Text>
                   </View>
                   {/* Bars are relative to the largest category, like the design; the text carries the share. */}
@@ -122,7 +128,8 @@ export default function Summary() {
         </>
       )}
 
-      <View style={styles.card}>
+      {/* v3: personal spending sits apart, on the darker cream: it never enters the balance. */}
+      <View style={[styles.card, styles.personal]}>
         <Text style={styles.cardTitle}>{m.summaryScreen.personal}</Text>
         <Text style={[type.heading, styles.tabular]}>{fmt(summary.personal.totalMinor)}</Text>
         <Text style={[type.body, { color: color.textSecondary, fontSize: 15 }]}>
@@ -175,16 +182,22 @@ function Person({ dot, label, amount }: { dot: string; label: string; amount: st
 }
 
 const useStyles = makeStyles(({ color, type }) => StyleSheet.create({
-  card: { backgroundColor: color.surface, borderRadius: radius.card, borderWidth: 1, borderColor: color.line, padding: space[4], gap: space[3] },
-  cardTitle: { ...type.row, fontFamily: font.bodyBold, fontSize: 17 },
+  hero: { backgroundColor: color.hero, borderRadius: radius.cardLarge, paddingHorizontal: space[4], paddingTop: space[4], paddingBottom: 14, gap: 2 },
+  card: { backgroundColor: color.surface, borderRadius: radius.cardLarge, padding: space[4], gap: space[3] },
+  personal: { backgroundColor: color.surface3 },
+  cardTitle: { ...type.row, fontFamily: font.bodySemi, fontSize: 16 },
+  sectionTitle: { ...type.row, fontFamily: font.bodySemi, fontSize: 16, marginBottom: -space[1] },
+  list: { backgroundColor: color.surface, borderRadius: radius.card, paddingHorizontal: space[4], paddingVertical: space[1] },
+  categoryItem: { gap: space[2], paddingVertical: space[3] },
+  divider: { borderTopWidth: 1, borderTopColor: color.line },
   tabular: { fontVariant: ['tabular-nums'] },
   categoryRow: { flexDirection: 'row', alignItems: 'center', gap: space[3] },
   tile: { width: 36, height: 36, borderRadius: radius.tile, alignItems: 'center', justifyContent: 'center' },
   amount: { fontFamily: font.bodyBold, minWidth: 96, textAlign: 'right' },
   // The bar starts under the name, past the 36 px tile and its 12 px gap.
-  track: { height: 8, borderRadius: 4, backgroundColor: color.line, marginLeft: 48, overflow: 'hidden' },
-  fill: { height: 8, borderRadius: 4 },
+  track: { height: 6, borderRadius: 3, backgroundColor: color.surface2, marginLeft: 48, overflow: 'hidden' },
+  fill: { height: 6, borderRadius: 3 },
   split: { flexDirection: 'row', height: 10, borderRadius: 5, overflow: 'hidden', gap: 2, backgroundColor: color.line },
   dot: { width: 10, height: 10, borderRadius: 5 },
-  empty: { alignItems: 'center', gap: space[2], paddingVertical: space[6], paddingHorizontal: space[6] },
+  empty: { alignItems: 'center', gap: space[1], paddingVertical: space[6], paddingHorizontal: space[5] },
 }));

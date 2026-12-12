@@ -311,7 +311,7 @@ export const de: Messages = {
     placeholder: 'z. B. AM482X',
   },
 
-  tabs: { home: 'Start', activity: 'Umsätze', summary: 'Übersicht', settings: 'Einstellungen', add: 'Ausgabe hinzufügen' },
+  tabs: { home: 'Start', activity: 'Umsätze', summary: 'Übersicht', settings: 'Einstellungen', add: 'Ausgabe hinzufügen', profile: 'Dein Profil und Einstellungen' },
 
   home: {
     title: 'Start',
@@ -398,6 +398,7 @@ export const de: Messages = {
 
   budgetsScreen: {
     title: 'Budgets',
+    byCategory: 'Nach Kategorie',
     monthHeader: (month, daysLeft) => `${month} · ${lowerFirst(daysLeft)}`,
     noLimitsA11y: 'Diesen Monat keine Limits',
     help: (step) =>

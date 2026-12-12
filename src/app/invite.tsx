@@ -117,11 +117,9 @@ const useStyles = makeStyles(({ color }) => StyleSheet.create({
   code: { flexDirection: 'row', gap: space[2] },
   box: {
     flex: 1,
-    aspectRatio: 0.8,
-    maxHeight: 76,
+    aspectRatio: 0.82,
+    maxHeight: 68,
     borderRadius: radius.option,
-    borderWidth: 1,
-    borderColor: color.fieldBorder,
     backgroundColor: color.surface,
     alignItems: 'center',
     justifyContent: 'center',
@@ -134,9 +132,8 @@ const useStyles = makeStyles(({ color }) => StyleSheet.create({
     gap: space[2],
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: radius.control,
-    borderWidth: 1,
-    borderColor: color.fieldBorder,
+    // v3: white pills, no outline.
+    borderRadius: 26,
     backgroundColor: color.surface,
   },
 }));
