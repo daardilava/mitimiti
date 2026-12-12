@@ -73,7 +73,7 @@ export function SearchField({ value, onChangeText, placeholder, label }: { value
   const { color } = useTheme();
   const styles = useStyles();
   return (
-    <View style={[styles.input, styles.inputRow]}>
+    <View style={[styles.input, styles.inputRow, styles.search]}>
       <Icon name="search" size={20} color={color.textSecondary} />
       <TextInput
         accessibilityLabel={label}
@@ -257,6 +257,8 @@ const useStyles = makeStyles(({ color, type }) => StyleSheet.create({
     color: color.ink,
   },
   inputRow: { flexDirection: 'row', alignItems: 'center', gap: space[3] },
+  // v3: search is a borderless pill.
+  search: { borderWidth: 0, borderRadius: radius.pill, paddingLeft: 18 },
   // The row draws the border; no second one around the inner input on web.
   inlineInput: { ...type.body, flex: 1, height: '100%', color: color.ink, ...noFocusRing },
   trailingButton: { width: touch, height: touch, marginRight: -space[3], alignItems: 'center', justifyContent: 'center' },

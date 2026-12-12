@@ -591,6 +591,10 @@ coral) wait for one store release.
   - [x] Detalle: round header buttons, the category on a neutral tile, a 48 px amount, the split card with
     progress bars, Editar pinned at the bottom, Miti atento in the delete sheet. «Entre ustedes» (reactions, notes)
     and the scanned-receipt link are later features.
+  - [x] Movimientos: period switcher with round arrows (shared with Resumen), the chart card and search as
+    borderless surfaces, day cards with dividers, Miti dormido in the empty states. Kept from today: the search field
+    always visible (V3 hides it behind a button), the chart with its legend and totals, rows with category icons
+    (V3 shows a person dot). «Ver todo» to clear filters and the per-day total are later additions.
 - [ ] Store release: `expo-haptics`, icons re-rendered with the new coral, splash; bump `version`.
 - [ ] New features, each with migration + RLS + SQL tests: Gastos fijos, reactions and notes, Avisos, couple streak
   with shields and achievements, Metas (then the tab bar per D8), custom categories.
