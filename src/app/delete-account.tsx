@@ -88,8 +88,10 @@ export default function DeleteAccount() {
       <View style={styles.card}>
         {items.map((item) => (
           <View key={item} style={styles.item}>
-            <Icon name="trash" size={20} color={color.negative} />
-            <Text style={[type.body, { flex: 1 }]}>{item}</Text>
+            <View style={styles.itemIcon}>
+              <Icon name="trash" size={16} color={color.negative} />
+            </View>
+            <Text style={[type.body, { flex: 1, fontSize: 15, lineHeight: 21 }]}>{item}</Text>
           </View>
         ))}
       </View>
@@ -111,13 +113,15 @@ export default function DeleteAccount() {
         </Callout>
       )}
 
-      <Checkbox
-        checked={understood}
-        onToggle={() => setUnderstood((v) => !v)}
-        label={partner ? m.deleteAccount.confirm(partner) : m.deleteAccount.confirmSolo}
-      >
-        {partner ? m.deleteAccount.confirm(partner) : m.deleteAccount.confirmSolo}
-      </Checkbox>
+      <View style={styles.confirm}>
+        <Checkbox
+          checked={understood}
+          onToggle={() => setUnderstood((v) => !v)}
+          label={partner ? m.deleteAccount.confirm(partner) : m.deleteAccount.confirmSolo}
+        >
+          {partner ? m.deleteAccount.confirm(partner) : m.deleteAccount.confirmSolo}
+        </Checkbox>
+      </View>
 
       {error && (
         <Text style={[type.label, { color: color.negative }]} accessibilityLiveRegion="polite" accessibilityRole="alert">
@@ -129,6 +133,10 @@ export default function DeleteAccount() {
 }
 
 const useStyles = makeStyles(({ color }) => StyleSheet.create({
-  card: { backgroundColor: color.surface, borderRadius: radius.card, borderWidth: 1, borderColor: color.line, padding: space[4], gap: space[3] },
-  item: { flexDirection: 'row', gap: space[3], alignItems: 'flex-start' },
+  card: { backgroundColor: color.surface, borderRadius: radius.card, paddingHorizontal: space[4], paddingVertical: space[1] },
+  item: { flexDirection: 'row', gap: space[3], alignItems: 'flex-start', paddingVertical: 10 },
+  // v3: each thing that goes sits on a small red-tint circle (negative on negativeTint, checked in tokens.test.ts).
+  itemIcon: { width: 32, height: 32, borderRadius: 16, backgroundColor: color.negativeTint, alignItems: 'center', justifyContent: 'center' },
+  // The confirmation on its own white card, as in V3-BorrarCuenta.
+  confirm: { backgroundColor: color.surface, borderRadius: 18, paddingHorizontal: space[4], paddingVertical: space[2] },
 }));

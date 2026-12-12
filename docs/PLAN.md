@@ -579,7 +579,7 @@ coral) wait for one store release.
 - [x] Shared components: pill buttons, cards, chips, segmented control, switch, sheet, toast, avatar (teal fill,
   white letter), progress bar, crown, headers; press scale 0.96. (The floating tab bar and the header avatar move with
   Inicio's restyle.)
-- [ ] Restyle, one flow per PR, no behaviour change: Inicio → Nuevo gasto → Detalle → Movimientos → Resumen +
+- [x] Restyle, one flow per PR, no behaviour change: Inicio → Nuevo gasto → Detalle → Movimientos → Resumen +
   Presupuestos → Saldar + Pagado → Ajustes + Perfil + Premium → onboarding → legal.
   - [x] Inicio: floating hero tab bar (Ajustes still a tab, D8), header avatar → Ajustes on Inicio, Movimientos and
     Resumen, the balance stack (coral card, or «Están a mano» with Miti feliz), pills for Escanear / Dictar and the
@@ -620,6 +620,10 @@ coral) wait for one store release.
     restyled shared pieces; Esperando is Inicio's waiting state, restyled with Inicio. Kept from today: the copy
     (V3's new headline, the three «1 · 2 · 3» steps and Miti's notes are new text, for later), the step label
     «Paso 1 de 2» (V3 shows a two-segment bar), WhatsApp not promoted to the main button on Invitar.
+  - [x] Legal: Términos and Privacidad with the effective date as a chip, the intro in ink and every section on one
+    card with lines between; Borrar cuenta with each thing that goes on a red-tint circle, borderless, and the
+    confirmation box on its own card. Kept from today: every section open (V3 folds them; that is behaviour), no
+    separate «Información legal» hub (Ajustes links both texts), the copy.
 - [ ] Store release: `expo-haptics`, icons re-rendered with the new coral, splash; bump `version`.
 - [ ] New features, each with migration + RLS + SQL tests: Gastos fijos, reactions and notes, Avisos, couple streak
   with shields and achievements, Metas (then the tab bar per D8), custom categories.
