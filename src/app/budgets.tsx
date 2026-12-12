@@ -8,7 +8,7 @@ import { isoDate, monthOf } from '@/lib/dates';
 import { formatMoney, type Currency } from '@/lib/money';
 import { Icon, type IconName } from '@/ui/Icon';
 import { Pending, Screen } from '@/ui/Screen';
-import { font, radius, space, type CategoryId, type Palette } from '@/ui/tokens';
+import { font, radius, space, touch, type CategoryId, type Palette } from '@/ui/tokens';
 import { makeStyles, useTheme } from '@/ui/theme';
 import { useI18n } from '@/i18n';
 
@@ -64,10 +64,9 @@ export default function Budgets() {
         <Text style={[type.body, { color: color.onInk }]}>{monthBudgetLine(b.spentMinor, b.totalLimitMinor, currency, m)}</Text>
       </View>
 
-      <Text style={[type.body, { color: color.textSecondary, fontSize: 15, lineHeight: 22 }]}>
-        {m.budgetsScreen.help(fmt(BUDGET_STEP[currency]))}
+      <Text style={styles.sectionTitle} accessibilityRole="header">
+        {m.budgetsScreen.byCategory}
       </Text>
-
       {b.categories.map((c) => (
         <CategoryBudget
           key={c.category}
@@ -83,6 +82,9 @@ export default function Budgets() {
           {m.budgetsScreen.saveFailed}
         </Text>
       )}
+
+      {/* v3: how − / + work sits under the list, as a footnote. */}
+      <Text style={[type.body, styles.footnote, { color: color.textSecondary }]}>{m.budgetsScreen.help(fmt(BUDGET_STEP[currency]))}</Text>
     </Screen>
   );
 }
@@ -117,11 +119,11 @@ function CategoryBudget({ category, limitMinor, spentMinor, currency, onSave }: 
     <View style={styles.card}>
       <View style={styles.cardRow}>
         <View style={[styles.tile, { backgroundColor: cat.tint }]}>
-          <Icon name={cat.icon as IconName} size={22} color={cat.color} />
+          <Icon name={cat.icon as IconName} size={20} color={cat.color} />
         </View>
         <View style={{ flex: 1, gap: 2 }} accessible accessibilityLabel={limit > 0 ? `${cat.name}: ${m.ui.amountOf(fmt(spentMinor), fmt(limit))}` : m.budgetsScreen.noLimitA11y(cat.name, fmt(spentMinor))}>
-          <Text style={[type.row, { fontFamily: font.bodyBold, fontSize: 17 }]}>{cat.name}</Text>
-          <Text style={[type.body, styles.tabular, { color: color.textSecondary, fontSize: 15 }]}>
+          <Text style={[type.row, { fontFamily: font.bodyBold, fontSize: 15 }]}>{cat.name}</Text>
+          <Text style={[type.meta, styles.tabular, { color: color.textSecondary, fontSize: 13 }]}>
             {limit > 0 ? m.ui.amountOf(fmt(spentMinor), fmt(limit)) : m.budgetsScreen.spentThisMonth(fmt(spentMinor))}
           </Text>
         </View>
@@ -129,11 +131,11 @@ function CategoryBudget({ category, limitMinor, spentMinor, currency, onSave }: 
         <StepButton icon="plus" label={m.budgetsScreen.raise(cat.name)} onStep={() => step(1)} />
       </View>
       {limit > 0 && (
-        <View style={[styles.track, { backgroundColor: color.line }]}>
+        <View style={[styles.track, { backgroundColor: color.surface2 }]}>
           <View style={[styles.fill, { width: `${Math.min(status.ratio, 1) * 100}%`, backgroundColor: bar(color)[status.tone] }]} />
         </View>
       )}
-      <Text style={[type.label, { color: text(color)[status.tone], fontSize: 15 }]}>{status.text}</Text>
+      <Text style={[type.label, { color: text(color)[status.tone], fontSize: 13 }]}>{status.text}</Text>
     </View>
   );
 }
@@ -169,7 +171,7 @@ function StepButton({ icon, label, onStep, disabled }: { icon: IconName; label: 
       onPressOut={stop}
       style={[styles.step, disabled && { opacity: 0.4 }]}
     >
-      <Icon name={icon} size={22} color={color.ink} />
+      <Icon name={icon} size={20} color={color.ink} />
     </Pressable>
   );
 }
@@ -177,10 +179,12 @@ function StepButton({ icon, label, onStep, disabled }: { icon: IconName; label: 
 const useStyles = makeStyles(({ color }) => StyleSheet.create({
   month: { backgroundColor: color.hero, borderRadius: radius.sheet, padding: 22, gap: space[3] },
   tabular: { fontVariant: ['tabular-nums'] },
-  track: { height: 10, borderRadius: 5, overflow: 'hidden' },
-  fill: { height: 10, borderRadius: 5 },
-  card: { backgroundColor: color.surface, borderRadius: radius.card, borderWidth: 1, borderColor: color.line, padding: space[4], gap: space[3] },
-  cardRow: { flexDirection: 'row', alignItems: 'center', gap: space[3] },
-  tile: { width: 48, height: 48, borderRadius: radius.tile, alignItems: 'center', justifyContent: 'center' },
-  step: { width: 52, height: 52, borderRadius: 26, borderWidth: 1, borderColor: color.fieldBorder, backgroundColor: color.surface, alignItems: 'center', justifyContent: 'center' },
+  track: { height: 8, borderRadius: 4, overflow: 'hidden' },
+  fill: { height: 8, borderRadius: 4 },
+  sectionTitle: { fontFamily: font.bodyBold, fontSize: 15, color: color.ink, marginTop: space[1], marginBottom: -space[1] },
+  card: { backgroundColor: color.surface, borderRadius: radius.card, paddingVertical: space[3], paddingLeft: 14, paddingRight: space[3], gap: 10 },
+  cardRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  tile: { width: 40, height: 40, borderRadius: radius.tile, alignItems: 'center', justifyContent: 'center' },
+  step: { width: touch, height: touch, borderRadius: touch / 2, backgroundColor: color.surface2, alignItems: 'center', justifyContent: 'center' },
+  footnote: { fontSize: 13, lineHeight: 19, marginHorizontal: space[1] },
 }));

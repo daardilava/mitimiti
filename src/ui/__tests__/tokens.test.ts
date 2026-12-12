@@ -88,6 +88,9 @@ const pairs: Pair[] = [
   ['switchOff', 'surface', GRAPHIC, 'switch track off on a card'],
   ['switchOff', 'background', GRAPHIC, 'switch track off on the background'],
   ['onHero', 'hero', TEXT, 'toast text'],
+  // Resumen (v3): Gastos personales on the darker cream
+  ['ink', 'surface3', TEXT, 'Gastos personales title and amount'],
+  ['textSecondary', 'surface3', TEXT, 'Gastos personales line under the amount'],
   ['goldText', 'goldTint', TEXT, 'Premium badge'],
   // Inicio (v3)
   ['logoMe', 'background', GRAPHIC, 'first "Miti" of the header wordmark (logotype)'],

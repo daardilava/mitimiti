@@ -395,6 +395,7 @@ export const en: Messages = {
 
   budgetsScreen: {
     title: 'Budgets',
+    byCategory: 'By category',
     monthHeader: (month, daysLeft) => `${month} · ${daysLeft.toLowerCase()}`,
     noLimitsA11y: 'No limits this month',
     help: (step) =>

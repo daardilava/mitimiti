@@ -595,6 +595,12 @@ coral) wait for one store release.
     borderless surfaces, day cards with dividers, Miti dormido in the empty states. Kept from today: the search field
     always visible (V3 hides it behind a button), the chart with its legend and totals, rows with category icons
     (V3 shows a person dot). «Ver todo» to clear filters and the per-day total are later additions.
+  - [x] Resumen + Presupuestos: the month's total on the hero card, «Por categoría» as a list with dividers and
+    6 px bars, borderless cards, Gastos personales on the darker cream, Miti dormido when the month is empty.
+    Presupuestos: borderless category cards, 44 px round − / +, the how-it-works note as a footnote. Kept from today:
+    the two split cards (V3 merges them into «Quién puso qué»), category colours in bars and tiles. The week/month
+    chart and day stepper on Resumen, the budget alert card, the export shortcut, the gauge with Miti and the
+    monthly medal are new features, for later.
 - [ ] Store release: `expo-haptics`, icons re-rendered with the new coral, splash; bump `version`.
 - [ ] New features, each with migration + RLS + SQL tests: Gastos fijos, reactions and notes, Avisos, couple streak
   with shields and achievements, Metas (then the tab bar per D8), custom categories.
