@@ -601,6 +601,11 @@ coral) wait for one store release.
     the two split cards (V3 merges them into «Quién puso qué»), category colours in bars and tiles. The week/month
     chart and day stepper on Resumen, the budget alert card, the export shortcut, the gauge with Miti and the
     monthly medal are new features, for later.
+  - [x] Saldar + Pagado: 56 px avatars, the amount as a centred hero figure (as in Nuevo gasto), centred Todo /
+    La mitad chips, payment ways as tiles filled with ink when chosen, the ink pill to record (was green). Pagado:
+    Miti instead of the green check (feliz when they end up even, contento after a partial payment), a borderless
+    balance card. Kept from today: the «Pago registrado» title and copy, the editable amount. The shield («Saldar
+    les da un escudo», «¡Ganaron un escudo!») comes with the streak feature.
 - [ ] Store release: `expo-haptics`, icons re-rendered with the new coral, splash; bump `version`.
 - [ ] New features, each with migration + RLS + SQL tests: Gastos fijos, reactions and notes, Avisos, couple streak
   with shields and achievements, Metas (then the tab bar per D8), custom categories.

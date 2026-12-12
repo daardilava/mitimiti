@@ -264,7 +264,7 @@ export function ExpenseForm({ title, saveLabel, couple, initial, draft: prefill,
 }
 
 /** Roughly the width of the typed amount at the hero figure size (60 px, tabular digits ≈ 0.6 em), never under one digit. */
-function amountWidth(text: string) {
+export function amountWidth(text: string) {
   return Math.max(text.length, 1) * 36 + 8;
 }
 
