@@ -1,6 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCouple, useExpense, useUpsertExpense } from '@/api/expenses';
 import { ExpenseForm } from '@/ui/ExpenseForm';
+import { hapticSuccess } from '@/ui/haptics';
 import { Loading } from '@/ui/Screen';
 import { useI18n } from '@/i18n';
 
@@ -27,7 +28,11 @@ export default function EditExpense() {
       error={save.error ? m.expense.saveFailed : null}
       onSave={(input) =>
         save.mutate(input, {
-          onSuccess: () => (router.canGoBack() ? router.back() : router.replace({ pathname: '/expense/[id]', params: { id } })),
+          onSuccess: () => {
+            hapticSuccess();
+            if (router.canGoBack()) router.back();
+            else router.replace({ pathname: '/expense/[id]', params: { id } });
+          },
         })
       }
     />

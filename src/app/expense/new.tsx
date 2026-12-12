@@ -4,6 +4,7 @@ import { useCouple, useUpsertExpense } from '@/api/expenses';
 import { takeDraft, useDraftStore } from '@/lib/draftStore';
 import { readDraft as validDraft } from '@/lib/expenseDraft';
 import { ExpenseForm } from '@/ui/ExpenseForm';
+import { hapticSuccess } from '@/ui/haptics';
 import { Loading } from '@/ui/Screen';
 import { useI18n } from '@/i18n';
 
@@ -33,7 +34,10 @@ export default function NewExpense() {
       error={save.error ? m.expense.saveFailed : null}
       onSave={(input) =>
         save.mutate({ ...input, source }, {
-          onSuccess: (saved) => router.replace({ pathname: '/expense/[id]', params: { id: saved.id } }),
+          onSuccess: (saved) => {
+            hapticSuccess();
+            router.replace({ pathname: '/expense/[id]', params: { id: saved.id } });
+          },
         })
       }
     />
