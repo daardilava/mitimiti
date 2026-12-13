@@ -633,8 +633,12 @@ coral) wait for one store release.
     (the goal's place until Metas); «Están a mano» with the last payment and Ver el pago; Escanear · Dictar · Exportar
     pills (crown only on Free; the shortcut row and its legend are gone); Últimos movimientos with the v3 row line;
     the waiting state (greeting, Miti a medias, Primeros pasos, Recientes). Left for features: streak chip, bell, goal.
-  - [ ] Movimientos: search behind a header button, chart card, Todo · Pagó … · Pagos filters, day totals, rows
-    with the payer's avatar.
+  - [x] Movimientos: search behind a header button (2 px ink ring, "Prueba:" with the period's most used
+    categories; closing clears it), the segmented on a `surface3` track with a raised knob, a 46 px strip of shared
+    spending per day instead of the chart card (tap a bar → that day; hidden in Día and when nothing was shared),
+    day headings with the day's expense total, rows led by the payer's 36 px circle (payments: an ink circle with
+    ⇄, "Pago · Transferencia"), the line under the title starting with the category, and Ver todo when the filters
+    or the search hid everything.
   - [ ] Nuevo gasto + Escanear / Recibo / Dictar + Elegir categoría: Escribir · Escanear · Dictar switch, number
     pad, one-row categories, payer circles, split dropdown, Hoy · Ayer · Anteayer.
   - [ ] Resumen + Presupuestos: Semana / Mes chart with day stepper, budget alert card, «En qué se fue»; gauge with

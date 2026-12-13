@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { activityView, countLabel, dailySpend, fold, isCurrentOrLater, niceTicks, paymentTitle, periodLabel, periodRange, shiftPeriod, type ActivityPayment } from '../activity';
+import { activityView, countLabel, dailySpend, fold, isCurrentOrLater, paymentTitle, periodLabel, periodRange, shiftPeriod, topCategories, type ActivityPayment } from '../activity';
 import { addDays, dayHeading, monthLabel, monthNameOf, shiftMonth, weekLabel, weekStart } from '../dates';
 import { ME, names, PARTNER, sampleExpenses, sampleSettlements } from '../sample';
 
@@ -21,6 +21,18 @@ describe('Movimientos for the sample month (UI design, screen 08)', () => {
     expect(m.days.map((d) => d.date)).toEqual(['2026-10-13', '2026-10-12', '2026-10-11', '2026-10-09', '2026-10-07', '2026-10-06', '2026-10-05', '2026-10-03', '2026-10-01']);
     expect(m.days[2].items.map((i) => i.kind === 'expense' && i.expense.description)).toEqual(['Taxi al concierto', 'Boletas del concierto']);
     expect(m.days[7].items[0].kind).toBe('payment');
+  });
+
+  it('totals each day by its expenses only, not the payments', () => {
+    const m = october();
+    for (const day of m.days) {
+      const sum = day.items.reduce((t, i) => t + (i.kind === 'expense' ? i.expense.amountMinor : 0), 0);
+      expect(day.expensesMinor).toBe(sum);
+    }
+    expect(m.days.reduce((t, d) => t + d.expensesMinor, 0)).toBe(m.expensesTotalMinor);
+    const payments = october({ filter: 'payments' });
+    expect(payments.days.length).toBeGreaterThan(0);
+    expect(payments.days.every((d) => d.expensesMinor === 0)).toBe(true);
   });
 
   it('filters by who paid; payments between them only under Todo and Pagos', () => {
@@ -119,9 +131,9 @@ describe('chart data', () => {
     expect(month.reduce((s, d) => s + d.theirsMinor, 0)).toBe(1_009_000);
   });
 
-  it('rounds axis ticks to clean numbers', () => {
-    expect(niceTicks(388_000)).toEqual([0, 200_000, 400_000]);
-    expect(niceTicks(2_400_000)).toEqual([0, 1_000_000, 2_000_000, 3_000_000]);
-    expect(niceTicks(0)).toEqual([0]);
+  it('suggests the most used categories, most used first', () => {
+    const list = [{ category: 'comida' }, { category: 'super' }, { category: 'super' }, { category: 'casa' }, { category: 'comida' }, { category: 'super' }] as const;
+    expect(topCategories([...list], 2)).toEqual(['super', 'comida']);
+    expect(topCategories([], 3)).toEqual([]);
   });
 });

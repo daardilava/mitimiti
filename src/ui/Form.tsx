@@ -68,12 +68,12 @@ export function TextField({ ref, label, hint, error, style, icon, trailing, ...i
 }
 
 /** Search box without a visible label: magnifier, text, and a clear button once something is typed. */
-export function SearchField({ value, onChangeText, placeholder, label }: { value: string; onChangeText: (text: string) => void; placeholder: string; label: string }) {
+export function SearchField({ value, onChangeText, placeholder, label, autoFocus, ring }: { value: string; onChangeText: (text: string) => void; placeholder: string; label: string; autoFocus?: boolean; /** v3 Movimientos: opened from the header, with a 2 px ink ring. */ ring?: boolean }) {
   const { m } = useI18n();
   const { color } = useTheme();
   const styles = useStyles();
   return (
-    <View style={[styles.input, styles.inputRow, styles.search]}>
+    <View style={[styles.input, styles.inputRow, styles.search, ring && styles.searchRing]}>
       <Icon name="search" size={20} color={color.textSecondary} />
       <TextInput
         accessibilityLabel={label}
@@ -84,6 +84,7 @@ export function SearchField({ value, onChangeText, placeholder, label }: { value
         placeholderTextColor={color.textTertiary}
         autoCorrect={false}
         returnKeyType="search"
+        autoFocus={autoFocus}
         style={styles.inlineInput}
       />
       {value.length > 0 && (
@@ -198,7 +199,8 @@ function StepButton({ icon, label, enabled, onPress }: { icon: IconName; label: 
   );
 }
 
-/** Two to four options side by side, one picked (a radiogroup). Every segment has text; the picked one is ink. */
+/** Two to four options side by side, one picked (a radiogroup). Every segment has text; v3: the picked one is a raised
+ * surface knob with bold ink text on a surface3 track. */
 export function Segmented<T extends string>({ label, options, value, onChange }: { label: string; options: { id: T; label: string; icon?: IconName }[]; value: T; onChange: (id: T) => void }) {
   const { color } = useTheme();
   const styles = useStyles();
@@ -241,11 +243,11 @@ export function Callout({ icon, tone = 'info', children }: { icon: IconName; ton
 
 const useStyles = makeStyles(({ color, type }) => StyleSheet.create({
   label: { ...type.label, color: color.textSecondary },
-  segmented: { flexDirection: 'row', gap: space[1], padding: space[1], borderRadius: radius.pill, backgroundColor: color.surface2 },
+  segmented: { flexDirection: 'row', gap: space[1], padding: space[1], borderRadius: radius.pill, backgroundColor: color.surface3 },
   segment: { flex: 1, minHeight: touch, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingHorizontal: space[2], borderRadius: radius.pill },
-  segmentOn: { backgroundColor: color.ink },
+  segmentOn: { backgroundColor: color.surface, shadowColor: color.scrim, shadowOpacity: 0.14, shadowRadius: 3, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
   segmentText: { ...type.label, fontSize: 14, color: color.textSecondary },
-  segmentTextOn: { color: color.onPrimary, fontFamily: font.bodyBold },
+  segmentTextOn: { color: color.ink, fontFamily: font.bodyBold },
   input: {
     ...type.body,
     height: 52,
@@ -259,6 +261,7 @@ const useStyles = makeStyles(({ color, type }) => StyleSheet.create({
   inputRow: { flexDirection: 'row', alignItems: 'center', gap: space[3] },
   // v3: search is a borderless pill.
   search: { borderWidth: 0, borderRadius: radius.pill, paddingLeft: 18 },
+  searchRing: { borderWidth: 2, borderColor: color.ink },
   // The row draws the border; no second one around the inner input on web.
   inlineInput: { ...type.body, flex: 1, height: '100%', color: color.ink, ...noFocusRing },
   trailingButton: { width: touch, height: touch, marginRight: -space[3], alignItems: 'center', justifyContent: 'center' },

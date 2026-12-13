@@ -396,6 +396,11 @@ export const de: Messages = {
     showRange: 'Umsätze anzeigen',
     emptyRange: 'Keine Umsätze in diesem Zeitraum',
     inRange: (label) => `${label}, im Zeitraum`,
+    closeSearch: 'Suche schließen',
+    tryLabel: 'Probier:',
+    seeAll: 'Alles zeigen',
+    noPayments: 'Keine Zahlungen in diesem Zeitraum',
+    dayA11y: (day, total) => `${day}, ${total} an Ausgaben`,
   },
 
   summaryScreen: {
@@ -827,16 +832,12 @@ Gültig bis ${until}.` : ''),
     paidBy: (name, date) => `Bezahlt von ${name} · ${date}`,
     expenseA11y: (title, amount, payer, date, effect) => `${title}, ${amount}, bezahlt von ${payer}, ${date}. ${effect}`,
     payment: 'Zahlung',
+    paymentLine: (method) => `Zahlung · ${method}`,
     paymentA11y: (title, amount, detail) => `${title}, ${amount}, ${detail}. Zahlung`,
   },
 
   chart: {
-    title: 'Gemeinsame Ausgaben',
-    paidBy: (name) => `Bezahlt von ${name}`,
     a11y: (me, mine, partner, theirs) => `Gemeinsame Ausgaben pro Tag. ${me} hat ${mine} bezahlt und ${partner} ${theirs}. Die Details stehen in der Liste.`,
-    tapHint: 'Tippe oder wische über das Diagramm, um jeden Tag zu sehen.',
-    tapAgain: 'Tippe den Tag noch einmal an, um zur Summe zurückzukehren.',
-    noneThisDay: 'Keine gemeinsamen Ausgaben an diesem Tag.',
   },
 
   undoPayment: {

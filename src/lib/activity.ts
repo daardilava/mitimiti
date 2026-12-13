@@ -1,5 +1,5 @@
 // Movimientos (§6): a day, week, month or picked range of expenses and payments, filtered, searched and grouped by day,
-// plus the per-day spending its chart draws. Pure, so Vitest covers it.
+// plus the per-day spending its bar strip draws. Pure, so Vitest covers it.
 import type { CategoryId } from '../ui/tokens';
 import { es, type Messages } from '../i18n/es';
 import { addDays, dateLabels, daysBetween, isoDate, monthOf, shiftMonth, weekStart, type DateLabels } from './dates';
@@ -114,8 +114,9 @@ export interface ActivityView<E extends ActivityExpense, P extends ActivityPayme
   /** Everything in the period, before filters: "11 movimientos · $3.941.900 en gastos". */
   count: number;
   expensesTotalMinor: number;
-  /** Newest day first; within a day, the order the lists came in (newest first). */
-  days: { date: string; items: ActivityItem<E, P>[] }[];
+  /** Newest day first; within a day, the order the lists came in (newest first). `expensesMinor` adds up the expenses
+   * shown that day (not the payments): the total on the right of the day's heading. */
+  days: { date: string; expensesMinor: number; items: ActivityItem<E, P>[] }[];
 }
 
 /** Lowercase without accents, so "super" finds "Súper" and "cafe" finds "Café". */
@@ -158,8 +159,10 @@ export function activityView<E extends ActivityExpense, P extends ActivityPaymen
   const days: ActivityView<E, P>['days'] = [];
   for (const item of items) {
     const last = days[days.length - 1];
-    if (last?.date === item.date) last.items.push(item);
-    else days.push({ date: item.date, items: [item] });
+    const day = last?.date === item.date ? last : { date: item.date, expensesMinor: 0, items: [] };
+    if (day !== last) days.push(day);
+    day.items.push(item);
+    if (item.kind === 'expense') day.expensesMinor += item.expense.amountMinor;
   }
 
   return {
@@ -203,13 +206,10 @@ export function dailySpend(expenses: ActivityExpense[], start: string, end: stri
   return days;
 }
 
-/** Up to ~4 round axis ticks from 0 that cover `max`: 0 · 100.000 · 200.000 · 300.000. */
-export function niceTicks(max: number): number[] {
-  if (max <= 0) return [0];
-  const rough = max / 3;
-  const magnitude = 10 ** Math.floor(Math.log10(rough));
-  const step = [1, 2, 2.5, 5, 10].map((f) => f * magnitude).find((s) => s >= rough) ?? 10 * magnitude;
-  const ticks = [0];
-  while (ticks[ticks.length - 1] < max) ticks.push(ticks[ticks.length - 1] + step);
-  return ticks;
+/** Search suggestions ("Prueba: Súper · Comida fuera"): the `n` categories used most often, most used first; ties keep
+ * the order the list came in (newest first). */
+export function topCategories(expenses: Pick<ActivityExpense, 'category'>[], n = 3): CategoryId[] {
+  const counts = new Map<CategoryId, number>();
+  for (const e of expenses) counts.set(e.category, (counts.get(e.category) ?? 0) + 1);
+  return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, n).map(([id]) => id);
 }
