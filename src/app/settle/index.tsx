@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { balanceKeys, useMyBalance, useRecordSettlement } from '@/api/balance';
 import { coupleKey, useCouple, type Person as CouplePerson } from '@/api/expenses';
-import { CURRENCY_SYMBOL, formatMoney, parseMoneyInput, toInputText } from '@/lib/money';
+import { CURRENCY_SYMBOL, formatAmountInput, formatMoney, parseMoneyInput, toInputText } from '@/lib/money';
 import { halfOf, paymentProblem, settleDirection, settleErrorMessage, settleLead, type SettleMethod } from '@/lib/settle';
 import { Avatar } from '@/ui/Avatar';
 import type { AvatarId } from '@/lib/avatars';
@@ -121,7 +121,7 @@ function SettleForm({ couple, direction }: { couple: NonNullable<ReturnType<type
             accessibilityLabel={m.settleScreen.amountA11y(currency)}
             aria-labelledby="settle-amount-label"
             value={amountText}
-            onChangeText={setAmountText}
+            onChangeText={(text) => setAmountText(formatAmountInput(text, currency))}
             placeholder="0"
             placeholderTextColor={color.textTertiary}
             keyboardType={currency === 'COP' ? 'number-pad' : 'decimal-pad'}

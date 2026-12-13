@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatMoney, formatMoneyCompact, parseMoneyInput, parseSpokenAmount, toDecimalText, toInputText } from '../money';
+import { formatMoney, formatMoneyCompact, parseMoneyInput, parseSpokenAmount, toDecimalText, toInputText, formatAmountInput } from '../money';
 
 describe('formatMoney', () => {
   it('formats COP without decimals and with dot grouping', () => {
@@ -111,6 +111,36 @@ describe('toInputText', () => {
   it('round-trips through parseMoneyInput', () => {
     for (const [minor, currency] of [[337_950, 'COP'], [78_650, 'EUR'], [1_999, 'USD']] as const) {
       expect(parseMoneyInput(toInputText(minor, currency), currency)).toBe(minor);
+    }
+  });
+
+  it('groups thousands as the field shows them', () => {
+    expect(toInputText(337_950, 'COP')).toBe('337.950');
+    expect(toInputText(123_456_50, 'EUR')).toBe('123.456,50');
+    expect(toInputText(1_234_99, 'USD')).toBe('1,234.99');
+    expect(toInputText(500, 'EUR')).toBe('5');
+  });
+});
+
+describe('formatAmountInput', () => {
+  it('groups the whole part while typing and keeps the decimals as typed', () => {
+    expect(formatAmountInput('12500', 'COP')).toBe('12.500');
+    expect(formatAmountInput('12.5000', 'COP')).toBe('125.000');
+    expect(formatAmountInput('1234567', 'COP')).toBe('1.234.567');
+    expect(formatAmountInput('1234,5', 'EUR')).toBe('1.234,5');
+    expect(formatAmountInput('1.2345', 'EUR')).toBe('12.345');
+    expect(formatAmountInput('12,', 'EUR')).toBe('12,');
+    expect(formatAmountInput(',5', 'EUR')).toBe('0,5');
+    expect(formatAmountInput('1234.5', 'USD')).toBe('1,234.5');
+    expect(formatAmountInput('007', 'COP')).toBe('7');
+    expect(formatAmountInput('0', 'COP')).toBe('0');
+    expect(formatAmountInput('', 'EUR')).toBe('');
+    expect(formatAmountInput('12a3', 'COP')).toBe('123');
+  });
+
+  it('never changes the amount parseMoneyInput reads', () => {
+    for (const [text, currency] of [['12500', 'COP'], ['1234,56', 'EUR'], ['0,5', 'EUR'], ['1234.56', 'USD'], ['99', 'USD']] as const) {
+      expect(parseMoneyInput(formatAmountInput(text, currency), currency)).toBe(parseMoneyInput(text, currency));
     }
   });
 });

@@ -175,6 +175,12 @@ lighter hues on deep tiles (`categoryColors.dark`).
   - `ExpenseRow` / `PaymentRow`: the category on a neutral 40 px circle (D9); `onHero` for the Recientes card.
   - Escanear / Dictar and Inicio's shortcuts are 48 px pills with the crown coin in a corner; the crown legend and
     the spoken "Premium" stay.
+  - `Confetti` ([Confetti.tsx](../src/ui/Confetti.tsx)): 22 papers 8 × 12 in teal, coral and gold fall once over
+    2.6–4 s; hidden from screen readers, never takes a touch, not drawn at all with Reduce Motion. Today only on Pago
+    registrado when they end up even; v3's other big moments (joining, a goal milestone, an achievement) come with
+    those features.
+  - Amount fields (Nuevo gasto, Saldar) group thousands while typing (`formatAmountInput` in `src/lib/money.ts`:
+    12.500 · 1.234,5 € · US$1,234.5); the decimals stay as typed and `parseMoneyInput` reads the same amount.
   - Haptics (`src/ui/haptics.ts`, from 1.0.2): a success pulse when an expense is saved (Nuevo gasto, Editar,
     Escanear) and when a payment is recorded. No keypad taps: amounts use the system keyboard.
   Budgets: green up to 79 %, amber from 80 %, red when over; text always says the state. Premium locks say

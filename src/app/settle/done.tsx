@@ -7,6 +7,7 @@ import { balanceHeadline } from '@/lib/balance';
 import { formatMoney } from '@/lib/money';
 import { paidSentence, type SettleMethod } from '@/lib/settle';
 import { TextLink } from '@/ui/Auth';
+import { Confetti } from '@/ui/Confetti';
 import { Miti } from '@/ui/Miti';
 import { NavButton, Screen } from '@/ui/Screen';
 import { UndoPaymentSheet } from '@/ui/UndoPayment';
@@ -42,6 +43,8 @@ export default function SettleDone() {
         </View>
       }
     >
+      {/* Ending up even is one of v3's big moments: confetti once (none with Reduce Motion). */}
+      {net === 0 && <Confetti />}
       <View style={styles.hero}>
         {/* v3: Miti instead of a green check; feliz once they are even (settled is said with Miti feliz). */}
         <Miti size={96} face={net === 0 ? 'feliz' : 'contento'} animated />
