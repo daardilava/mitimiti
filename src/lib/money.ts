@@ -97,12 +97,29 @@ export function parseSpokenAmount(text: string, currency: Currency): { amountMin
   return { amountMinor: amountMinor > 0 ? amountMinor : 0, ambiguous: amountMinor > 0 && ambiguous };
 }
 
-/** Minor units back to editable text for the amount field. */
+/** Minor units back to editable text for the amount field, grouped as the field shows it: 337.950 · 786,50 · 19.99. */
 export function toInputText(amountMinor: number, currency: Currency): string {
   const major = amountMinor / MINOR_FACTOR[currency];
-  if (currency === 'COP') return String(Math.round(major));
+  if (currency === 'COP') return formatAmountInput(String(Math.round(major)), currency);
   const text = Number.isInteger(major) ? String(major) : major.toFixed(2);
-  return currency === 'EUR' ? text.replace('.', ',') : text;
+  return formatAmountInput(currency === 'EUR' ? text.replace('.', ',') : text, currency);
+}
+
+/** Thousands separator of each currency in the amount field (the decimal one is DECIMAL_SEPARATOR). */
+const GROUP_SEPARATOR: Record<Currency, '.' | ','> = { COP: '.', EUR: '.', USD: ',' };
+
+/**
+ * What the amount field shows while a person types: the whole part grouped (12500 → 12.500, 1234,5 → 1.234,5 in EUR,
+ * 1234.5 → 1,234.5 in USD), the decimal part left as typed, so "12," stays "12," mid-entry. Anything else typed is
+ * dropped. parseMoneyInput reads the result back to the same amount.
+ */
+export function formatAmountInput(text: string, currency: Currency): string {
+  const decimal = DECIMAL_SEPARATOR[currency];
+  const at = decimal ? text.indexOf(decimal) : -1;
+  const whole = (at === -1 ? text : text.slice(0, at)).replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '');
+  const grouped = groupDigits(whole, GROUP_SEPARATOR[currency]);
+  if (at === -1) return grouped;
+  return (grouped || '0') + decimal + text.slice(at + 1).replace(/[^0-9]/g, '');
 }
 
 /**

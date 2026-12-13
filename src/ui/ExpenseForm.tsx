@@ -4,7 +4,7 @@ import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { type Couple, type Expense, type ExpenseInput } from '@/api/expenses';
 import { daysAgo } from '@/lib/dates';
-import { CURRENCY_SYMBOL, formatMoney, parseMoneyInput, toInputText } from '@/lib/money';
+import { CURRENCY_SYMBOL, formatAmountInput, formatMoney, parseMoneyInput, toInputText } from '@/lib/money';
 import { expenseEffect, splitShares, type SplitMode } from '@/lib/splits';
 import { Avatar } from './Avatar';
 import { Chip } from './Form';
@@ -124,7 +124,7 @@ export function ExpenseForm({ title, saveLabel, couple, initial, draft: prefill,
                 accessibilityLabel={m.expenseForm.amountA11y(currency)}
                 aria-labelledby="amount-label"
                 value={amountText}
-                onChangeText={setAmountText}
+                onChangeText={(text) => setAmountText(formatAmountInput(text, currency))}
                 placeholder="0"
                 placeholderTextColor={color.textTertiary}
                 keyboardType={currency === 'COP' ? 'number-pad' : 'decimal-pad'}
@@ -263,9 +263,13 @@ export function ExpenseForm({ title, saveLabel, couple, initial, draft: prefill,
   );
 }
 
-/** Roughly the width of the typed amount at the hero figure size (60 px, tabular digits ≈ 0.6 em), never under one digit. */
+/**
+ * Roughly the width of the typed amount at the hero figure size (60 px): tabular digits ≈ 0.6 em, the grouping and
+ * decimal marks ≈ 0.3 em; never under one digit.
+ */
 export function amountWidth(text: string) {
-  return Math.max(text.length, 1) * 36 + 8;
+  const marks = (text.match(/[.,]/g) ?? []).length;
+  return Math.max(text.length - marks, 1) * 36 + marks * 18 + 8;
 }
 
 const useStyles = makeStyles(({ color, type }) => StyleSheet.create({

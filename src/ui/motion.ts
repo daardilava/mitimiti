@@ -19,6 +19,8 @@ export const motion = {
   stateChange: { ms: 200 },
   /** Confirmation toasts close on their own after this. */
   toastAutoClose: { ms: 2800 },
+  /** Papers 8 × 12 falling once, only for big moments (quedar a mano). Never with Reduce Motion. */
+  confetti: { pieces: 22, msMin: 2600, msMax: 4000 },
 } as const;
 
 /** True while the person has Reduce Motion on (iOS) / Remove animations (Android). Follows changes live. */
