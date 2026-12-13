@@ -120,9 +120,8 @@ export function Todo({ feature, children }: { feature: string; children: ReactNo
 interface NavButtonProps {
   href?: Href;
   label: string;
-  /** Pills (v3). primary: ink, 56 · secondary: surface, 52 · outline: transparent, for dark backgrounds ·
-   * payment: recording a payment; ink like primary since v3 (D3) · inverse: light with dark text, for hero cards ·
-   * danger: red, 54, only for deleting, inside a confirmation · brand: coral with ink text, only on Welcome. */
+  /** V4: primary is forest green with a compact 16 px corner; secondary is a quiet outlined surface. Chips remain pills.
+   * payment: recording a payment · inverse: light with dark text, for hero cards · danger: delete confirmation · brand: Welcome. */
   kind?: 'primary' | 'secondary' | 'outline' | 'payment' | 'inverse' | 'danger' | 'brand';
   onPress?: () => void;
   /** Greyed out and not pressable, e.g. until a form is complete. */
@@ -135,7 +134,7 @@ export function NavButton({ href, label, kind = 'primary', onPress, disabled, lo
   const { color, type } = useTheme();
   const styles = useStyles();
   const inactive = disabled || loading;
-  const textColor = kind === 'secondary' ? color.ink : kind === 'outline' ? color.onHero : kind === 'payment' ? color.onPositive : kind === 'inverse' ? color.hero : kind === 'danger' ? color.onDanger : kind === 'brand' ? color.onBrandCoral : color.onPrimary;
+  const textColor = kind === 'secondary' ? color.ink : kind === 'outline' ? color.onHero : kind === 'payment' ? color.onPositive : kind === 'inverse' ? color.hero : kind === 'danger' ? color.onDanger : kind === 'brand' ? color.onBrandCoral : color.onAction;
   const labelColor = disabled ? color.textTertiary : textColor;
   const pill = (
     // Link asChild rejects a style array on its child (it checks these props), so flatten here.
@@ -173,14 +172,15 @@ const useStyles = makeStyles(({ color }) => StyleSheet.create({
   title: { flex: 1 },
   content: { padding: space[5], gap: space[4] },
   todo: { gap: space[2], padding: space[4], borderRadius: radius.option, borderWidth: 1, borderStyle: 'dashed', borderColor: color.disabled },
-  button: { height: button.primary, borderRadius: button.primary / 2, paddingHorizontal: space[5], backgroundColor: color.ink, alignItems: 'center', justifyContent: 'center' },
-  buttonSecondary: { height: button.secondary, borderRadius: button.secondary / 2, backgroundColor: color.surface, borderWidth: 1, borderColor: color.line },
+  // V4 primary actions are architectural, not another capsule: a confident green slab with a restrained corner.
+  button: { height: button.primary, borderRadius: 16, paddingHorizontal: space[5], backgroundColor: color.action, alignItems: 'center', justifyContent: 'center' },
+  buttonSecondary: { height: button.secondary, borderRadius: 14, backgroundColor: color.surface, borderWidth: 1, borderColor: color.fieldBorder },
   secondaryLabel: { fontSize: 15 },
-  buttonOutline: { backgroundColor: 'transparent', borderWidth: 1, borderColor: color.heroLine },
+  buttonOutline: { borderRadius: 14, backgroundColor: 'transparent', borderWidth: 1, borderColor: color.heroLine },
   buttonPayment: { backgroundColor: color.positive },
   buttonInverse: { backgroundColor: color.onHero },
-  buttonDanger: { height: button.danger, borderRadius: button.danger / 2, backgroundColor: color.danger },
-  buttonBrand: { backgroundColor: color.brandCoral },
+  buttonDanger: { height: button.danger, borderRadius: 14, backgroundColor: color.danger },
+  buttonBrand: { borderRadius: 14, backgroundColor: color.brandCoral },
   buttonDisabled: { backgroundColor: color.surface2, borderColor: color.surface2 },
   // v3: the pinned button floats on the background, no rule above it.
   footer: { paddingHorizontal: space[5], paddingTop: space[3], paddingBottom: space[3], backgroundColor: color.background },
