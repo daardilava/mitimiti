@@ -639,8 +639,13 @@ coral) wait for one store release.
     day headings with the day's expense total, rows led by the payer's 36 px circle (payments: an ink circle with
     ⇄, "Pago · Transferencia"), the line under the title starting with the category, and Ver todo when the filters
     or the search hid everything.
-  - [ ] Nuevo gasto + Escanear / Recibo / Dictar + Elegir categoría: Escribir · Escanear · Dictar switch, number
-    pad, one-row categories, payer circles, split dropdown, Hoy · Ayer · Anteayer.
+  - [x] Nuevo gasto + Escanear / Recibo / Dictar: Escribir · Escanear · Dictar tabs on all three (crown and paywall
+    on Free), the amount typed on the app's number pad (000 for COP), one-row categories, Pagó with the two circles,
+    the split behind a button with its sheet, Hoy · Ayer · Anteayer with the balance it leaves, «¡Gasto guardado!»
+    (Ver en Inicio · Agregar otro gasto); Escanear on the app's colours with the camera in a rounded frame; Dictar
+    with its two waves and the understood card; Revisar gasto with Fecha · Categoría · Pagó · División rows and the
+    dark balance card. Elegir categoría is a sheet of the fixed categories for now; its search and «Crear» come with
+    custom categories, the repeat button with Gastos fijos.
   - [ ] Resumen + Presupuestos: Semana / Mes chart with day stepper, budget alert card, «En qué se fue»; gauge with
     Miti and − / + per category.
   - [ ] Detalle + Saldar + Pagado: dashed arrow, Todo · La mitad · Otro, «¡Están a mano!» with the split bar.

@@ -122,6 +122,40 @@ export function formatAmountInput(text: string, currency: Currency): string {
   return (grouped || '0') + decimal + text.slice(at + 1).replace(/[^0-9]/g, '');
 }
 
+/** A key on Nuevo gasto's number pad: a digit, the decimal mark, "000" (COP only, which has no decimals), or delete. */
+export type AmountKey = '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | 'dec' | '000' | 'del';
+
+/** The decimal mark the number pad shows for a currency, or null when it has no minor digits (COP). */
+export function decimalMark(currency: Currency): ',' | '.' | null {
+  return DECIMAL_SEPARATOR[currency];
+}
+
+/** Most whole digits the pad accepts: up to 999.999.999 pesos, or 9.999.999,99 € / US$. */
+const MAX_WHOLE_DIGITS: Record<Currency, number> = { COP: 9, EUR: 7, USD: 7 };
+
+/**
+ * The amount field's text after one key on the number pad, formatted as formatAmountInput shows it. Keys that would
+ * make the amount invalid (a second decimal mark, a third decimal, too many digits, "000" on nothing) leave it as is.
+ */
+export function pressAmountKey(text: string, key: AmountKey, currency: Currency): string {
+  const decimal = DECIMAL_SEPARATOR[currency];
+  if (key === 'del') return formatAmountInput(text.slice(0, -1), currency);
+  const at = decimal ? text.indexOf(decimal) : -1;
+  if (key === 'dec') {
+    if (!decimal || at !== -1) return text;
+    return (text || '0') + decimal;
+  }
+  if (at !== -1) {
+    if (key === '000' || text.length - at - 1 >= 2) return text;
+    return text + key;
+  }
+  const whole = text.replace(/[^0-9]/g, '');
+  if (key === '000' && (!whole || /^0+$/.test(whole))) return text;
+  const next = whole + key;
+  if (next.replace(/^0+/, '').length > MAX_WHOLE_DIGITS[currency]) return text;
+  return formatAmountInput(next, currency);
+}
+
 /**
  * A plain number for spreadsheets (CSV export): 184000 · 1234.50, or 1234,50 with a decimal comma. No symbol, no
  * grouping, sign kept. Integer arithmetic only, so cents never pick up float noise.

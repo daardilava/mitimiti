@@ -1,7 +1,7 @@
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { Redirect, router } from 'expo-router';
 import { useRef, useState } from 'react';
-import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Linking, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useCouple, type Couple } from '@/api/expenses';
 import { usePlan } from '@/api/plan';
@@ -11,16 +11,17 @@ import { daysAgo } from '@/lib/dates';
 import { setReceipt } from '@/lib/draftStore';
 import { canUse } from '@/lib/premium';
 import { readingFromAi } from '@/lib/receiptDraft';
+import { AddHeader } from '@/ui/AddModes';
 import { Icon } from '@/ui/Icon';
-import { Miti } from '@/ui/Miti';
+import { PressScale } from '@/ui/Press';
 import { Loading, NavButton } from '@/ui/Screen';
 import { font, radius, space, touch } from '@/ui/tokens';
 import { makeStyles, useTheme } from '@/ui/theme';
 import { useI18n } from '@/i18n';
 
-// Escanear (docs/PLAN.md › Scan + Dictate), Premium: frame the receipt, take the photo (or pick one), and the review
-// screen opens with what was read. The photo is shrunk on the phone, sent once to read-receipt and never kept. The
-// screen stays dark in both modes, like a camera (hero tokens, the same in light and dark).
+// Escanear (V3-Escanear; docs/PLAN.md › Scan + Dictate), Premium: frame the receipt, take the photo (or pick one), and
+// Revisar gasto opens with what was read. The photo is shrunk on the phone, sent once to read-receipt and never kept.
+// The camera sits in a rounded frame under Escribir · Escanear · Dictar, on the app's own colours in both modes.
 export default function Scan() {
   const { m } = useI18n();
   const couple = useCouple();
@@ -41,7 +42,7 @@ function AfterConsent({ couple }: { couple: Couple }) {
   if (state === 'loading') {
     return (
       <SafeAreaView style={[styles.safe, styles.centered]}>
-        <ActivityIndicator color={color.onHero} />
+        <ActivityIndicator color={color.ink} />
       </SafeAreaView>
     );
   }
@@ -56,20 +57,21 @@ function Consent({ onAccept }: { onAccept: () => void }) {
   const t = m.capture.scan.consent;
   return (
     <SafeAreaView style={styles.safe}>
-      <TopBar />
+      <View style={styles.top}>
+        <AddHeader mode="scan" />
+      </View>
       <ScrollView contentContainerStyle={styles.explain}>
         <View style={styles.explainIcon}>
-          <Icon name="sparkle" size={28} color={color.onHero} />
+          <Icon name="sparkle" size={28} color={color.onPrimary} />
         </View>
-        <Text style={[type.heading, { color: color.onHero, textAlign: 'center' }]} accessibilityRole="header">
+        <Text style={[type.heading, { textAlign: 'center' }]} accessibilityRole="header">
           {t.title}
         </Text>
-        <Text style={[styles.lead, { textAlign: 'center' }]}>{t.body}</Text>
-        <Text style={[styles.lead, { textAlign: 'center' }]}>{t.notSent}</Text>
+        <Text style={styles.lead}>{t.body}</Text>
+        <Text style={styles.lead}>{t.notSent}</Text>
         <View style={{ alignSelf: 'stretch', gap: space[2] }}>
-          <NavButton label={t.accept} kind="inverse" onPress={onAccept} />
-          <NavButton label={t.privacy} kind="outline" onPress={() => router.push('/privacy')} />
-          <NavButton label={m.capture.locked.write} kind="outline" onPress={() => router.replace('/expense/new')} />
+          <NavButton label={t.accept} onPress={onAccept} />
+          <NavButton label={t.privacy} kind="secondary" onPress={() => router.push('/privacy')} />
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -79,36 +81,21 @@ function Consent({ onAccept }: { onAccept: () => void }) {
 type ErrorKind = Exclude<ReceiptAnswer['kind'], 'receipt'> | 'photo';
 type Phase = { kind: 'camera' } | { kind: 'reading' } | { kind: 'error'; error: ErrorKind };
 
-function TopBar({ torch, onTorch }: { torch?: boolean; onTorch?: () => void }) {
+/** The flash, right of the tabs: gold while on. */
+function Flash({ on, onPress }: { on: boolean; onPress: () => void }) {
   const { m } = useI18n();
   const { color } = useTheme();
   const styles = useStyles();
-  const t = m.capture.scan;
   return (
-    <View style={styles.topBar}>
-      <Pressable accessibilityRole="button" accessibilityLabel={m.ui.close} onPress={() => router.back()} style={styles.round}>
-        <Icon name="close" size={22} color={color.onHero} />
-      </Pressable>
-      <View style={styles.pill}>
-        <Icon name="crown" size={14} color={color.warningOnInk} />
-        <Text style={styles.pillText} numberOfLines={1}>
-          {t.pill}
-        </Text>
-      </View>
-      {onTorch ? (
-        <Pressable
-          accessibilityRole="switch"
-          accessibilityLabel={t.flashA11y}
-          accessibilityState={{ checked: !!torch }}
-          onPress={onTorch}
-          style={[styles.round, torch && styles.roundOn]}
-        >
-          <Icon name="bolt" size={20} color={torch ? color.hero : color.onHero} />
-        </Pressable>
-      ) : (
-        <View style={styles.round} />
-      )}
-    </View>
+    <PressScale
+      accessibilityRole="switch"
+      accessibilityLabel={m.capture.scan.flashA11y}
+      accessibilityState={{ checked: on }}
+      onPress={onPress}
+      style={[styles.round, on && { backgroundColor: color.gold }]}
+    >
+      <Icon name="bolt" size={18} color={on ? color.onBrandCoral : color.ink} />
+    </PressScale>
   );
 }
 
@@ -157,7 +144,7 @@ function Camera({ couple }: { couple: Couple }) {
   if (!permission) {
     return (
       <SafeAreaView style={[styles.safe, styles.centered]}>
-        <ActivityIndicator color={color.onHero} />
+        <ActivityIndicator color={color.ink} />
       </SafeAreaView>
     );
   }
@@ -165,32 +152,33 @@ function Camera({ couple }: { couple: Couple }) {
     const refused = !permission.granted && !permission.canAskAgain;
     return (
       <SafeAreaView style={styles.safe}>
-        <TopBar />
+        <View style={styles.top}>
+          <AddHeader mode="scan" />
+        </View>
         <ScrollView contentContainerStyle={styles.explain}>
           <View style={styles.explainIcon}>
-            <Icon name="camera" size={28} color={color.onHero} />
+            <Icon name="camera" size={28} color={color.onPrimary} />
           </View>
           {unavailable ? (
-            <Text style={[styles.lead, { textAlign: 'center' }]} accessibilityRole="alert">
+            <Text style={styles.lead} accessibilityRole="alert">
               {t.cameraUnavailable}
             </Text>
           ) : (
             <>
-              <Text style={[type.heading, { color: color.onHero, textAlign: 'center' }]} accessibilityRole="header">
+              <Text style={[type.heading, { textAlign: 'center' }]} accessibilityRole="header">
                 {t.permissionTitle}
               </Text>
-              <Text style={[styles.lead, { textAlign: 'center' }]}>{refused ? t.permissionDenied : t.permissionWhy}</Text>
+              <Text style={styles.lead}>{refused ? t.permissionDenied : t.permissionWhy}</Text>
             </>
           )}
           <View style={{ alignSelf: 'stretch', gap: space[2] }}>
             {!unavailable &&
               (refused ? (
-                <NavButton label={m.capture.openSettings} kind="inverse" onPress={() => void Linking.openSettings()} />
+                <NavButton label={m.capture.openSettings} onPress={() => void Linking.openSettings()} />
               ) : (
-                <NavButton label={t.permissionContinue} kind="inverse" onPress={() => void requestPermission()} />
+                <NavButton label={t.permissionContinue} onPress={() => void requestPermission()} />
               ))}
-            <NavButton label={t.choosePhoto} kind="outline" onPress={() => void gallery()} />
-            <NavButton label={m.capture.locked.write} kind="outline" onPress={write} />
+            <NavButton label={t.choosePhoto} kind={unavailable ? 'primary' : 'secondary'} onPress={() => void gallery()} />
           </View>
         </ScrollView>
         {phase.kind !== 'camera' && <Overlay phase={phase} onRetry={() => setPhase({ kind: 'camera' })} onWrite={write} />}
@@ -200,58 +188,65 @@ function Camera({ couple }: { couple: Couple }) {
 
   // ─── The camera ───
   return (
-    <View style={styles.safe}>
-      <CameraView
-        ref={camera}
-        style={StyleSheet.absoluteFill}
-        facing="back"
-        enableTorch={torch}
-        animateShutter
-        onCameraReady={() => setReady(true)}
-        onMountError={() => setUnavailable(true)}
-      />
-      <SafeAreaView style={styles.overlay} edges={['top', 'bottom']}>
-        <TopBar torch={torch} onTorch={() => setTorch((on) => !on)} />
-        {torch && (
-          <Text style={[styles.hintText, { alignSelf: 'center' }]} accessibilityLiveRegion="polite">
-            {t.flashOn}
-          </Text>
-        )}
-        <View style={styles.middle}>
-          <View style={styles.hint}>
-            <Miti size={20} />
-            <Text style={styles.hintText}>{t.frameHint}</Text>
-          </View>
-          <View style={styles.frame} aria-hidden>
+    <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
+      <View style={styles.top}>
+        <AddHeader mode="scan" right={<Flash on={torch} onPress={() => setTorch((on) => !on)} />} />
+      </View>
+      <View style={styles.body}>
+        <View style={styles.viewport}>
+          <CameraView
+            ref={camera}
+            style={StyleSheet.absoluteFill}
+            facing="back"
+            enableTorch={torch}
+            animateShutter
+            onCameraReady={() => setReady(true)}
+            onMountError={() => setUnavailable(true)}
+          />
+          <View style={styles.frame} aria-hidden pointerEvents="none">
             <View style={[styles.corner, styles.tl]} />
             <View style={[styles.corner, styles.tr]} />
             <View style={[styles.corner, styles.bl]} />
             <View style={[styles.corner, styles.br]} />
-            <View style={styles.scanLine} />
           </View>
-          <Text style={[styles.lead, styles.note]}>{t.notSaved}</Text>
+          <View style={styles.scanLine} aria-hidden pointerEvents="none" />
         </View>
+
+        <View style={styles.hint} accessibilityLiveRegion="polite">
+          <View style={styles.hintIcon}>
+            <Icon name="camera" size={18} color={color.onPrimary} />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={[type.row, { fontSize: 15 }]}>{torch ? t.flashOn : t.frameHint}</Text>
+            <Text style={[type.meta, { color: color.textSecondary }]}>{t.hintDetail}</Text>
+          </View>
+          <View style={[styles.readyDot, { backgroundColor: ready ? color.me : color.disabled }]} aria-hidden />
+        </View>
+      </View>
+
+      <View style={styles.bottom}>
         <View style={styles.bottomBar}>
-          <Pressable accessibilityRole="button" accessibilityLabel={t.galleryA11y} onPress={() => void gallery()} style={styles.square}>
-            <Icon name="image" size={22} color={color.onHero} />
-          </Pressable>
-          <Pressable
+          <PressScale accessibilityRole="button" accessibilityLabel={t.galleryA11y} onPress={() => void gallery()} style={styles.side}>
+            <Icon name="image" size={22} color={color.ink} />
+          </PressScale>
+          <PressScale
             accessibilityRole="button"
             accessibilityLabel={t.shutterA11y}
             accessibilityState={{ disabled: !ready }}
             disabled={!ready}
             onPress={() => void shoot()}
-            style={({ pressed }) => [styles.shutter, (pressed || !ready) && { opacity: 0.6 }]}
+            style={[styles.shutter, !ready && { opacity: 0.6 }]}
           >
             <View style={styles.shutterInner} />
-          </Pressable>
-          <Pressable accessibilityRole="button" accessibilityLabel={m.capture.writeA11y} onPress={write} style={styles.writeButton}>
-            <Text style={styles.writeText}>{m.capture.write}</Text>
-          </Pressable>
+          </PressScale>
+          <PressScale accessibilityRole="button" accessibilityLabel={m.capture.writeA11y} onPress={write} style={styles.side}>
+            <Icon name="edit" size={20} color={color.ink} />
+          </PressScale>
         </View>
-      </SafeAreaView>
+        <Text style={[type.meta, { color: color.textSecondary, textAlign: 'center' }]}>{t.notSaved}</Text>
+      </View>
       {phase.kind !== 'camera' && <Overlay phase={phase} onRetry={() => setPhase({ kind: 'camera' })} onWrite={write} />}
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -287,49 +282,34 @@ function Overlay({ phase, onRetry, onWrite }: { phase: Exclude<Phase, { kind: 'c
   );
 }
 
-const CORNER = 34;
+const CORNER = 30;
 
 const useStyles = makeStyles(({ color, type }) => StyleSheet.create({
-  safe: { flex: 1, backgroundColor: color.hero },
+  safe: { flex: 1, backgroundColor: color.background },
   centered: { justifyContent: 'center', alignItems: 'center' },
-  overlay: { flex: 1 },
-  topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space[2], paddingHorizontal: space[4], paddingTop: space[2] },
-  round: { width: touch, height: touch, borderRadius: touch / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: color.hero },
-  roundOn: { backgroundColor: color.onHero },
-  pill: {
-    flexShrink: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: space[3],
-    paddingVertical: 6,
-    borderRadius: radius.pill,
-    backgroundColor: color.hero,
-    borderWidth: 1,
-    borderColor: color.heroLine,
-  },
-  pillText: { ...type.label, color: color.onHero },
-  middle: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: space[4], paddingHorizontal: space[6] },
-  hint: { flexDirection: 'row', alignItems: 'center', gap: space[2], paddingHorizontal: space[3], paddingVertical: 6, borderRadius: radius.pill, backgroundColor: color.hero },
-  hintText: { ...type.label, color: color.onHero },
-  frame: { width: '100%', maxWidth: 320, aspectRatio: 0.68 },
-  // Brand colours, like Miti: green on top, coral below (decoration; the hint says what to do).
-  corner: { position: 'absolute', width: CORNER, height: CORNER, borderColor: color.wordmarkCoral },
-  tl: { top: 0, left: 0, borderTopWidth: 4, borderLeftWidth: 4, borderTopLeftRadius: radius.tile, borderColor: color.wordmarkGreen },
-  tr: { top: 0, right: 0, borderTopWidth: 4, borderRightWidth: 4, borderTopRightRadius: radius.tile, borderColor: color.wordmarkGreen },
-  scanLine: { position: 'absolute', top: '52%', left: space[3], right: space[3], height: 2, borderRadius: 1, backgroundColor: color.wordmarkGreen, opacity: 0.8 },
-  bl: { bottom: 0, left: 0, borderBottomWidth: 4, borderLeftWidth: 4, borderBottomLeftRadius: radius.tile },
-  br: { bottom: 0, right: 0, borderBottomWidth: 4, borderRightWidth: 4, borderBottomRightRadius: radius.tile },
-  lead: { ...type.body, color: color.onInk, fontSize: 15, lineHeight: 22 },
-  note: { textAlign: 'center', paddingHorizontal: space[3], paddingVertical: space[1], borderRadius: radius.tile, backgroundColor: color.hero, overflow: 'hidden' },
-  bottomBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: space[6], paddingBottom: space[4], paddingTop: space[2] },
-  square: { width: 52, height: 52, borderRadius: radius.control, alignItems: 'center', justifyContent: 'center', backgroundColor: color.hero, borderWidth: 1, borderColor: color.heroLine },
-  shutter: { width: 76, height: 76, borderRadius: 38, borderWidth: 4, borderColor: color.onHero, alignItems: 'center', justifyContent: 'center' },
-  shutterInner: { width: 58, height: 58, borderRadius: 29, backgroundColor: color.onHero },
-  writeButton: { minWidth: 52, minHeight: touch, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space[1], borderRadius: radius.control, backgroundColor: color.hero },
-  writeText: { ...type.row, fontFamily: font.bodyBold, color: color.onHero, textDecorationLine: 'underline' },
+  top: { paddingHorizontal: space[5], paddingTop: space[1] },
+  round: { width: touch, height: touch, borderRadius: touch / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: color.surface },
+  body: { flex: 1, paddingHorizontal: space[5], paddingTop: 14, gap: space[3] },
+  // The camera in a rounded frame (V3-Escanear): ink corners inside, the teal line across the middle.
+  viewport: { flex: 1, maxHeight: 460, borderRadius: 26, overflow: 'hidden', backgroundColor: color.surface3 },
+  frame: { position: 'absolute', top: 18, right: 18, bottom: 18, left: 18 },
+  corner: { position: 'absolute', width: CORNER, height: CORNER, borderColor: color.ink },
+  tl: { top: 0, left: 0, borderTopWidth: 3, borderLeftWidth: 3, borderTopLeftRadius: 14 },
+  tr: { top: 0, right: 0, borderTopWidth: 3, borderRightWidth: 3, borderTopRightRadius: 14 },
+  bl: { bottom: 0, left: 0, borderBottomWidth: 3, borderLeftWidth: 3, borderBottomLeftRadius: 14 },
+  br: { bottom: 0, right: 0, borderBottomWidth: 3, borderRightWidth: 3, borderBottomRightRadius: 14 },
+  scanLine: { position: 'absolute', top: '44%', left: 60, right: 60, height: 3, borderRadius: 2, backgroundColor: color.me },
+  hint: { flexDirection: 'row', alignItems: 'center', gap: space[3], paddingVertical: 10, paddingLeft: space[3], paddingRight: space[4], borderRadius: 22, backgroundColor: color.surface },
+  hintIcon: { width: 38, height: 38, borderRadius: 19, backgroundColor: color.ink, alignItems: 'center', justifyContent: 'center' },
+  readyDot: { width: 12, height: 12, borderRadius: 6 },
+  bottom: { gap: 10, paddingTop: space[4], paddingBottom: space[3] },
+  bottomBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-evenly' },
+  side: { width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center', backgroundColor: color.surface },
+  shutter: { width: 80, height: 80, borderRadius: 40, borderWidth: 4, borderColor: color.ink, backgroundColor: color.surface, alignItems: 'center', justifyContent: 'center' },
+  shutterInner: { width: 64, height: 64, borderRadius: 32, backgroundColor: color.ink },
+  lead: { ...type.body, color: color.textSecondary, fontSize: 15, lineHeight: 22, textAlign: 'center' },
   explain: { flexGrow: 1, justifyContent: 'center', alignItems: 'center', gap: space[4], padding: space[6] },
-  explainIcon: { width: 64, height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: color.heroLine },
+  explainIcon: { width: 64, height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center', backgroundColor: color.ink },
   scrimFill: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, alignItems: 'center', justifyContent: 'center', padding: space[6] },
   scrimBg: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: color.scrim, opacity: 0.55 },
   card: { alignSelf: 'stretch', alignItems: 'center', gap: space[3], padding: space[5], borderRadius: radius.card, backgroundColor: color.surface },

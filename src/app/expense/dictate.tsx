@@ -1,7 +1,7 @@
 import { useLocales } from 'expo-localization';
 import { Redirect, router } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Animated, Linking, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useCouple, type Couple } from '@/api/expenses';
 import { usePlan } from '@/api/plan';
@@ -12,16 +12,20 @@ import { formatMoney } from '@/lib/money';
 import { parseDictation } from '@/lib/parseDictation';
 import { canUse } from '@/lib/premium';
 import type { QuickEntryContext } from '@/lib/quickEntry';
+import { AddHeader } from '@/ui/AddModes';
+import { Avatar } from '@/ui/Avatar';
 import { splitLabel } from '@/ui/Capture';
 import { Icon } from '@/ui/Icon';
 import { Miti } from '@/ui/Miti';
+import { useReduceMotion } from '@/ui/motion';
+import { PressScale } from '@/ui/Press';
 import { NavButton, Loading } from '@/ui/Screen';
-import { font, radius, space, touch } from '@/ui/tokens';
+import { font, radius, space } from '@/ui/tokens';
 import { makeStyles, useTheme } from '@/ui/theme';
 import { useI18n } from '@/i18n';
 
-// Dictar (docs/PLAN.md › Scan + Dictate), Premium: speak the expense, see it understood live, stop, and the form opens
-// with it filled in. Speech is recognised on the phone (src/api/voice.ts) and read by parseDictation(), offline; no
+// Dictar (V3-Dictar; docs/PLAN.md › Scan + Dictate), Premium: speak the expense, see it understood live, stop, and
+// the form opens with it filled in. Speech is recognised on the phone (src/api/voice.ts) and read by parseDictation(), offline; no
 // audio leaves the phone. Nothing is saved here: the person confirms in the form.
 export default function Dictate() {
   const { m } = useI18n();
@@ -32,25 +36,6 @@ export default function Dictate() {
   // Free: the paywall instead, never the microphone (also when reached by a link or before the plan had loaded).
   if (!canUse('dictate', gate)) return <Redirect href={{ pathname: '/paywall', params: { from: 'dictate' } }} />;
   return <Listening couple={couple.data} />;
-}
-
-function Header() {
-  const { m } = useI18n();
-  const { color, type } = useTheme();
-  const styles = useStyles();
-  return (
-    <View style={styles.header}>
-      <Pressable accessibilityRole="button" accessibilityLabel={m.ui.close} onPress={() => router.back()} style={styles.iconButton}>
-        <Icon name="close" size={22} color={color.ink} />
-      </Pressable>
-      <Text style={[type.bar, styles.headerTitle]} accessibilityRole="header">
-        {m.capture.dictate.title}
-      </Text>
-      <Pressable accessibilityRole="button" accessibilityLabel={m.capture.writeA11y} onPress={() => router.replace('/expense/new')} style={styles.headerAction}>
-        <Text style={styles.headerActionText}>{m.capture.write}</Text>
-      </Pressable>
-    </View>
-  );
 }
 
 type Stage = 'explain' | 'unavailable' | 'live';
@@ -108,22 +93,26 @@ function Listening({ couple }: { couple: Couple }) {
     }
   };
 
-  // Chips: what was understood so far.
-  const chips: string[] = [];
+  // What was understood so far (V3-Dictar's card): amount, who paid, category · split.
+  const understood: { label: string; value: string; payer?: boolean }[] = [];
   if (result) {
     const { heard, draft } = result;
-    if (heard.category) chips.push(categories[heard.category].name);
-    if (heard.amountMinor !== null) chips.push(formatMoney(heard.amountMinor, couple.currency));
-    chips.push(t.paidBy(heard.payer === 'me' ? couple.me.name : couple.partner.name));
-    chips.push(splitLabel(m, couple, draft.paidBy ?? couple.me.id, draft.splitMode ?? 'half', draft.splitPct));
+    if (heard.amountMinor !== null) understood.push({ label: m.expenseForm.amount, value: formatMoney(heard.amountMinor, couple.currency) });
+    understood.push({ label: m.expenseForm.paid, value: heard.payer === 'me' ? couple.me.name : couple.partner.name, payer: true });
+    const mode = draft.splitMode ?? 'half';
+    const split = mode === 'half' ? t.halfShort : splitLabel(m, couple, draft.paidBy ?? couple.me.id, mode, draft.splitPct);
+    understood.push({ label: t.categorySplit, value: heard.category ? `${categories[heard.category].name} · ${split.toLowerCase()}` : split });
   }
+  const payerIsMe = result?.heard.payer === 'me';
 
   const errorText =
     dictation.error === 'denied' ? m.entry.micDenied : dictation.error === 'none' ? m.entry.micNone : dictation.error === 'failed' ? m.entry.micFailed : null;
 
   return (
     <SafeAreaView style={styles.safe}>
-      <Header />
+      <View style={styles.top}>
+        <AddHeader mode="dictate" />
+      </View>
       <ScrollView contentContainerStyle={styles.content}>
         {stage === 'unavailable' ? (
           <View style={styles.notice}>
@@ -146,7 +135,7 @@ function Listening({ couple }: { couple: Couple }) {
           </View>
         ) : (
           <>
-            <Indicator listening={listening} />
+            <Waves listening={listening} />
             <View style={styles.status} accessibilityLiveRegion="polite">
               <View style={[styles.statusDot, { backgroundColor: listening ? color.partnerText : color.disabled }]} aria-hidden />
               <Text style={[type.label, { color: color.ink }]}>{listening ? t.listening : t.ready}</Text>
@@ -154,29 +143,29 @@ function Listening({ couple }: { couple: Couple }) {
 
             {result ? (
               <Text style={styles.transcript} accessibilityLabel={t.heardA11y(result.text)} accessibilityLiveRegion="polite">
-                {result.amountSpan ? (
-                  <>
-                    {result.text.slice(0, result.amountSpan[0])}
-                    <Text style={styles.amount}>{result.text.slice(...result.amountSpan)}</Text>
-                    {result.text.slice(result.amountSpan[1])}
-                  </>
-                ) : (
-                  result.text
-                )}
+                {result.text}
                 {listening ? '…' : ''}
               </Text>
             ) : (
-              <Text style={[styles.transcript, { color: color.textSecondary }]}>
-                {t.example(formatMoney(couple.currency === 'COP' ? 25000 : 2500, couple.currency), couple.partner.name)}
-              </Text>
+              <View style={{ gap: space[2] }}>
+                <Text style={[styles.transcript, { color: color.textTertiary }]}>
+                  {t.example(formatMoney(couple.currency === 'COP' ? 25000 : 2500, couple.currency), couple.partner.name)}
+                </Text>
+                <Text style={[type.body, { color: color.textSecondary }]}>{t.prompt}</Text>
+              </View>
             )}
-            <Text style={[type.body, { color: color.textSecondary, textAlign: 'center' }]}>{t.prompt}</Text>
 
-            {chips.length > 0 && (
-              <View style={styles.chips} accessible accessibilityLabel={`${t.chipsA11y}: ${chips.join(', ')}`}>
-                {chips.map((c) => (
-                  <View key={c} style={styles.chip}>
-                    <Text style={[type.label, { color: color.ink }]}>{c}</Text>
+            {understood.length > 0 && (
+              <View style={styles.card} accessible accessibilityLabel={`${t.chipsA11y}: ${understood.map((u) => `${u.label} ${u.value}`).join(', ')}`}>
+                {understood.map((u, i) => (
+                  <View key={u.label} style={[styles.cardRow, i < understood.length - 1 && styles.cardLine]}>
+                    <Text style={[type.label, { fontFamily: font.body, fontSize: 14, color: color.textSecondary }]}>{u.label}</Text>
+                    <View style={styles.cardValue}>
+                      {u.payer && <Avatar name={u.value} isMe={payerIsMe} avatar={payerIsMe ? couple.me.avatar : couple.partner.avatar} size={22} />}
+                      <Text style={[type.row, { fontSize: u.payer ? 14 : 16, fontFamily: u.payer ? font.bodySemi : font.bodyBold, flexShrink: 1, textAlign: 'right' }]} numberOfLines={2}>
+                        {u.value}
+                      </Text>
+                    </View>
                   </View>
                 ))}
               </View>
@@ -200,85 +189,71 @@ function Listening({ couple }: { couple: Couple }) {
 
       {stage === 'live' && dictation.error !== 'denied' && (
         <View style={styles.footer}>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={listening ? t.stopA11y : t.startA11y}
-            onPress={press}
-            style={({ pressed }) => [styles.stop, pressed && { opacity: 0.8 }]}
-          >
-            {listening ? <View style={styles.stopSquare} /> : <Icon name="mic" size={30} color={color.onPrimary} />}
-          </Pressable>
-          <Text style={[type.label, { color: color.textSecondary }]}>{listening ? t.stop : errorText ? t.tryAgain : t.start}</Text>
+          <PressScale accessibilityRole="button" accessibilityLabel={listening ? t.stopA11y : t.startA11y} onPress={press} style={styles.stop}>
+            {listening ? <View style={styles.stopSquare} /> : <Icon name="mic" size={28} color={color.onPrimary} />}
+          </PressScale>
+          <Text style={[type.label, { fontFamily: font.body, color: color.textSecondary }]}>{listening ? t.stop : errorText ? t.tryAgain : t.start}</Text>
         </View>
       )}
     </SafeAreaView>
   );
 }
 
-/** Miti in soft rings that breathe while listening (still, when the phone asks for less motion). */
-function Indicator({ listening }: { listening: boolean }) {
+// Bar heights of V3-Dictar's two waves: yours in teal on the left, your partner's in coral on the right.
+const LEFT = [14, 32, 22, 46, 26];
+const RIGHT = [20, 42, 26, 36, 14];
+
+/** Miti between two little waves that move while listening (still with Reduce Motion, and when not listening). */
+function Waves({ listening }: { listening: boolean }) {
+  const { color } = useTheme();
   const styles = useStyles();
+  const reduce = useReduceMotion();
   const [pulse] = useState(() => new Animated.Value(0));
   useEffect(() => {
-    let loop: Animated.CompositeAnimation | null = null;
-    let cancelled = false;
-    AccessibilityInfo.isReduceMotionEnabled().then((reduce) => {
-      if (cancelled || reduce || !listening) return;
-      loop = Animated.loop(
-        Animated.sequence([
-          Animated.timing(pulse, { toValue: 1, duration: 900, useNativeDriver: true }),
-          Animated.timing(pulse, { toValue: 0, duration: 900, useNativeDriver: true }),
-        ]),
-      );
-      loop.start();
-    });
-    return () => {
-      cancelled = true;
-      loop?.stop();
+    if (reduce || !listening) {
       pulse.setValue(0);
-    };
-  }, [listening, pulse]);
-  const scale = pulse.interpolate({ inputRange: [0, 1], outputRange: [1, 1.08] });
+      return;
+    }
+    const loop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(pulse, { toValue: 1, duration: 450, useNativeDriver: true }),
+        Animated.timing(pulse, { toValue: 0, duration: 450, useNativeDriver: true }),
+      ]),
+    );
+    loop.start();
+    return () => loop.stop();
+  }, [listening, reduce, pulse]);
+  const bar = (h: number, i: number, tone: string) => {
+    // Neighbouring bars move in opposite directions, so the wave ripples instead of breathing as one.
+    const scaleY = pulse.interpolate({ inputRange: [0, 1], outputRange: i % 2 ? [1, 0.55] : [0.6, 1] });
+    return <Animated.View key={i} style={[styles.bar, { height: h, backgroundColor: tone, transform: [{ scaleY: listening && !reduce ? scaleY : 1 }] }]} />;
+  };
   return (
-    <View style={styles.indicator} aria-hidden>
-      <Animated.View style={[styles.ringOuter, { transform: [{ scale }] }]} />
-      <View style={styles.ringInner} />
-      <Miti size={96} />
+    <View style={styles.waves} aria-hidden>
+      <View style={styles.wave}>{LEFT.map((h, i) => bar(h, i, color.me))}</View>
+      <Miti size={84} face={listening ? 'feliz' : 'contento'} />
+      <View style={styles.wave}>{RIGHT.map((h, i) => bar(h, i, color.partner))}</View>
     </View>
   );
 }
 
 const useStyles = makeStyles(({ color, type }) => StyleSheet.create({
   safe: { flex: 1, backgroundColor: color.background },
-  centered: { flex: 1, justifyContent: 'center', padding: space[5] },
-  header: { height: 56, flexDirection: 'row', alignItems: 'center', paddingHorizontal: space[2] },
-  iconButton: { width: touch, height: touch, alignItems: 'center', justifyContent: 'center' },
-  headerTitle: { flex: 1, textAlign: 'center' },
-  headerAction: { minHeight: touch, minWidth: touch, paddingHorizontal: space[3], alignItems: 'center', justifyContent: 'center' },
-  headerActionText: { ...type.row, color: color.meText, fontFamily: font.bodyBold },
-  content: { flexGrow: 1, alignItems: 'center', gap: space[4], paddingHorizontal: space[5], paddingVertical: space[4] },
+  top: { paddingHorizontal: space[5], paddingTop: space[1] },
+  content: { flexGrow: 1, gap: space[4], paddingHorizontal: space[5], paddingTop: 36, paddingBottom: space[4] },
   notice: { flex: 1, justifyContent: 'center', alignSelf: 'stretch', gap: space[4] },
-  indicator: { width: 220, height: 220, alignItems: 'center', justifyContent: 'center', marginTop: space[2] },
-  ringOuter: { position: 'absolute', width: 220, height: 220, borderRadius: 110, backgroundColor: color.meTint, opacity: 0.5 },
-  ringInner: { position: 'absolute', width: 160, height: 160, borderRadius: 80, backgroundColor: color.meTint },
-  status: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space[2],
-    paddingHorizontal: space[3],
-    paddingVertical: 6,
-    borderRadius: radius.pill,
-    backgroundColor: color.surface,
-    borderWidth: 1,
-    borderColor: color.line,
-  },
+  waves: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 14 },
+  wave: { flexDirection: 'row', alignItems: 'center', gap: 4, height: 60 },
+  bar: { width: 5, borderRadius: 3 },
+  status: { alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: space[2], height: 32, paddingHorizontal: space[3], borderRadius: radius.pill, backgroundColor: color.surface, marginTop: -space[1] },
   statusDot: { width: 8, height: 8, borderRadius: 4 },
-  transcript: { fontFamily: font.display, fontSize: 28, lineHeight: 36, color: color.ink, textAlign: 'center' },
-  amount: { color: color.partnerText, fontFamily: font.display },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space[2] },
-  chip: { paddingHorizontal: space[3], paddingVertical: 6, borderRadius: radius.tile, backgroundColor: color.neutralTint },
-  note: { color: color.textSecondary, fontFamily: font.body, textAlign: 'center', lineHeight: 18 },
-  footer: { alignItems: 'center', gap: space[2], paddingBottom: space[5], paddingTop: space[2] },
-  stop: { width: 80, height: 80, borderRadius: 40, backgroundColor: color.ink, alignItems: 'center', justifyContent: 'center' },
-  stopSquare: { width: 26, height: 26, borderRadius: 6, backgroundColor: color.onPrimary },
+  transcript: { fontFamily: font.display, fontSize: 30, lineHeight: 36, letterSpacing: -0.8, color: color.ink, marginTop: space[1] },
+  card: { borderRadius: 22, paddingHorizontal: space[4], paddingVertical: space[1], backgroundColor: color.surface },
+  cardRow: { minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space[3] },
+  cardLine: { borderBottomWidth: 1, borderBottomColor: color.line },
+  cardValue: { flexShrink: 1, flexDirection: 'row', alignItems: 'center', gap: 6 },
+  note: { color: color.textSecondary, fontFamily: font.body, lineHeight: 18 },
+  footer: { alignItems: 'center', gap: space[2], paddingBottom: space[4], paddingTop: space[2] },
+  stop: { width: 72, height: 72, borderRadius: 36, backgroundColor: color.ink, alignItems: 'center', justifyContent: 'center' },
+  stopSquare: { width: 22, height: 22, borderRadius: 4, backgroundColor: color.onPrimary },
 }));

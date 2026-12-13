@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatMoney, formatMoneyCompact, parseMoneyInput, parseSpokenAmount, toDecimalText, toInputText, formatAmountInput } from '../money';
+import { formatMoney, formatMoneyCompact, parseMoneyInput, parseSpokenAmount, toDecimalText, toInputText, formatAmountInput, pressAmountKey } from '../money';
 
 describe('formatMoney', () => {
   it('formats COP without decimals and with dot grouping', () => {
@@ -169,5 +169,35 @@ describe('toDecimalText', () => {
   it('keeps the sign', () => {
     expect(toDecimalText(-1_050, 'EUR', ',')).toBe('-10,50');
     expect(toDecimalText(-184_000, 'COP')).toBe('-184000');
+  });
+});
+
+describe('pressAmountKey', () => {
+  const type = (keys: Parameters<typeof pressAmountKey>[1][], currency: Parameters<typeof pressAmountKey>[2], from = '') =>
+    keys.reduce((text, k) => pressAmountKey(text, k, currency), from);
+
+  it('groups COP as it is typed, with 000 as a shortcut and no decimal mark', () => {
+    expect(type(['1', '2', '000'], 'COP')).toBe('12.000');
+    expect(type(['1', '2', '5', 'dec', '0', '0'], 'COP')).toBe('12.500');
+    expect(type(['000'], 'COP')).toBe('');
+    expect(type(['0', '000'], 'COP')).toBe('0');
+    expect(type(['del'], 'COP', '12.500')).toBe('1.250');
+    expect(parseMoneyInput(type(['4', '5', '000'], 'COP'), 'COP')).toBe(45_000);
+  });
+
+  it('takes one decimal mark and two decimals in EUR and USD', () => {
+    expect(type(['1', '2', 'dec', '5', '0', '9'], 'EUR')).toBe('12,50');
+    expect(type(['dec', '5'], 'EUR')).toBe('0,5');
+    expect(type(['1', 'dec', 'dec', '2'], 'USD')).toBe('1.2');
+    expect(type(['1', '2', '3', '4', 'dec', '5'], 'USD')).toBe('1,234.5');
+    expect(type(['del', 'del'], 'EUR', '12,50')).toBe('12,');
+    expect(type(['del'], 'EUR', '1.234')).toBe('123');
+    expect(parseMoneyInput(type(['1', '2', 'dec', '5'], 'EUR'), 'EUR')).toBe(1250);
+  });
+
+  it('stops at the most digits a currency allows', () => {
+    expect(type(['9', '9', '9', '9', '9', '9', '9', '9', '9', '1'], 'COP')).toBe('999.999.999');
+    expect(type(['1', '2', '3', '4', '5', '6', '7', '8'], 'EUR')).toBe('1.234.567');
+    expect(type(['0', '0', '5'], 'EUR')).toBe('5');
   });
 });

@@ -21,10 +21,12 @@ interface SheetProps {
   closeButton?: boolean;
   /** Let long content scroll inside the sheet (up to 80 % of the screen). */
   scroll?: boolean;
+  /** The page colour instead of white, for sheets of white option cards (V3-Nuevo's «¿Cómo se divide?»). */
+  onBackground?: boolean;
   children: ReactNode;
 }
 
-export function BottomSheet({ visible, onClose, title, label, closeButton = !!title, scroll, children }: SheetProps) {
+export function BottomSheet({ visible, onClose, title, label, closeButton = !!title, scroll, onBackground, children }: SheetProps) {
   const { m } = useI18n();
   const { color, type } = useTheme();
   const styles = useStyles();
@@ -49,7 +51,7 @@ export function BottomSheet({ visible, onClose, title, label, closeButton = !!ti
       <View style={styles.root}>
         <Pressable style={styles.scrim} accessibilityRole="button" accessibilityLabel={m.ui.close} onPress={onClose} />
         <Animated.View
-          style={[styles.sheet, { paddingBottom: Math.max(insets.bottom, space[5]) + space[3] }, scroll && styles.scrollable, riseStyle]}
+          style={[styles.sheet, { paddingBottom: Math.max(insets.bottom, space[5]) + space[3] }, scroll && styles.scrollable, onBackground && styles.onBackground, riseStyle]}
           accessibilityViewIsModal
           role="dialog"
           aria-label={title ?? label}
@@ -65,7 +67,7 @@ export function BottomSheet({ visible, onClose, title, label, closeButton = !!ti
                 <View style={{ flex: 1 }} />
               )}
               {closeButton && (
-                <PressScale accessibilityRole="button" accessibilityLabel={m.ui.close} onPress={onClose} style={styles.close}>
+                <PressScale accessibilityRole="button" accessibilityLabel={m.ui.close} onPress={onClose} style={[styles.close, onBackground && { backgroundColor: color.surface }]}>
                   <Icon name="close" size={18} color={color.ink} />
                 </PressScale>
               )}
@@ -95,6 +97,7 @@ const useStyles = makeStyles(({ color }) => StyleSheet.create({
     elevation: 16,
   },
   scrollable: { maxHeight: '80%' },
+  onBackground: { backgroundColor: color.background },
   grabber: { alignSelf: 'center', width: 36, height: 5, borderRadius: 3, backgroundColor: color.fieldBorder },
   header: { flexDirection: 'row', alignItems: 'center', gap: space[2], minHeight: touch },
   close: { width: touch, height: touch, borderRadius: touch / 2, backgroundColor: color.surface2, alignItems: 'center', justifyContent: 'center' },
