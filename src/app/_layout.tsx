@@ -122,6 +122,7 @@ function App() {
             <Stack.Screen name="profile" />
             <Stack.Screen name="budgets" />
             <Stack.Screen name="export" />
+            <Stack.Screen name="legal" />
             <Stack.Screen name="paywall" options={{ presentation: 'modal' }} />
           </Stack.Protected>
           <Stack.Protected guard={!hasHousehold}>

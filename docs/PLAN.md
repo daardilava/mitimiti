@@ -656,7 +656,16 @@ coral) wait for one store release.
     · Otro (Otro puts the caret in the amount); Pagado says «¡Están a mano!» and «Nadie le debe a nadie» with the
     half-teal, half-coral bar when they end even; «Deshacer pago» is ink, as in V3-Pagado. «Entre ustedes» and «Ver
     el recibo escaneado» on Detalle come with reactions and notes; the shield on Saldar and Pagado with the streak.
-  - [ ] Ajustes + Perfil + Premium + Borrar cuenta + Información legal (new page) + folding legal sections.
+  - [x] Ajustes + Perfil + Premium + Borrar cuenta + Información legal: Ajustes grouped as Pareja · Gastos · App ·
+    Recordatorios · Cuenta, your avatar as a strip on the top card, Free with the three Premium features (Premium on
+    the dark card with «Activo»), 50 / 50 · 60 / 40 · 70 / 30 · Otra with − and + and the teal/coral bar, Exportar
+    movimientos and the locked currency, Cerrar sesión as a sheet, the version line. Perfil: the big avatar with the
+    edit mark, four to a row, «Así te ve …». Premium: close and Restaurar compras in the hero, «Una suscripción para
+    los dos», «Elige tu plan», the trial chip on teal tint, «Ya tienen Premium» on ink with confetti. Borrar cuenta:
+    the export link, the store notice on gold with its button, «Mejor no, volver». Información legal is a new page
+    (Privacidad, Términos, Escribirnos, Borrar, Responsable). Kept: the Ajustes tab (D8); the yearly price never as a
+    monthly one (store rules); Categorías and Gastos fijos rows come with those features; the legal texts don't fold
+    yet; the six code boxes come with onboarding.
   - [ ] Onboarding: Bienvenida 1·2·3, Crear cuenta / Iniciar sesión switch, Miti notes, two-part progress, Invitar
     with WhatsApp first, Unirse with six boxes.
 - [ ] New features, each with migration + RLS + SQL tests: Gastos fijos, reactions and notes, Avisos, couple streak
