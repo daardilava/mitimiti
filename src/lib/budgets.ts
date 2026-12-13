@@ -103,3 +103,31 @@ export function daysLeftLabel(days: number, m: Messages = es): string {
 export function stepLimit(limitMinor: number, direction: 1 | -1, currency: Currency): number {
   return Math.max(0, limitMinor + direction * BUDGET_STEP[currency]);
 }
+
+/**
+ * Resumen's alert card: the category with a limit that is furthest along, once it reaches the warning (80 %) or goes
+ * over. Null while every limit is comfortably under.
+ */
+export function budgetAlert(b: MonthBudget): { category: CategoryId; spentMinor: number; limitMinor: number; pct: number; over: boolean } | null {
+  let worst: MonthBudget['categories'][number] | null = null;
+  for (const c of b.categories) {
+    if (c.limitMinor <= 0 || c.status.ratio < WARNING_AT) continue;
+    if (!worst || c.status.ratio > worst.status.ratio) worst = c;
+  }
+  if (!worst) return null;
+  return {
+    category: worst.category,
+    spentMinor: worst.spentMinor,
+    limitMinor: worst.limitMinor,
+    pct: Math.round(worst.status.ratio * 100),
+    over: worst.spentMinor > worst.limitMinor,
+  };
+}
+
+/** Miti in the month's gauge (V3-Presupuestos): happy under half, content up to the warning, watchful from 80 %. */
+export function budgetMood(spentMinor: number, limitMinor: number): 'feliz' | 'contento' | 'atento' {
+  if (limitMinor <= 0) return 'contento';
+  const ratio = spentMinor / limitMinor;
+  if (ratio >= WARNING_AT) return 'atento';
+  return ratio < 0.5 ? 'feliz' : 'contento';
+}

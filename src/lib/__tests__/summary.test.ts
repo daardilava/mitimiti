@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { monthSummary, percent, sharedCountLabel } from '../summary';
+import { chartRange, defaultDay, monthSummary, percent, sharedCountLabel } from '../summary';
 import { ME, sampleExpenses, sampleSettlements } from '../sample';
 import { netBalance } from '../splits';
 
@@ -50,5 +50,24 @@ describe('Resumen for the sample month (UI design, screen 11)', () => {
     expect(percent(1, 1_000)).toBe(1);
     expect(percent(0, 1_000)).toBe(0);
     expect(percent(5, 0)).toBe(0);
+  });
+});
+
+describe('Resumen chart window', () => {
+  it('shows the whole month, or the Monday–Sunday week of the picked day', () => {
+    expect(chartRange('month', '2026-02', '2026-02-10')).toEqual({ start: '2026-02-01', end: '2026-02-28' });
+    expect(chartRange('month', '2026-12', '2026-12-31')).toEqual({ start: '2026-12-01', end: '2026-12-31' });
+    // Thursday 26 Nov 2026 → Monday 23 to Sunday 29.
+    expect(chartRange('week', '2026-11', '2026-11-26')).toEqual({ start: '2026-11-23', end: '2026-11-29' });
+    // A week may cross into the next month.
+    expect(chartRange('week', '2026-09', '2026-09-30')).toEqual({ start: '2026-09-28', end: '2026-10-04' });
+  });
+
+  it('opens on today in the current month, on the last day otherwise', () => {
+    const today = new Date(2026, 11, 13);
+    expect(defaultDay('2026-12', today)).toBe('2026-12-13');
+    expect(defaultDay('2026-10', today)).toBe('2026-10-31');
+    // Another month opens on its last day with spending.
+    expect(defaultDay('2026-10', today, ['2026-10-13', '2026-10-04', '2026-11-02'])).toBe('2026-10-13');
   });
 });
