@@ -9,6 +9,9 @@ import { usePlan, usePurchasePlan, useRestorePurchases } from '@/api/plan';
 import { getOfferings, purchasesMode } from '@/api/purchases';
 import type { PlanPackage } from '@/lib/offerings';
 import { benefitOrder, defaultPackage, savingsPercent, sortPlans, trialEnd, type Benefit } from '@/lib/paywall';
+import { Avatar } from '@/ui/Avatar';
+import { Confetti } from '@/ui/Confetti';
+import { Crown } from '@/ui/Crown';
 import { Callout } from '@/ui/Form';
 import { Icon, type IconName } from '@/ui/Icon';
 import { Miti } from '@/ui/Miti';
@@ -110,7 +113,7 @@ export default function Paywall() {
     <SafeAreaView style={styles.safe} edges={['bottom']}>
       <StatusBar style="light" />
       <ScrollView contentContainerStyle={{ paddingBottom: space[5] }}>
-        <Hero onClose={close} />
+        <Hero onClose={close} onRestore={purchasesMode === 'unavailable' ? undefined : restorePurchases} restoring={busy || phase === 'activating'} />
         <View style={styles.body}>
           <Benefits order={order} />
 
@@ -136,7 +139,10 @@ export default function Paywall() {
           ) : (
             phase !== 'pending' &&
             selected && (
-              <View style={{ gap: space[3], paddingTop: space[2] }} accessibilityRole="radiogroup" accessibilityLabel={m.paywall.plans}>
+              <View style={{ gap: space[3] }} accessibilityRole="radiogroup" accessibilityLabel={m.paywall.plans}>
+                <Text style={[styles.plansTitle]} accessibilityRole="header">
+                  {m.paywall.plans}
+                </Text>
                 {plans.map((p) => (
                   <PlanOption key={p.id} plan={p} selected={p.id === selected.id} savings={p.period === 'annual' ? savings : null} onPress={() => setPicked(p.id)} disabled={busy} />
                 ))}
@@ -157,35 +163,52 @@ export default function Paywall() {
             <ShortTerms plan={selected} />
           </>
         ) : null}
-        <FooterLinks onRestore={purchasesMode === 'unavailable' ? undefined : restorePurchases} disabled={busy || phase === 'activating'} />
+        <FooterLinks />
       </View>
     </SafeAreaView>
   );
 }
 
-/** Navy, edge to edge under the status bar: close, Miti, the name and the promise. A few brand dots, decorative. */
-function Hero({ onClose }: { onClose: () => void }) {
+/** Ink, edge to edge under the status bar (V3-Premium): close and Restaurar compras, Miti, the name, the promise and
+ * that one subscription covers both. A few brand dots, decorative. */
+function Hero({ onClose, onRestore, restoring }: { onClose: () => void; onRestore?: () => void; restoring: boolean }) {
   const { m } = useI18n();
   const { color } = useTheme();
   const styles = useStyles();
   const insets = useSafeAreaInsets();
+  const couple = useCouple().data;
   return (
     <View style={[styles.hero, { paddingTop: insets.top + space[2] }]}>
       <View aria-hidden style={[styles.dot, { top: insets.top + 64, left: '12%', backgroundColor: color.wordmarkGreen }]} />
-      <View aria-hidden style={[styles.dot, { top: insets.top + 20, right: '18%', width: 14, height: 5, transform: [{ rotate: '-20deg' }], backgroundColor: color.wordmarkCoral }]} />
+      <View aria-hidden style={[styles.dot, { top: insets.top + 14, left: '38%', width: 14, height: 5, transform: [{ rotate: '-20deg' }], backgroundColor: color.wordmarkCoral }]} />
       <View aria-hidden style={[styles.dot, { top: insets.top + 96, right: '10%', width: 10, height: 10, backgroundColor: color.wordmarkCoral }]} />
-      <View aria-hidden style={[styles.dot, { top: insets.top + 150, left: '22%', width: 5, height: 12, transform: [{ rotate: '30deg' }], backgroundColor: color.wordmarkGreen }]} />
-      <Pressable accessibilityRole="button" accessibilityLabel={m.ui.close} onPress={onClose} style={styles.close} hitSlop={8}>
-        <View style={styles.closeBg} />
-        <Icon name="close" size={20} color={color.onHero} />
-      </Pressable>
-      <View style={styles.mitiRing}>
-        <Miti size={112} />
+      <View aria-hidden style={[styles.dot, { top: insets.top + 110, left: '8%', width: 5, height: 12, transform: [{ rotate: '30deg' }], backgroundColor: color.gold }]} />
+      <View style={styles.heroTop}>
+        <Pressable accessibilityRole="button" accessibilityLabel={m.ui.close} onPress={onClose} style={styles.close}>
+          <Icon name="close" size={20} color={color.onHero} />
+        </Pressable>
+        {onRestore && (
+          <Pressable accessibilityRole="button" onPress={onRestore} disabled={restoring} style={[styles.heroRestore, restoring && { opacity: 0.4 }]}>
+            <Text style={styles.heroRestoreText}>{m.paywall.restore}</Text>
+          </Pressable>
+        )}
       </View>
+      <Miti size={96} />
       <Text style={styles.heroTitle} accessibilityRole="header">
         {m.paywall.heroTitle}
       </Text>
       <Text style={styles.heroLead}>{m.paywall.heroLead}</Text>
+      <View style={styles.forBothPill}>
+        {couple && (
+          <View style={{ flexDirection: 'row' }} aria-hidden>
+            <Avatar name={couple.me.name} isMe avatar={couple.me.avatar} size={28} />
+            <View style={styles.overlap}>
+              <Avatar name={couple.partner.name} isMe={false} avatar={couple.partner.avatar} size={28} />
+            </View>
+          </View>
+        )}
+        <Text style={styles.forBothText}>{m.paywall.forBoth}</Text>
+      </View>
     </View>
   );
 }
@@ -198,7 +221,7 @@ function Benefits({ order, included }: { order: Benefit[]; included?: boolean })
   const gold = { fg: color.goldText, bg: color.goldTint };
   const tile: Record<Benefit, { fg: string; bg: string }> = { scan: gold, dictate: gold, export: gold };
   return (
-    <View style={{ gap: space[4] }}>
+    <View>
       {order.map((b) => (
         <View key={b} style={styles.benefit}>
           <View style={[styles.benefitIcon, { backgroundColor: tile[b].bg }]}>
@@ -209,7 +232,7 @@ function Benefits({ order, included }: { order: Benefit[]; included?: boolean })
               <Text style={[type.row, { fontFamily: font.bodyBold }]}>{m.paywall.benefits[b].title}</Text>
               {included ? <Badge>{m.paywall.included}</Badge> : null}
             </View>
-            <Text style={[type.label, { color: color.textSecondary, fontFamily: font.body, fontSize: 14, lineHeight: 20 }]}>{m.paywall.benefits[b].detail}</Text>
+            <Text style={[type.label, { color: color.textSecondary, fontFamily: font.body, fontSize: 13, lineHeight: 18 }]}>{m.paywall.benefits[b].detail}</Text>
           </View>
         </View>
       ))}
@@ -236,12 +259,12 @@ function PlanOption({ plan, selected, savings, onPress, disabled }: { plan: Plan
           <Text style={styles.saveText}>{m.paywall.save(savings)}</Text>
         </View>
       ) : null}
-      <View style={[styles.ring, { borderColor: selected ? color.ink : color.iconOff }]}>{selected && <View style={styles.ringDot} />}</View>
+      <View style={[styles.ring, selected ? styles.ringOn : { borderColor: color.disabled }]} />
       <View style={{ flex: 1, gap: space[1] }}>
         <Text style={[type.row, { fontFamily: font.bodyBold, fontSize: 17 }]}>{annual ? m.paywall.annual : m.paywall.monthly}</Text>
         {plan.trialDays ? (
           <View style={{ flexDirection: 'row' }}>
-            <Badge>{m.paywall.trialDays(plan.trialDays)}</Badge>
+            <Badge tone="trial">{m.paywall.trialDays(plan.trialDays)}</Badge>
           </View>
         ) : null}
       </View>
@@ -283,14 +306,13 @@ function Terms({ plan }: { plan: PlanPackage }) {
   );
 }
 
-/** Restaurar compra · Términos · Privacidad, on one line. */
-function FooterLinks({ onRestore, disabled }: { onRestore?: () => void; disabled: boolean }) {
+/** Términos · Privacidad, on one line under the button (Restaurar compras sits in the hero). */
+function FooterLinks() {
   const { m } = useI18n();
   const styles = useStyles();
   const links = [
-    ...(onRestore ? [{ label: m.paywall.restore, onPress: onRestore, disabled }] : []),
-    { label: m.paywall.terms, onPress: () => router.push('/terms'), disabled: false },
-    { label: m.paywall.privacy, onPress: () => router.push('/privacy'), disabled: false },
+    { label: m.paywall.terms, onPress: () => router.push('/terms') },
+    { label: m.paywall.privacy, onPress: () => router.push('/privacy') },
   ];
   return (
     <View style={styles.links}>
@@ -301,7 +323,7 @@ function FooterLinks({ onRestore, disabled }: { onRestore?: () => void; disabled
               ·
             </Text>
           )}
-          <Pressable accessibilityRole="link" onPress={l.onPress} disabled={l.disabled} style={[styles.link, l.disabled && { opacity: 0.4 }]}>
+          <Pressable accessibilityRole="link" onPress={l.onPress} style={styles.link}>
             <Text style={styles.linkText}>{l.label}</Text>
           </Pressable>
         </View>
@@ -325,21 +347,43 @@ function Activating() {
   );
 }
 
+/** «Ya tienen Premium» (V3-Premium): ink, edge to edge, confetti once, and what opened for both. */
 function Done({ benefits, onClose }: { benefits: Benefit[]; onClose: () => void }) {
   const { m } = useI18n();
+  const { color, type } = useTheme();
+  const styles = useStyles();
   return (
-    <Screen title={m.paywall.doneTitle} lead={m.paywall.doneLead} back="close" footer={<NavButton label={m.paywall.continue} onPress={onClose} />}>
-      <Benefits order={benefits} included />
-    </Screen>
+    <SafeAreaView style={[styles.safe, { backgroundColor: color.hero }]} edges={['top', 'bottom']}>
+      <StatusBar style="light" />
+      <Confetti />
+      <View style={styles.doneBody}>
+        <Miti size={112} face="feliz" animated />
+        <Text style={[styles.heroTitle, { marginTop: space[3] }]} accessibilityRole="header">
+          {m.paywall.doneTitle}
+        </Text>
+        <Text style={[type.body, { color: color.onInk, fontSize: 15, textAlign: 'center' }]}>{m.paywall.doneLead}</Text>
+        <View style={{ gap: space[2], alignSelf: 'stretch', marginTop: space[3] }}>
+          {benefits.map((b) => (
+            <View key={b} style={styles.doneRow}>
+              <Crown size={22} />
+              <Text style={[type.row, { fontFamily: font.bodySemi, fontSize: 15, color: color.onHero }]}>{m.paywall.benefits[b].title}</Text>
+            </View>
+          ))}
+        </View>
+      </View>
+      <View style={{ paddingHorizontal: space[5], paddingBottom: space[3] }}>
+        <NavButton label={m.paywall.continue} kind="inverse" onPress={onClose} />
+      </View>
+    </SafeAreaView>
   );
 }
 
-function Badge({ children }: { children: string }) {
-  const { type } = useTheme();
+function Badge({ children, tone }: { children: string; tone?: 'trial' }) {
+  const { color, type } = useTheme();
   const styles = useStyles();
   return (
-    <View style={styles.badge}>
-      <Text style={[type.effect, { fontSize: 12 }]}>{children}</Text>
+    <View style={[styles.badge, tone === 'trial' && { backgroundColor: color.meTint }]}>
+      <Text style={[type.effect, { fontSize: 12, fontFamily: font.bodyBold }, tone === 'trial' && { color: color.meTintText }]}>{children}</Text>
     </View>
   );
 }
@@ -355,23 +399,30 @@ function ErrorLine({ children, tone = 'negative' }: { children: string; tone?: '
 
 const useStyles = makeStyles(({ color, type }) => StyleSheet.create({
   safe: { flex: 1, backgroundColor: color.background },
-  hero: { backgroundColor: color.hero, alignItems: 'center', paddingHorizontal: space[5], paddingBottom: space[6], gap: space[2], overflow: 'hidden', borderBottomLeftRadius: 32, borderBottomRightRadius: 32 },
+  hero: { backgroundColor: color.hero, alignItems: 'center', paddingHorizontal: space[5], paddingBottom: 18, gap: space[1], overflow: 'hidden', borderBottomLeftRadius: 32, borderBottomRightRadius: 32 },
   dot: { position: 'absolute', width: 7, height: 7, borderRadius: 4, opacity: 0.8 },
-  close: { alignSelf: 'flex-start', width: touch, height: touch, borderRadius: touch / 2, alignItems: 'center', justifyContent: 'center' },
-  closeBg: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderRadius: touch / 2, backgroundColor: color.onHero, opacity: 0.14 },
-  mitiRing: { padding: space[2], borderRadius: 999, borderWidth: 6, borderColor: color.heroLine, marginTop: -space[4] },
-  heroTitle: { fontFamily: font.display, fontSize: 30, lineHeight: 36, color: color.onHero, textAlign: 'center', marginTop: space[2] },
+  heroTop: { alignSelf: 'stretch', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  close: { width: touch, height: touch, borderRadius: touch / 2, backgroundColor: color.heroRaised, alignItems: 'center', justifyContent: 'center' },
+  heroRestore: { minHeight: touch, justifyContent: 'center' },
+  heroRestoreText: { fontFamily: font.bodySemi, fontSize: 14, color: color.onInk, textDecorationLine: 'underline' },
+  heroTitle: { fontFamily: font.display, fontSize: 30, lineHeight: 36, color: color.onHero, textAlign: 'center' },
+  forBothPill: { flexDirection: 'row', alignItems: 'center', gap: space[2], backgroundColor: color.heroRaised, borderRadius: 22, paddingVertical: 6, paddingLeft: 6, paddingRight: 14, marginTop: space[1] },
+  overlap: { marginLeft: -10, marginVertical: -2, borderRadius: 16, borderWidth: 2, borderColor: color.heroRaised },
+  forBothText: { fontFamily: font.bodySemi, fontSize: 13, color: color.onHero },
+  plansTitle: { fontFamily: font.bodySemi, fontSize: 13, color: color.textStrong2 },
+  doneBody: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 28, gap: space[2] },
+  doneRow: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: color.heroRaised, borderRadius: 16, paddingVertical: space[3], paddingHorizontal: 14 },
   heroLead: { ...type.body, color: color.onInk, textAlign: 'center', maxWidth: 300 },
-  body: { paddingHorizontal: space[5], paddingTop: space[5], gap: space[4] },
-  benefit: { flexDirection: 'row', gap: space[3], alignItems: 'center' },
+  body: { paddingHorizontal: space[5], paddingTop: 14, gap: space[3] },
+  benefit: { flexDirection: 'row', gap: space[3], alignItems: 'center', minHeight: 50 },
   benefitIcon: { width: 40, height: 40, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   plan: {
-    minHeight: touch + 28,
+    minHeight: 72,
     flexDirection: 'row',
     alignItems: 'center',
     gap: space[3],
     padding: space[4],
-    borderRadius: radius.option,
+    borderRadius: radius.card,
     // v3: borderless; the chosen plan gets the 2 px ink ring (the border is always there, so nothing shifts).
     borderWidth: 2,
     borderColor: 'transparent',
@@ -380,8 +431,9 @@ const useStyles = makeStyles(({ color, type }) => StyleSheet.create({
   planOn: { borderColor: color.ink },
   saveBadge: { position: 'absolute', top: -12, right: space[4], paddingHorizontal: space[3], paddingVertical: 3, borderRadius: 999, backgroundColor: color.brandCoral },
   saveText: { fontFamily: font.bodyBold, fontSize: 12, color: color.onBrandCoral },
-  ring: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
-  ringDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: color.ink },
+  ring: { width: 22, height: 22, borderRadius: 11, borderWidth: 2 },
+  // Chosen: a thick ink ring, as in V3-Premium.
+  ringOn: { borderWidth: 7, borderColor: color.ink },
   price: { fontFamily: font.display, fontSize: 22, color: color.ink },
   badge: { paddingHorizontal: space[2], paddingVertical: 2, borderRadius: radius.tile, backgroundColor: color.neutralTint },
   activating: { flexDirection: 'row', gap: space[3], alignItems: 'center', padding: space[4], borderRadius: radius.option, backgroundColor: color.surface },

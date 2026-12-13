@@ -201,12 +201,25 @@ export const es = {
     ...termsEs,
   },
 
+  legalInfo: {
+    title: 'Información legal',
+    lead: 'Aquí está todo lo que aceptas al usar MitiMiti, en lenguaje claro. El texto en español es el que vale.',
+    writeUs: 'Escribirnos',
+    deleteTitle: 'Borrar mi cuenta y mis datos',
+    deleteDetail: 'Se hace desde la app, sin escribirnos',
+    controller: 'Responsable',
+    country: 'Alemania',
+    footer: (version: string) => `MitiMiti ${version} · Android e iOS`,
+  },
+
   privacy: {
     title: 'Política de privacidad',
     ...privacyEs,
   },
 
   deleteAccount: {
+    notNow: 'Mejor no, volver',
+    exportLink: 'Exportar a CSV o PDF',
     subscriptionPayer: 'Borrar tu cuenta no cancela tu suscripción a Premium: el cobro sigue a través de la tienda (App Store o Google Play). Cancélala antes desde la tienda.',
     subscriptionPartner: (name: string) => `El Premium que paga ${name} no se cancela: si ${name} empieza un espacio nuevo, lo conserva.`,
     manageFirst: 'Administrar suscripción',
@@ -709,11 +722,36 @@ Vale hasta el ${until}.` : ''),
     cancel: 'Cancelar',
     signOut: 'Cerrar sesión',
     saved: 'Guardado ✓',
+    seenBy: (name: string) => `Así te ve ${name}`,
+    /** "Diego pagó Lidl · 23,50 €" */
+    seenRow: (name: string, what: string, amount: string) => `${name} pagó ${what} · ${amount}`,
+    nameMax: (n: number) => `Hasta ${n} caracteres.`,
+    sectionCouple: 'Pareja',
+    sectionExpenses: 'Gastos',
+    sectionApp: 'App',
+    /** After your name on Ajustes' top card. */
+    youMark: '(tú)',
+    avatarStrip: (partner: string) => `Tu avatar · ${partner} lo ve junto a tu nombre`,
+    notJoinedYet: 'Aún no se une',
+    yourShareShort: 'Tu parte',
+    /** "Menos para ti" / "Más para ti" on the share stepper. */
+    you2: 'ti',
+    exportRow: 'Exportar movimientos',
+    exportFormats: 'CSV · PDF',
+    signedInAsLead: 'Sesión iniciada como',
+    signOutTitle: '¿Cerrar sesión?',
+    planActive: 'Activo',
+    planIssue: 'Pago pendiente',
+    payerYouBoth: 'Lo pagas tú y lo usan ambos.',
+    payerPartnerBoth: (name: string) => `Lo paga ${name} y lo usan ambos.`,
+    comingA11y: (title: string) => `${title}, pronto`,
+    versionLine: (version: string) => `MitiMiti ${version} · hecho con cariño`,
   },
 
   avatars: { fox: 'Zorro', cat: 'Gato', bear: 'Oso', panda: 'Panda', owl: 'Búho', frog: 'Rana', bunny: 'Conejo', penguin: 'Pingüino', pig: 'Cerdito', tiger: 'Tigre', dog: 'Perro', mouse: 'Ratón' },
 
   paywall: {
+    forBoth: 'Una suscripción para los dos',
     title: 'Premium para los dos',
     lead: 'Una sola suscripción cubre a los dos: lo que activa uno, lo tienen ambos.',
     heroTitle: 'MitiMiti Premium',

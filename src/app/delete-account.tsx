@@ -1,18 +1,20 @@
 import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { confirmDeletionCode, deleteMyAccount, NoEmailFactorError, sendDeletionCode } from '@/api/account';
 import { useCouple } from '@/api/expenses';
 import { usePlan } from '@/api/plan';
 import { manageSubscriptions } from '@/api/purchases';
 import { deletionErrorMessage } from '@/lib/deleteAccount';
-import { deletionNotice } from '@/lib/plans';
+import { canUseFeature, deletionNotice } from '@/lib/plans';
 import { DEV_BYPASS_AUTH, useSessionStore } from '@/lib/session';
 import { CodeStep } from '@/ui/Auth';
+import { Crown } from '@/ui/Crown';
 import { Callout, Checkbox } from '@/ui/Form';
 import { Icon } from '@/ui/Icon';
+import { openPaywall } from '@/ui/Premium';
 import { NavButton, Screen } from '@/ui/Screen';
-import { radius, space } from '@/ui/tokens';
+import { font, radius, space, touch } from '@/ui/tokens';
 import { makeStyles, useTheme } from '@/ui/theme';
 import { useI18n } from '@/i18n';
 
@@ -83,7 +85,14 @@ export default function DeleteAccount() {
       title={m.deleteAccount.title}
       lead={m.deleteAccount.lead}
       back="back"
-      footer={<NavButton label={m.deleteAccount.delete} kind="danger" onPress={start} disabled={!understood} loading={busy} />}
+      footer={
+        <View style={{ gap: space[1] }}>
+          <NavButton label={m.deleteAccount.delete} kind="danger" onPress={start} disabled={!understood} loading={busy} />
+          <Pressable accessibilityRole="button" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} style={styles.cancel}>
+            <Text style={[type.row, { fontFamily: font.bodySemi, fontSize: 15, textDecorationLine: 'underline' }]}>{m.deleteAccount.notNow}</Text>
+          </Pressable>
+        </View>
+      }
     >
       <View style={styles.card}>
         {items.map((item) => (
@@ -95,16 +104,34 @@ export default function DeleteAccount() {
           </View>
         ))}
       </View>
-      <Text style={[type.body, { color: color.textSecondary, fontSize: 15 }]}>{m.deleteAccount.keepNote}</Text>
+      <Text style={[type.body, { color: color.textSecondary, fontSize: 14, lineHeight: 20, marginHorizontal: 2 }]}>
+        {m.deleteAccount.keepNote}
+        {hasCouple && (
+          <>
+            {' '}
+            <Text
+              accessibilityRole="link"
+              onPress={() => (canUseFeature(plan.gate, 'export') ? router.push('/export') : openPaywall('export'))}
+              style={{ fontFamily: font.bodyBold, color: color.ink, textDecorationLine: 'underline' }}
+            >
+              {m.deleteAccount.exportLink}
+            </Text>
+          </>
+        )}
+      </Text>
 
       {/* The store subscription isn't part of the account: Apple asks apps to say billing continues through the store
           and to ask to cancel first; Google, that a step needed before deleting is clearly explained. */}
       {hasCouple && deletionNotice(plan.info) === 'payer' && (
-        <View style={{ gap: space[3] }}>
-          <Callout icon="bell" tone="neutral">
-            {m.deleteAccount.subscriptionPayer}
-          </Callout>
-          <NavButton label={m.deleteAccount.manageFirst} kind="secondary" onPress={() => void manageSubscriptions()} />
+        // V3-BorrarCuenta: on the gold tint, with the crown, and the way to the store right inside it.
+        <View style={styles.gold} accessibilityRole="text">
+          <View style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+            <Crown size={22} />
+            <Text style={[type.body, { flex: 1, fontSize: 14, lineHeight: 20, color: color.goldText }]}>{m.deleteAccount.subscriptionPayer}</Text>
+          </View>
+          <Pressable accessibilityRole="button" onPress={() => void manageSubscriptions()} style={styles.goldButton}>
+            <Text style={[type.row, { fontFamily: font.bodyBold, fontSize: 14 }]}>{m.deleteAccount.manageFirst}</Text>
+          </Pressable>
         </View>
       )}
       {hasCouple && partner && deletionNotice(plan.info) === 'partner' && (
@@ -139,4 +166,7 @@ const useStyles = makeStyles(({ color }) => StyleSheet.create({
   itemIcon: { width: 32, height: 32, borderRadius: 16, backgroundColor: color.negativeTint, alignItems: 'center', justifyContent: 'center' },
   // The confirmation on its own white card, as in V3-BorrarCuenta.
   confirm: { backgroundColor: color.surface, borderRadius: 18, paddingHorizontal: space[4], paddingVertical: space[2] },
+  gold: { backgroundColor: color.goldTint, borderRadius: 18, paddingVertical: 14, paddingHorizontal: space[4], gap: 10 },
+  goldButton: { minHeight: touch, borderRadius: touch / 2, backgroundColor: color.surface, alignItems: 'center', justifyContent: 'center' },
+  cancel: { minHeight: touch, alignItems: 'center', justifyContent: 'center' },
 }));
