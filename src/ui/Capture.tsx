@@ -5,14 +5,14 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Couple } from '@/api/expenses';
 import type { SplitMode } from '@/lib/splits';
 import { BottomSheet } from './Sheet';
-import { font, radius, space, touch } from './tokens';
+import { font } from './tokens';
 import { makeStyles, useTheme } from './theme';
 import type { Messages } from '@/i18n';
 
 /** A sheet from the bottom with a title; tapping outside or the × closes it. The shared v3 sheet, scrolling. */
 export function Sheet({ visible, title, onClose, children }: { visible: boolean; title: string; onClose: () => void; children: ReactNode }) {
   return (
-    <BottomSheet visible={visible} title={title} onClose={onClose} scroll>
+    <BottomSheet visible={visible} title={title} onClose={onClose} scroll onBackground>
       {children}
     </BottomSheet>
   );
@@ -31,7 +31,7 @@ export function Choice({ title, detail, selected, disabled, onPress }: { title: 
       onPress={onPress}
       style={[styles.choice, selected && styles.choiceOn, disabled && { opacity: 0.5 }]}
     >
-      <View style={[styles.ring, { borderColor: selected ? color.ink : color.iconOff }]}>{selected && <View style={styles.dot} />}</View>
+      <View style={[styles.ring, selected ? styles.ringOn : { borderColor: color.iconOff }]} />
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={[type.row, { fontFamily: font.bodyBold, fontSize: 15 }]}>{title}</Text>
         {detail ? <Text style={[type.label, { color: color.textSecondary, fontFamily: font.body }]}>{detail}</Text> : null}
@@ -64,19 +64,20 @@ export function splitLabel(m: Messages, couple: Pick<Couple, 'me' | 'partner'>, 
 }
 
 const useStyles = makeStyles(({ color, type }) => StyleSheet.create({
+  // V3-Nuevo's sheet options: white cards; the picked one gets a 2 px ink ring and a filled tick.
   choice: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 14,
-    minHeight: touch + 8,
-    paddingVertical: space[3],
-    paddingHorizontal: space[4],
-    borderWidth: 1,
-    borderColor: color.line,
-    borderRadius: radius.option,
+    gap: 12,
+    minHeight: 64,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    borderWidth: 2,
+    borderColor: color.surface,
+    borderRadius: 20,
     backgroundColor: color.surface,
   },
-  choiceOn: { borderColor: color.ink, borderWidth: 2 },
-  ring: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
-  dot: { width: 10, height: 10, borderRadius: 5, backgroundColor: color.ink },
+  choiceOn: { borderColor: color.ink },
+  ring: { width: 22, height: 22, borderRadius: 11, borderWidth: 2 },
+  ringOn: { borderWidth: 7, borderColor: color.ink },
 }));

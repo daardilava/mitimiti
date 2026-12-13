@@ -111,6 +111,12 @@ const pairs: Pair[] = [
   ['onMeAvatar', 'meAvatar', GRAPHIC, 'check in a done step (Primeros pasos)'],
   ['iconOff', 'surface', GRAPHIC, 'dashed circle of an open step (Primeros pasos)'],
   ['textTertiary', 'surface', TEXT, 'a done step, struck through'],
+  ['onBrandCoral', 'gold', GRAPHIC, 'Escanear: the flash icon while the flash is on'],
+  ['ink', 'surface3', GRAPHIC, 'Escanear: the frame corners over the camera'],
+  ['textTertiary', 'background', TEXT, 'Nuevo gasto: the amount before anything is typed'],
+  ['positiveText', 'background', TEXT, 'Nuevo gasto: «Ana te deberá …» next to the dates'],
+  ['negative', 'background', TEXT, 'Nuevo gasto: «Le deberás …» next to the dates'],
+  ['onInk', 'hero', TEXT, 'Revisar gasto: «Con este gasto, …» on the dark card'],
 ];
 
 for (const scheme of ['light', 'dark'] as Scheme[]) {

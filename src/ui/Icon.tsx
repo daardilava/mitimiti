@@ -16,6 +16,7 @@ const paths: Record<string, React.ReactNode> = {
   ),
   back: <Path d="M15 5l-7 7 7 7" />,
   forward: <Path d="M9 5l7 7-7 7" />,
+  backspace: <Path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7zM12 9l6 6M18 9l-6 6" />,
   calendar: <Path d="M5 5.5h14a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1zM4 10h16M8 3v4M16 3v4" />,
   arrowRight:<Path d="M4 12h15M13.5 6.5L19 12l-5.5 5.5" />,
   bank: <Path d="M3 9.5L12 4l9 5.5M5.5 10.5v7M10 10.5v7M14 10.5v7M18.5 10.5v7M3.5 20h17" />,
