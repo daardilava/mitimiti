@@ -2,7 +2,7 @@
 // total. Shares come from splitShares, the same rule as write_shares() in SQL. Pure, so Vitest covers it.
 import type { CategoryId } from '../ui/tokens';
 import { es, type Messages } from '../i18n/es';
-import { monthOf } from './dates';
+import { addDays, isoDate, monthOf, shiftMonth, weekStart } from './dates';
 import { splitShares, type ExpenseLike } from './splits';
 
 export interface SummaryExpense extends ExpenseLike {
@@ -73,4 +73,27 @@ export function monthSummary(expenses: SummaryExpense[], month: string, me: stri
 /** "9 gastos compartidos" · "1 gasto compartido" */
 export function sharedCountLabel(count: number, m: Messages = es): string {
   return m.summary.sharedCount(count);
+}
+
+/** Resumen's chart: the whole month, or the Monday–Sunday week that holds the picked day. */
+export type ChartPeriod = 'week' | 'month';
+
+/** First and last day ("YYYY-MM-DD") the chart shows. A week may reach into the next or previous month. */
+export function chartRange(period: ChartPeriod, month: string, day: string): { start: string; end: string } {
+  if (period === 'week') {
+    const start = weekStart(day);
+    return { start, end: addDays(start, 6) };
+  }
+  return { start: `${month}-01`, end: addDays(`${shiftMonth(month, 1)}-01`, -1) };
+}
+
+/**
+ * The day Resumen picks when a month opens: today in the current month; in another month the last day with shared
+ * spending (from `spentOn`, the dates of shared expenses), or its last day when there was none.
+ */
+export function defaultDay(month: string, today: Date = new Date(), spentOn: string[] = []): string {
+  const now = isoDate(today);
+  if (monthOf(now) === month) return now;
+  const inMonth = spentOn.filter((d) => monthOf(d) === month).sort();
+  return inMonth[inMonth.length - 1] ?? addDays(`${shiftMonth(month, 1)}-01`, -1);
 }

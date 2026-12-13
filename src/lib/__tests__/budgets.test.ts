@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { budgetStatus, daysLeftInMonth, daysLeftLabel, effectiveLimits, monthBudget, monthBudgetLine, stepLimit, type BudgetRow } from '../budgets';
+import { budgetAlert, budgetMood, budgetStatus, daysLeftInMonth, daysLeftLabel, effectiveLimits, monthBudget, monthBudgetLine, stepLimit, type BudgetRow } from '../budgets';
 import { sampleBudgets, sampleExpenses } from '../sample';
 
 describe('Presupuestos for the sample month (UI design, screens 05 and 12)', () => {
@@ -73,5 +73,35 @@ describe('controls', () => {
     expect(daysLeftLabel(17)).toBe('Quedan 17 días');
     expect(daysLeftLabel(1)).toBe('Queda 1 día');
     expect(daysLeftLabel(0)).toBe('Último día del mes');
+  });
+});
+
+describe('Resumen alert and the gauge mood', () => {
+  const month = (rows: BudgetRow[], spent: [string, number][]) =>
+    monthBudget(
+      spent.map(([category, amountMinor], i) => ({ category: category as BudgetRow['category'], amountMinor, paidBy: 'a', splitMode: 'half' as const, spentOn: `2026-11-0${i + 1}` })),
+      rows,
+      '2026-11',
+      'EUR',
+    );
+  const limit = (category: string, limitMinor: number): BudgetRow => ({ category: category as BudgetRow['category'], month: '2026-11-01', limitMinor });
+
+  it('picks the category furthest along once it reaches 80 %', () => {
+    const b = month([limit('super', 20_000), limit('comida', 8_000), limit('casa', 10_000)], [['super', 18_638], ['comida', 6_200], ['casa', 590]]);
+    expect(budgetAlert(b)).toEqual({ category: 'super', spentMinor: 18_638, limitMinor: 20_000, pct: 93, over: false });
+  });
+
+  it('says when one went over, and stays quiet under 80 % or without limits', () => {
+    expect(budgetAlert(month([limit('super', 10_000)], [['super', 12_000]]))).toMatchObject({ category: 'super', over: true, pct: 120 });
+    expect(budgetAlert(month([limit('super', 10_000)], [['super', 7_900]]))).toBeNull();
+    expect(budgetAlert(month([], [['super', 99_000]]))).toBeNull();
+  });
+
+  it('Miti is happy under half, content to 80 %, watchful after', () => {
+    expect(budgetMood(4_000, 10_000)).toBe('feliz');
+    expect(budgetMood(7_000, 10_000)).toBe('contento');
+    expect(budgetMood(8_000, 10_000)).toBe('atento');
+    expect(budgetMood(12_000, 10_000)).toBe('atento');
+    expect(budgetMood(500, 0)).toBe('contento');
   });
 });

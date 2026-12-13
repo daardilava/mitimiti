@@ -117,6 +117,9 @@ const pairs: Pair[] = [
   ['positiveText', 'background', TEXT, 'Nuevo gasto: «Ana te deberá …» next to the dates'],
   ['negative', 'background', TEXT, 'Nuevo gasto: «Le deberás …» next to the dates'],
   ['onInk', 'hero', TEXT, 'Revisar gasto: «Con este gasto, …» on the dark card'],
+  ['me', 'hero', GRAPHIC, 'Resumen: your part of each day bar'],
+  ['partner', 'hero', GRAPHIC, 'Resumen: your partner\'s part of each day bar'],
+  ['negative', 'surface', GRAPHIC, 'Resumen: the gauge icon of a budget that went over'],
 ];
 
 for (const scheme of ['light', 'dark'] as Scheme[]) {

@@ -1,5 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
+import { useLocalSearchParams } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { balanceKeys, useSettlements } from '@/api/balance';
 import { coupleKey, expenseKeys, useCouple, useExpenses } from '@/api/expenses';
@@ -44,6 +45,16 @@ export default function Activity() {
   const [picking, setPicking] = useState(false);
   // Bumped on every open so the calendar starts on the period shown, not where it was last browsed.
   const [opens, setOpens] = useState(0);
+  // Resumen's day line opens Movimientos on that day (?day=YYYY-MM-DD).
+  const { day } = useLocalSearchParams<{ day?: string }>();
+  const [openedDay, setOpenedDay] = useState<string | undefined>(undefined);
+  if (day !== openedDay) {
+    setOpenedDay(day);
+    if (day && /^\d{4}-\d{2}-\d{2}$/.test(day)) {
+      setAnchor(day);
+      setPeriod('day');
+    }
+  }
 
   const ready = couple.data && expenses.data && settlements.data;
   const me = couple.data?.me;

@@ -646,8 +646,11 @@ coral) wait for one store release.
     with its two waves and the understood card; Revisar gasto with Fecha · Categoría · Pagó · División rows and the
     dark balance card. Elegir categoría is a sheet of the fixed categories for now; its search and «Crear» come with
     custom categories, the repeat button with Gastos fijos.
-  - [ ] Resumen + Presupuestos: Semana / Mes chart with day stepper, budget alert card, «En qué se fue»; gauge with
-    Miti and − / + per category.
+  - [x] Resumen + Presupuestos: Exportar in the header; the hero card with Semana / Mes, who paid, a bar per day and
+    the ‹ day › line (→ Movimientos on that day); the alert of the budget closest to its limit; «En qué se fue» with
+    dots and ink bars; Quién puso qué with each one's difference; personal spending → Movimientos. Presupuestos: the
+    ring with Miti (feliz · contento · atento), dot rows with the limit between − and +, "pasos de …". Medalla del
+    mes and «¡Todo en verde!» come with achievements.
   - [ ] Detalle + Saldar + Pagado: dashed arrow, Todo · La mitad · Otro, «¡Están a mano!» with the split bar.
   - [ ] Ajustes + Perfil + Premium + Borrar cuenta + Información legal (new page) + folding legal sections.
   - [ ] Onboarding: Bienvenida 1·2·3, Crear cuenta / Iniciar sesión switch, Miti notes, two-part progress, Invitar
