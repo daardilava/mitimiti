@@ -24,7 +24,7 @@ rest reached from them. Home is the hub; every screen is at most two taps away.
 | 6d | Revisar el recibo | `expense/receipt` (modal) | Escanear, after reading | Header chip "Leído del recibo". Receipt card: shop, category chip, Fecha, the lines, Total in large type. Pagó and División rows open sheets with the form's choices. "Con este gasto, Ana te deberá …" from splits.ts on the live balance. Lines that don't add up → a neutral note, the total counts. Another currency or no total → a note and "Escribir el monto" instead. Editar (form, prefilled) · Agregar gasto (primary) → back to Inicio with the toast "Gasto agregado · Deshacer · Editar" |
 | 6 | New / edit expense — "Nuevo gasto" / "Editar gasto" | `expense/new`, `expense/[id]/edit` (modal) | + button; Dictar, Escanear › Editar / Escribir (prefilled through `src/lib/draftStore.ts`); Gasto rápido › Formulario / Revisar (prefilled); Editar gasto | Agregar gasto / Guardar cambios (footer previews the new balance) |
 | 7 | Expense detail — "Detalle del gasto" | `expense/[id]` | Any expense row | Editar gasto, Eliminar gasto (confirmation) |
-| 8 | Activity (Movimientos) | `(tabs)/activity` | Tab, "Ver todos", Inicio › Historial | Día / Semana / Mes / Rango (segmented); Rango opens the calendar in range mode: tap the first and the last day (an earlier second tap becomes the start), the days between sit on a band, a line says what is picked and how many days, Ver movimientos applies it; the arrows move a range by its own length and stop at today. Chart, search, filters, calendar, open expense, tap a payment → "¿Deshacer este pago?", + |
+| 8 | Activity (Movimientos) | `(tabs)/activity` | Tab, "Ver todos", Inicio › Historial | Día / Semana / Mes / Rango (segmented); Rango opens the calendar in range mode: tap the first and the last day (an earlier second tap becomes the start), the days between sit on a band, a line says what is picked and how many days, Ver movimientos applies it; the arrows move a range by its own length and stop at today. v3 (V3-Movimientos): search behind the header's magnifier (ring, "Prueba:" suggestions, closing clears it); a 46 px strip of shared spending per day, coral over teal (tap a bar → that day; one image for screen readers, the list is the table); filters; day headings with the day's expense total; rows led by the payer; Ver todo when filters hid everything; calendar, open expense, tap a payment → "¿Deshacer este pago?", + |
 | 9 | Settle up (Saldar cuentas) | `settle/index` | Home balance card | Todo / La mitad / custom (never more than owed), ¿Cómo se pagó? → Registrar pago |
 | 10 | Payment recorded (Pago registrado) | `settle/done` | Settle up | Volver al inicio · Ver movimientos · Deshacer este pago (link → "¿Deshacer este pago?" sheet, then Inicio) |
 | 11 | Summary (Resumen) | `(tabs)/summary` | Tab | Month switcher, Ver presupuestos |
@@ -156,7 +156,7 @@ lighter hues on deep tiles (`categoryColors.dark`).
   - `BottomSheet` ([Sheet.tsx](../src/ui/Sheet.tsx)): scrim at 45 %, top radius 26, grabber, 19 px title, round ×
     (off for confirmations with their own Cancelar), rises in. Used by the date picker, the delete confirmation and
     Escanear's choices (`Sheet` in Capture.tsx wraps it).
-  - `Chip` (pill, 44 h), `Segmented` (pill track on `surface2`, ink selected), `Callout` (info is the teal tint,
+  - `Chip` (pill, 44 h), `Segmented` (pill track on `surface3`, the picked one a raised `surface` knob with bold ink text), `Callout` (info is the teal tint,
     radius 18), `Stepper` buttons on `surface2` ([Form.tsx](../src/ui/Form.tsx)).
   - `Avatar`: an initial is a teal disc with a white letter for you, a coral disc with an ink letter for your
     partner; characters keep the soft tint.
@@ -175,6 +175,11 @@ lighter hues on deep tiles (`categoryColors.dark`).
   - `ExpenseRow` / `PaymentRow`: the category on a neutral 40 px circle (D9); under the title the v3 line ("Pagaste
     tú · te deben …", "Pagó Ana · le debes …", "Solo tuyo"; `expenseLine` in `src/lib/balance.ts`) in the payer's
     text colour, muted on the hero card; the date under the amount. `onHero` for Últimos movimientos.
+    `lead="person"` (Movimientos): the payer's 36 px circle, the line starts with the category and may wrap to two
+    lines, only the amount on the right (the day heading has the date), 62 px rows; payments get an ink circle with
+    ⇄ and "Pago · Transferencia".
+  - `SpendStrip` ([SpendChart.tsx](../src/ui/SpendChart.tsx)): Movimientos' 46 px bars, coral over teal, empty days a
+    3 px line; each bar is a press target and they tile the strip.
   - Escanear / Dictar / Exportar on Inicio are 48 px pills ([QuickActions.tsx](../src/ui/QuickActions.tsx)); on Free
     each has the crown coin in a corner and says Premium to screen readers; with Premium the crown goes away.
   - `MitiWaiting` ([Miti.tsx](../src/ui/Miti.tsx)): Miti a medias, your half and a dashed outline for your partner's,

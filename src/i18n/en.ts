@@ -393,6 +393,11 @@ export const en: Messages = {
     showRange: 'Show activity',
     emptyRange: 'Nothing on these dates',
     inRange: (label) => `${label}, in the range`,
+    closeSearch: 'Close search',
+    tryLabel: 'Try:',
+    seeAll: 'See all',
+    noPayments: 'No payments in these dates',
+    dayA11y: (day, total) => `${day}, ${total} in expenses`,
   },
 
   summaryScreen: {
@@ -824,16 +829,12 @@ Valid until ${until}.` : ''),
     paidBy: (name, date) => `Paid by ${name} · ${date}`,
     expenseA11y: (title, amount, payer, date, effect) => `${title}, ${amount}, paid by ${payer}, ${date}. ${effect}`,
     payment: 'Payment',
+    paymentLine: (method) => `Payment · ${method}`,
     paymentA11y: (title, amount, detail) => `${title}, ${amount}, ${detail}. Payment`,
   },
 
   chart: {
-    title: 'Shared expenses',
-    paidBy: (name) => `Paid by ${name}`,
     a11y: (me, mine, partner, theirs) => `Shared expenses per day. ${me} paid ${mine} and ${partner} ${theirs}. Each day’s detail is in the list.`,
-    tapHint: 'Tap or slide across the chart to see each day.',
-    tapAgain: 'Tap that day again to go back to the total.',
-    noneThisDay: 'No shared expenses on this day.',
   },
 
   undoPayment: {

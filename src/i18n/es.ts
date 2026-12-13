@@ -428,6 +428,13 @@ export const es = {
     emptyRange: 'Sin movimientos en estas fechas',
     /** Calendar cell inside the picked range: "Lunes 12 de octubre, en el rango" */
     inRange: (label: string) => `${label}, en el rango`,
+    closeSearch: 'Cerrar búsqueda',
+    /** Before the search suggestions: "Prueba: Súper · Comida fuera" */
+    tryLabel: 'Prueba:',
+    seeAll: 'Ver todo',
+    noPayments: 'No hubo pagos en estas fechas',
+    /** Day heading read aloud: "Hoy, $185.000 en gastos" */
+    dayA11y: (day: string, total: string) => `${day}, ${total} en gastos`,
   },
 
   summaryScreen: {
@@ -870,17 +877,14 @@ Vale hasta el ${until}.` : ''),
     paidBy: (name: string, date: string) => `Pagó ${name} · ${date}`,
     expenseA11y: (title: string, amount: string, payer: string, date: string, effect: string) => `${title}, ${amount}, pagó ${payer}, ${date}. ${effect}`,
     payment: 'Pago',
+    /** Movimientos: "Pago · Transferencia" */
+    paymentLine: (method: string) => `Pago · ${method}`,
     paymentA11y: (title: string, amount: string, detail: string) => `${title}, ${amount}, ${detail}. Pago`,
   },
 
   chart: {
-    title: 'Gastos compartidos',
-    paidBy: (name: string) => `Pagó ${name}`,
     a11y: (me: string, mine: string, partner: string, theirs: string) =>
       `Gastos compartidos por día. ${me} pagó ${mine} y ${partner} ${theirs}. El detalle de cada día está en la lista.`,
-    tapHint: 'Toca o desliza sobre el gráfico para ver cada día.',
-    tapAgain: 'Toca de nuevo ese día para volver al total.',
-    noneThisDay: 'Sin gastos compartidos este día.',
   },
 
   undoPayment: {
