@@ -1,4 +1,4 @@
-// "Filas de movimientos" from the UI kit: total on the right, and under it how the balance changes for me.
+// "Filas de movimientos": the title and, under it, who paid and what it means for me; the amount and the date on the right.
 // Used by Home (Recientes, on the hero card: `onHero`) and Movimientos. v3 (D9): the category sits on a neutral
 // circle; category colours are kept for Resumen's charts.
 import { Link } from 'expo-router';
@@ -7,16 +7,14 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Settlement } from '@/api/balance';
 import type { Couple, Expense } from '@/api/expenses';
 import { paymentTitle } from '@/lib/activity';
-import { expenseEffectLabel, type Tone } from '@/lib/balance';
+import { expenseEffectLabel, expenseLine } from '@/lib/balance';
 import { formatMoney } from '@/lib/money';
 import { Icon, type IconName } from './Icon';
 import { UndoPaymentSheet } from './UndoPayment';
-import { font, space, type Palette } from './tokens';
+import { font, space } from './tokens';
 import { useI18n } from '@/i18n';
 import { makeStyles, useTheme } from './theme';
 
-const toneColor = (c: Palette): Record<Tone, string> => ({ positive: c.positiveText, negative: c.negative, neutral: c.textSecondary });
-const toneOnHero = (c: Palette): Record<Tone, string> => ({ positive: c.positiveOnInk, negative: c.negativeOnInk, neutral: c.onInkMuted });
 
 export function ExpenseRow({ expense: e, couple, onHero }: { expense: Expense; couple: Couple; onHero?: boolean }) {
   const { color, type, categories } = useTheme();
@@ -24,10 +22,15 @@ export function ExpenseRow({ expense: e, couple, onHero }: { expense: Expense; c
   const text = onHero ? color.onHero : color.ink;
   const meta = onHero ? color.onInkMuted : color.textSecondary;
   const cat = categories[e.category];
-  const payer = e.paidBy === couple.me.id ? couple.me.name : couple.partner.name;
+  const mine = e.paidBy === couple.me.id;
+  const payer = mine ? couple.me.name : couple.partner.name;
   const { m, d } = useI18n();
   const effect = expenseEffectLabel(e, couple.me.id, couple.currency, m);
   const amount = formatMoney(e.amountMinor, couple.currency);
+  // v3: "Pagaste tú · te deben $142.500" under the title; on surfaces in the payer's text colour (teal is you, coral
+  // your partner), muted on the hero card. The words always say it.
+  const line = expenseLine(e, couple.me.id, couple.partner.name, couple.currency, m);
+  const lineColor = onHero || e.splitMode === 'personal' ? meta : mine ? color.meText : color.partnerText;
 
   return (
     <Link href={{ pathname: '/expense/[id]', params: { id: e.id } }} asChild>
@@ -39,17 +42,17 @@ export function ExpenseRow({ expense: e, couple, onHero }: { expense: Expense; c
         <View style={StyleSheet.flatten([styles.tile, { backgroundColor: onHero ? color.heroRaised : color.surface2 }])}>
           <Icon name={cat.icon as IconName} size={18} color={text} />
         </View>
-        <View style={{ flex: 1, gap: 2 }}>
+        <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
           <Text style={[type.row, styles.title, { color: text }]} numberOfLines={1}>
             {e.description || cat.name}
           </Text>
-          <Text style={[type.meta, { color: meta, fontFamily: font.body }]} numberOfLines={1}>
-            {m.rows.paidBy(payer, d.shortDate(e.spentOn))}
+          <Text style={[type.meta, { color: lineColor, fontFamily: font.body }]} numberOfLines={1}>
+            {line}
           </Text>
         </View>
         <View style={{ alignItems: 'flex-end', gap: 2 }}>
           <Text style={[type.row, styles.title, styles.figure, { color: text }]}>{amount}</Text>
-          <Text style={[type.effect, { color: (onHero ? toneOnHero : toneColor)(color)[effect.tone] }]}>{effect.text}</Text>
+          <Text style={[type.meta, { color: meta, fontFamily: font.body }]}>{d.shortDate(e.spentOn)}</Text>
         </View>
       </Pressable>
     </Link>

@@ -98,6 +98,19 @@ const pairs: Pair[] = [
   ['brandInk', 'partner', GRAPHIC, '"Saldar cuentas" pill on the coral balance card'],
   ['positiveOnInk', 'hero', TEXT, '"Te deben" under an amount on the Recientes card'],
   ['negativeOnInk', 'hero', TEXT, '"Debes" under an amount on the Recientes card'],
+  ['onInkMuted', 'hero', TEXT, 'v3 row line and date on the Últimos movimientos card'],
+  ['meText', 'surface', TEXT, 'v3 row line when you paid ("Pagaste tú · te deben …")'],
+  ['partnerText', 'surface', TEXT, 'v3 row line when your partner paid; "pendiente" in Primeros pasos'],
+  ['textStrong2', 'surface', TEXT, '"D 67 %" over the bar on Gastado juntos'],
+  ['onPrimary', 'ink', TEXT, '"Ver el pago" on the Están a mano card'],
+  ['onPrimary', 'ink', GRAPHIC, 'arrow in the round button of the stacked cards'],
+  ['negative', 'surface3', TEXT, 'over budget on the tucked budget card'],
+  ['positive', 'surface2', GRAPHIC, 'budget bar on its track in the tucked card'],
+  ['warning', 'surface2', GRAPHIC, 'budget bar from 80 % in the tucked card'],
+  ['negative', 'surface2', GRAPHIC, 'over-budget bar in the tucked card'],
+  ['onMeAvatar', 'meAvatar', GRAPHIC, 'check in a done step (Primeros pasos)'],
+  ['iconOff', 'surface', GRAPHIC, 'dashed circle of an open step (Primeros pasos)'],
+  ['textTertiary', 'surface', TEXT, 'a done step, struck through'],
 ];
 
 for (const scheme of ['light', 'dark'] as Scheme[]) {

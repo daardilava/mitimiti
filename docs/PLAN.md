@@ -626,6 +626,23 @@ coral) wait for one store release.
     separate «Información legal» hub (Ajustes links both texts), the copy.
 - [x] Store release prep (1.0.2): `expo-haptics` (success on save and on settle), icons re-rendered with the new
   coral, splash, SDK 58 packages updated, `version` 1.0.2. Then build and submit with `npm run ship:release`.
+- [ ] **Parity** (decided 2026-12-13): every existing screen matches its V3 prototype, layout and light behaviour
+  included (no backend changes), one flow per PR, each shipped over the air. Then the new features below. MXN stays
+  out for now (COP · EUR · USD).
+  - [x] Inicio: stack with the compact Gastado juntos (D % / M % bar → Resumen) and the month's budget tucked third
+    (the goal's place until Metas); «Están a mano» with the last payment and Ver el pago; Escanear · Dictar · Exportar
+    pills (crown only on Free; the shortcut row and its legend are gone); Últimos movimientos with the v3 row line;
+    the waiting state (greeting, Miti a medias, Primeros pasos, Recientes). Left for features: streak chip, bell, goal.
+  - [ ] Movimientos: search behind a header button, chart card, Todo · Pagó … · Pagos filters, day totals, rows
+    with the payer's avatar.
+  - [ ] Nuevo gasto + Escanear / Recibo / Dictar + Elegir categoría: Escribir · Escanear · Dictar switch, number
+    pad, one-row categories, payer circles, split dropdown, Hoy · Ayer · Anteayer.
+  - [ ] Resumen + Presupuestos: Semana / Mes chart with day stepper, budget alert card, «En qué se fue»; gauge with
+    Miti and − / + per category.
+  - [ ] Detalle + Saldar + Pagado: dashed arrow, Todo · La mitad · Otro, «¡Están a mano!» with the split bar.
+  - [ ] Ajustes + Perfil + Premium + Borrar cuenta + Información legal (new page) + folding legal sections.
+  - [ ] Onboarding: Bienvenida 1·2·3, Crear cuenta / Iniciar sesión switch, Miti notes, two-part progress, Invitar
+    with WhatsApp first, Unirse with six boxes.
 - [ ] New features, each with migration + RLS + SQL tests: Gastos fijos, reactions and notes, Avisos, couple streak
   with shields and achievements, Metas (then the tab bar per D8), custom categories.
 

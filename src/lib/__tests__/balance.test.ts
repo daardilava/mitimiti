@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { balanceBasis, balanceHeadline, expenseEffectLabel, monthSpend, sharedCount } from '../balance';
+import { balanceBasis, balanceHeadline, expenseEffectLabel, expenseLine, lastPaymentLine, monthSpend, sharedCount } from '../balance';
 import { monthName, monthOf, monthTitle } from '../dates';
 import { ME, PARTNER, sampleExpenses, sampleSettlements } from '../sample';
 import { netBalance } from '../splits';
@@ -50,5 +50,29 @@ describe('month labels', () => {
     expect(monthTitle(d)).toBe('Octubre 2026');
     expect(monthName(d)).toBe('octubre');
     expect(monthOf('2026-10-13')).toBe('2026-10');
+  });
+});
+
+describe('v3 row line', () => {
+  const shared = { amountMinor: 285_000, splitMode: 'half' as const, splitPct: null };
+  it('says who paid and what it means for me', () => {
+    expect(expenseLine({ ...shared, paidBy: ME }, ME, 'Ana', 'COP')).toBe('Pagaste tú · te deben $142.500');
+    expect(expenseLine({ ...shared, paidBy: PARTNER }, ME, 'Ana', 'COP')).toBe('Pagó Ana · le debes $142.500');
+  });
+
+  it('a personal expense is only someone\'s, with no balance effect', () => {
+    expect(expenseLine({ ...shared, splitMode: 'personal', paidBy: ME }, ME, 'Ana', 'COP')).toBe('Solo tuyo');
+    expect(expenseLine({ ...shared, splitMode: 'personal', paidBy: PARTNER }, ME, 'Ana', 'COP')).toBe('Solo de Ana');
+  });
+
+  it('every sample expense gets a line, in euros too', () => {
+    for (const e of sampleExpenses) expect(expenseLine(e, ME, 'Ana', 'EUR')).toMatch(/^(Pagaste tú|Pagó Ana|Solo)/);
+  });
+});
+
+describe('Están a mano: the last payment', () => {
+  it('is said from my side', () => {
+    expect(lastPaymentLine({ fromUser: PARTNER, toUser: ME, amountMinor: 4_404 }, ME, 'Melanie', 'EUR', 'hoy')).toBe('Melanie te pagó 44,04 € hoy.');
+    expect(lastPaymentLine({ fromUser: ME, toUser: PARTNER, amountMinor: 50_000 }, ME, 'Ana', 'COP', 'el 3 oct')).toBe('Le pagaste $50.000 a Ana el 3 oct.');
   });
 });
