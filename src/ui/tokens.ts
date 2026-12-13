@@ -4,8 +4,11 @@
 // large text and graphics).
 
 const light = {
-  /** Text and the primary action (buttons, selected chips). Near-black since v3 (was Tinta navy #1A2238). */
+  /** Main text and selected chips. Primary actions use the separate forest-green `action` token in v4. */
   ink: '#121212',
+  /** V4 primary action: deep botanical green, distinct from both people's teal/coral identity colours. */
+  action: '#254B3D',
+  onAction: '#FFFFFF',
   /** Text and icons on `ink` fills. */
   onPrimary: '#FFFFFF',
   /** Warm cream behind every screen. */
@@ -109,6 +112,8 @@ export type Palette = Record<keyof typeof light, string>;
 
 const dark: Palette = {
   ink: '#F2F2EE',
+  action: '#C4D8CB',
+  onAction: '#17251E',
   onPrimary: '#121212',
   background: '#101113',
   surface: '#1C1D21',
