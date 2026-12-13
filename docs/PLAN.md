@@ -651,7 +651,11 @@ coral) wait for one store release.
     dots and ink bars; Quién puso qué with each one's difference; personal spending → Movimientos. Presupuestos: the
     ring with Miti (feliz · contento · atento), dot rows with the limit between − and +, "pasos de …". Medalla del
     mes and «¡Todo en verde!» come with achievements.
-  - [ ] Detalle + Saldar + Pagado: dashed arrow, Todo · La mitad · Otro, «¡Están a mano!» with the split bar.
+  - [x] Detalle + Saldar + Pagado: Detalle's delete sheet with Miti beside the question; Saldar with the dashed
+    arrow, «Ana le paga a Diego» over the amount (typed straight into it), "Pendiente en total", and Todo · La mitad
+    · Otro (Otro puts the caret in the amount); Pagado says «¡Están a mano!» and «Nadie le debe a nadie» with the
+    half-teal, half-coral bar when they end even; «Deshacer pago» is ink, as in V3-Pagado. «Entre ustedes» and «Ver
+    el recibo escaneado» on Detalle come with reactions and notes; the shield on Saldar and Pagado with the streak.
   - [ ] Ajustes + Perfil + Premium + Borrar cuenta + Información legal (new page) + folding legal sections.
   - [ ] Onboarding: Bienvenida 1·2·3, Crear cuenta / Iniciar sesión switch, Miti notes, two-part progress, Invitar
     with WhatsApp first, Unirse with six boxes.

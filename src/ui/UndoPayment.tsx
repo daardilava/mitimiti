@@ -52,7 +52,7 @@ export function UndoPaymentSheet({
           {m.undoPayment.failed}
         </Text>
       )}
-      <NavButton label={m.undoPayment.confirm} kind="danger" onPress={undo} loading={remove.isPending} />
+      <NavButton label={m.undoPayment.confirm} onPress={undo} loading={remove.isPending} />
       <NavButton label={m.undoPayment.cancel} kind="secondary" onPress={close} disabled={remove.isPending} />
     </Sheet>
   );
