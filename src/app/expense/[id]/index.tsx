@@ -151,13 +151,19 @@ export default function ExpenseDetail() {
         </PressScale>
       </View>
 
-      <BottomSheet visible={confirming} title={m.expense.confirmTitle} closeButton={false} onClose={() => setConfirming(false)}>
+      {/* V3-Detalle: Miti beside the question and what deleting does, then Eliminar (red) and Cancelar. */}
+      <BottomSheet visible={confirming} label={m.expense.confirmTitle} closeButton={false} onClose={() => setConfirming(false)}>
         <View style={styles.confirm}>
           {/* Miti atento: careful confirmations (DESIGN_V3.md §7). */}
-          <Miti size={52} face="atento" animated />
-          <Text style={[type.body, { flex: 1, fontSize: 14, lineHeight: 20, color: color.textSecondary }]}>
-            {m.expense.confirmBody(expense.description, amountText)}
-          </Text>
+          <Miti size={56} face="atento" animated />
+          <View style={{ flex: 1, gap: 4 }}>
+            <Text style={[type.heading, { fontSize: 19 }]} accessibilityRole="header">
+              {m.expense.confirmTitle}
+            </Text>
+            <Text style={[type.body, { fontSize: 14, lineHeight: 20, color: color.textSecondary }]}>
+              {m.expense.confirmBody(expense.description, amountText)}
+            </Text>
+          </View>
         </View>
         {remove.error && (
           <Text style={[type.label, { color: color.negative }]} accessibilityRole="alert">

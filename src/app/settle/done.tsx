@@ -9,6 +9,7 @@ import { paidSentence, type SettleMethod } from '@/lib/settle';
 import { TextLink } from '@/ui/Auth';
 import { Confetti } from '@/ui/Confetti';
 import { Miti } from '@/ui/Miti';
+import { ProgressBar } from '@/ui/ProgressBar';
 import { NavButton, Screen } from '@/ui/Screen';
 import { UndoPaymentSheet } from '@/ui/UndoPayment';
 import { font, radius, space } from '@/ui/tokens';
@@ -49,7 +50,7 @@ export default function SettleDone() {
         {/* v3: Miti instead of a green check; feliz once they are even (settled is said with Miti feliz). */}
         <Miti size={96} face={net === 0 ? 'feliz' : 'contento'} animated />
         <Text style={[type.screenTitle, { textAlign: 'center' }]} accessibilityRole="header">
-          {m.settleScreen.doneTitle}
+          {net === 0 ? m.settleScreen.evenTitle : m.settleScreen.doneTitle}
         </Text>
         {couple && (
           <Text style={[type.body, { color: color.textSecondary, textAlign: 'center', fontSize: 16, lineHeight: 23 }]}>
@@ -63,9 +64,18 @@ export default function SettleDone() {
         {net === undefined || !couple ? (
           <Text style={[type.heading, { color: color.textSecondary }]}>{m.settleScreen.calculating}</Text>
         ) : (
-          <Text style={[type.heading, styles.tabular, { fontSize: 20 }]}>
-            {net === 0 ? m.balance.even : `${balanceHeadline(net, couple.partner.name, m)} ${formatMoney(net, currency)}`}
-          </Text>
+          <>
+            <View style={styles.balanceRow}>
+              <Text style={[type.heading, { fontSize: 20, flex: 1 }]}>{net === 0 ? m.settleScreen.nobodyOwes : balanceHeadline(net, couple.partner.name, m)}</Text>
+              <Text style={[type.heading, styles.tabular, { fontSize: 20 }]}>{formatMoney(net, currency)}</Text>
+            </View>
+            {/* Even: half teal, half coral (V3-Pagado). The words above say it; the bar only echoes them. */}
+            {net === 0 && (
+              <View style={{ marginTop: space[2] }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+                <ProgressBar segments={[{ value: 0.5, color: color.me }, { value: 0.5, color: color.partner }]} />
+              </View>
+            )}
+          </>
         )}
       </View>
 
@@ -90,5 +100,6 @@ export default function SettleDone() {
 const useStyles = makeStyles(({ color }) => StyleSheet.create({
   hero: { alignItems: 'center', gap: space[3], marginTop: space[8] },
   card: { gap: 2, backgroundColor: color.surface, borderRadius: radius.card, padding: space[4], marginTop: space[2] },
+  balanceRow: { flexDirection: 'row', alignItems: 'baseline', gap: space[3] },
   tabular: { fontVariant: ['tabular-nums'] },
 }));
