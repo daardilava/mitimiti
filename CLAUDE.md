@@ -13,7 +13,9 @@ Phase 3 polish) are still open, and Phases 4–5 come before anyone is charged. 
 work from a later phase unless asked.
 **Design v3** (on request, branch `design/v3`): the redesign is moving in, one step at a time
 ([docs/design-v3/](docs/design-v3/), decisions in [docs/DESIGN.md](docs/DESIGN.md), steps in PLAN.md › Design v3).
-Restyles change the look only, never behaviour.
+Since 2026-12-13 the screens move to v3 parity (PLAN.md › Design v3 › Parity): layout and light behaviour may change to
+match the prototype (no backend changes; money, balance and split logic untouched); new features come after, one at a
+time.
 Phase scope, status and acceptance checks: [docs/PLAN.md](docs/PLAN.md). When a task finishes a check
 there, tick it (`- [x]`) in the same change.
 

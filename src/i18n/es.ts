@@ -341,7 +341,7 @@ export const es = {
     /** "Gastado juntos en octubre" */
     spentTogether: (month: string) => `Gastado juntos en ${month}`,
     noSharedThisMonth: 'Aún no hay gastos compartidos este mes.',
-    recent: 'Recientes',
+    recent: 'Últimos movimientos',
     seeAll: 'Ver todos',
     noExpenses: 'Aún no hay gastos. Toca + para agregar el primero.',
     /** Inicio's card while the partner hasn't joined: their name, the live code and until when it works. */
@@ -353,16 +353,40 @@ export const es = {
       send: 'Enviar el código',
       renew: 'Crear un código nuevo',
     },
+    /** v3: "Gastado juntos · diciembre", the payers' shares beside it; opens Resumen. */
+    spentShort: (month: string) => `Gastado juntos · ${month}`,
+    /** "D 67 %" over the small bar: an initial and a share. */
+    share: (initial: string, pct: number) => `${initial} ${pct} %`,
+    spentA11y: (month: string, total: string, me: string, mePct: number, partner: string, partnerPct: number) =>
+      `Gastado juntos en ${month}: ${total}. ${me} pagó el ${mePct} por ciento y ${partner} el ${partnerPct}. Abre Resumen`,
+    /** «Están a mano» card (V3-AMano): the last payment, said from your side. */
+    even: {
+      partnerPaidYou: (name: string, amount: string, when: string) => `${name} te pagó ${amount} ${when}.`,
+      youPaidPartner: (name: string, amount: string, when: string) => `Le pagaste ${amount} a ${name} ${when}.`,
+      nobodyOwes: 'Nadie le debe nada a nadie.',
+      seePayment: 'Ver el pago',
+      today: 'hoy',
+      yesterday: 'ayer',
+      on: (date: string) => `el ${date}`,
+    },
+    /** Inicio while the partner hasn't joined (V3-Esperando). */
+    waiting: {
+      hello: (name: string) => `Hola, ${name}`,
+      title: 'Tu espacio en pareja',
+      steps: 'Primeros pasos',
+      stepsCount: (done: number, total: number) => `${done} de ${total}`,
+      stepsA11y: (done: number, total: number) => `Primeros pasos: ${done} de ${total}`,
+      account: 'Crear su cuenta',
+      firstExpense: 'Registrar tu primer gasto',
+      partnerJoins: (name: string) => `Que ${name} se una`,
+      pending: 'pendiente',
+      done: 'hecho',
+      recent: 'Recientes',
+    },
     budgetTitle: 'Presupuesto del mes',
     budgetA11y: (pct: number, ofAmount: string, status: string) => `Presupuesto del mes: ${pct} por ciento. ${ofAmount}. ${status}`,
     budgetSetUpA11y: 'Presupuestos: poner límites por categoría',
     budgetSetUp: 'Pongan un límite por categoría y vean cuánto les queda.',
-    shortcuts: {
-      budgets: { label: 'Presupuestos', a11y: 'Presupuestos' },
-      export: { label: 'Exportar', a11y: 'Exportar movimientos' },
-      history: { label: 'Historial', a11y: 'Historial: todos los movimientos' },
-      crownLegend: 'La corona marca lo que es de Premium.',
-    },
   },
 
   activityScreen: {
@@ -699,13 +723,15 @@ Vale hasta el ${until}.` : ''),
   /** Escanear and Dictar (docs/PLAN.md › Scan + Dictate): the Home section, the two screens and the receipt review. */
   capture: {
     home: {
-      title: 'Agregar un gasto',
       scan: 'Escanear',
       scanDetail: 'Foto del recibo, lo lee la IA',
       scanA11y: 'Escanear un recibo. Premium',
       dictate: 'Dictar',
       dictateDetail: 'Dilo en voz alta',
       dictateA11y: 'Dictar un gasto. Premium',
+      exportLabel: 'Exportar',
+      exportDetail: 'CSV o PDF de sus movimientos',
+      exportA11y: 'Exportar movimientos. Premium',
     },
     locked: {
       write: 'Escribir el gasto',
@@ -831,6 +857,15 @@ Vale hasta el ${until}.` : ''),
   },
 
   rows: {
+    /** v3 row line: who paid and what it means for you. */
+    line: {
+      youPaid: 'Pagaste tú',
+      partnerPaid: (name: string) => `Pagó ${name}`,
+      owedToYou: (amount: string) => `te deben ${amount}`,
+      youOwe: (amount: string) => `le debes ${amount}`,
+      mine: 'Solo tuyo',
+      theirs: (name: string) => `Solo de ${name}`,
+    },
     /** "Pagó Diego · 13 oct" */
     paidBy: (name: string, date: string) => `Pagó ${name} · ${date}`,
     expenseA11y: (title: string, amount: string, payer: string, date: string, effect: string) => `${title}, ${amount}, pagó ${payer}, ${date}. ${effect}`,

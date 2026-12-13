@@ -315,7 +315,7 @@ export const en: Messages = {
     settle: 'Settle up',
     spentTogether: (month) => `Spent together in ${month}`,
     noSharedThisMonth: 'No shared expenses this month yet.',
-    recent: 'Recent',
+    recent: 'Latest activity',
     seeAll: 'See all',
     noExpenses: 'No expenses yet. Tap + to add the first one.',
     invite: {
@@ -326,16 +326,36 @@ export const en: Messages = {
       send: 'Send the code',
       renew: 'Make a new code',
     },
+    spentShort: (month) => `Spent together · ${month}`,
+    share: (initial, pct) => `${initial} ${pct}%`,
+    spentA11y: (month, total, me, mePct, partner, partnerPct) =>
+      `Spent together in ${month}: ${total}. ${me} paid ${mePct} percent and ${partner} ${partnerPct}. Opens Summary`,
+    even: {
+      partnerPaidYou: (name, amount, when) => `${name} paid you ${amount} ${when}.`,
+      youPaidPartner: (name, amount, when) => `You paid ${name} ${amount} ${when}.`,
+      nobodyOwes: 'Nobody owes anybody anything.',
+      seePayment: 'See the payment',
+      today: 'today',
+      yesterday: 'yesterday',
+      on: (date) => `on ${date}`,
+    },
+    waiting: {
+      hello: (name) => `Hi, ${name}`,
+      title: 'Your shared space',
+      steps: 'First steps',
+      stepsCount: (done, total) => `${done} of ${total}`,
+      stepsA11y: (done, total) => `First steps: ${done} of ${total}`,
+      account: 'Create your account',
+      firstExpense: 'Add your first expense',
+      partnerJoins: (name) => `${name} joins`,
+      pending: 'pending',
+      done: 'done',
+      recent: 'Recent',
+    },
     budgetTitle: 'This month’s budget',
     budgetA11y: (pct, ofAmount, status) => `This month’s budget: ${pct} percent. ${ofAmount}. ${status}`,
     budgetSetUpA11y: 'Budgets: set limits per category',
     budgetSetUp: 'Set a limit per category and see how much you have left.',
-    shortcuts: {
-      budgets: { label: 'Budgets', a11y: 'Budgets' },
-      export: { label: 'Export', a11y: 'Export activity' },
-      history: { label: 'History', a11y: 'History: all your activity' },
-      crownLegend: 'The crown marks Premium features.',
-    },
   },
 
   activityScreen: {
@@ -665,13 +685,15 @@ Valid until ${until}.` : ''),
 
   capture: {
     home: {
-      title: 'Add an expense',
       scan: 'Scan',
       scanDetail: 'Photo of the receipt, read by AI',
       scanA11y: 'Scan a receipt. Premium',
       dictate: 'Dictate',
       dictateDetail: 'Say it out loud',
       dictateA11y: 'Dictate an expense. Premium',
+      exportLabel: 'Export',
+      exportDetail: 'CSV or PDF of your activity',
+      exportA11y: 'Export activity. Premium',
     },
     locked: {
       write: 'Type the expense',
@@ -791,6 +813,14 @@ Valid until ${until}.` : ''),
   },
 
   rows: {
+    line: {
+      youPaid: 'You paid',
+      partnerPaid: (name) => `${name} paid`,
+      owedToYou: (amount) => `you’re owed ${amount}`,
+      youOwe: (amount) => `you owe ${amount}`,
+      mine: 'Just yours',
+      theirs: (name) => `Just ${name}’s`,
+    },
     paidBy: (name, date) => `Paid by ${name} · ${date}`,
     expenseA11y: (title, amount, payer, date, effect) => `${title}, ${amount}, paid by ${payer}, ${date}. ${effect}`,
     payment: 'Payment',

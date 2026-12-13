@@ -63,3 +63,23 @@ const FACES: Record<MitiFace, string> = {
 export function mitiSvg(size: number, { ariaHidden = true, face = 'contento' }: { ariaHidden?: boolean; face?: MitiFace } = {}): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 200 200"${ariaHidden ? ' aria-hidden="true"' : ''} overflow="visible">${BODY}${FACES[face]}</svg>`;
 }
+
+/** The dashed outline of the half still to come, in Miti a medias. Artwork: the same in light and dark. */
+export const MITI_WAITING_DASH = '#9A9A92';
+
+/**
+ * Miti a medias (V3-Esperando, V3-Invitar, V3-Unirse, V3-Pareja): your teal half with one open eye, the partner's half
+ * a dashed outline with a closed eye, while the couple isn't complete. `pendingFill` tints that half (Unirse).
+ */
+export function mitiWaitingSvg(size: number, { pendingFill }: { pendingFill?: string } = {}): string {
+  return (
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 200 200" overflow="visible">` +
+    `<path d="M97 8A92 92 0 0 0 97 192C107 140 87 60 97 8Z" fill="${green}"/>` +
+    `<path d="M103 8C93 60 113 140 103 192A92 92 0 0 0 103 8Z" fill="${pendingFill ?? 'none'}" stroke="${MITI_WAITING_DASH}" stroke-width="4" stroke-dasharray="11 8"/>` +
+    '<path d="M36 66Q44 44 62 30" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/>' +
+    `<ellipse cx="72" cy="98" rx="10.5" ry="13.5" fill="${ink}"/><circle cx="75.5" cy="93" r="3.6" fill="#FFFFFF"/>` +
+    `<path d="M116 100Q128 108 140 100" fill="none" stroke="${ink}" stroke-width="6" stroke-linecap="round"/>` +
+    `<path d="M86 134Q100 140 114 134" fill="none" stroke="${ink}" stroke-width="6" stroke-linecap="round"/>` +
+    '</svg>'
+  );
+}

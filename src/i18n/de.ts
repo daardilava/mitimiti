@@ -318,7 +318,7 @@ export const de: Messages = {
     settle: 'Ausgleichen',
     spentTogether: (month) => `Gemeinsam ausgegeben im ${month}`,
     noSharedThisMonth: 'Diesen Monat noch keine gemeinsamen Ausgaben.',
-    recent: 'Zuletzt',
+    recent: 'Letzte Umsätze',
     seeAll: 'Alle ansehen',
     noExpenses: 'Noch keine Ausgaben. Tippe auf +, um die erste hinzuzufügen.',
     invite: {
@@ -329,16 +329,36 @@ export const de: Messages = {
       send: 'Code senden',
       renew: 'Neuen Code erstellen',
     },
+    spentShort: (month) => `Gemeinsam ausgegeben · ${month}`,
+    share: (initial, pct) => `${initial} ${pct} %`,
+    spentA11y: (month, total, me, mePct, partner, partnerPct) =>
+      `Gemeinsam ausgegeben im ${month}: ${total}. ${me} hat ${mePct} Prozent bezahlt und ${partner} ${partnerPct}. Öffnet Übersicht`,
+    even: {
+      partnerPaidYou: (name, amount, when) => `${name} hat dir ${amount} ${when} gezahlt.`,
+      youPaidPartner: (name, amount, when) => `Du hast ${name} ${amount} ${when} gezahlt.`,
+      nobodyOwes: 'Niemand schuldet jemandem etwas.',
+      seePayment: 'Zahlung ansehen',
+      today: 'heute',
+      yesterday: 'gestern',
+      on: (date) => `am ${date}`,
+    },
+    waiting: {
+      hello: (name) => `Hallo, ${name}`,
+      title: 'Euer gemeinsamer Bereich',
+      steps: 'Erste Schritte',
+      stepsCount: (done, total) => `${done} von ${total}`,
+      stepsA11y: (done, total) => `Erste Schritte: ${done} von ${total}`,
+      account: 'Konto erstellen',
+      firstExpense: 'Deine erste Ausgabe eintragen',
+      partnerJoins: (name) => `${name} tritt bei`,
+      pending: 'offen',
+      done: 'erledigt',
+      recent: 'Zuletzt',
+    },
     budgetTitle: 'Budget des Monats',
     budgetA11y: (pct, ofAmount, status) => `Budget des Monats: ${pct} Prozent. ${ofAmount}. ${status}`,
     budgetSetUpA11y: 'Budgets: Limits pro Kategorie festlegen',
     budgetSetUp: 'Legt ein Limit pro Kategorie fest und seht, wie viel euch bleibt.',
-    shortcuts: {
-      budgets: { label: 'Budgets', a11y: 'Budgets' },
-      export: { label: 'Export', a11y: 'Umsätze exportieren' },
-      history: { label: 'Verlauf', a11y: 'Verlauf: alle Umsätze' },
-      crownLegend: 'Die Krone markiert Premium-Funktionen.',
-    },
   },
 
   activityScreen: {
@@ -668,13 +688,15 @@ Gültig bis ${until}.` : ''),
 
   capture: {
     home: {
-      title: 'Ausgabe hinzufügen',
       scan: 'Scannen',
       scanDetail: 'Foto vom Beleg, die KI liest ihn',
       scanA11y: 'Einen Beleg scannen. Premium',
       dictate: 'Diktieren',
       dictateDetail: 'Sag es einfach laut',
       dictateA11y: 'Eine Ausgabe diktieren. Premium',
+      exportLabel: 'Exportieren',
+      exportDetail: 'CSV oder PDF eurer Umsätze',
+      exportA11y: 'Umsätze exportieren. Premium',
     },
     locked: {
       write: 'Ausgabe eintippen',
@@ -794,6 +816,14 @@ Gültig bis ${until}.` : ''),
   },
 
   rows: {
+    line: {
+      youPaid: 'Du hast bezahlt',
+      partnerPaid: (name) => `${name} hat bezahlt`,
+      owedToYou: (amount) => `du bekommst ${amount}`,
+      youOwe: (amount) => `du schuldest ${amount}`,
+      mine: 'Nur deins',
+      theirs: (name) => `Nur von ${name}`,
+    },
     paidBy: (name, date) => `Bezahlt von ${name} · ${date}`,
     expenseA11y: (title, amount, payer, date, effect) => `${title}, ${amount}, bezahlt von ${payer}, ${date}. ${effect}`,
     payment: 'Zahlung',

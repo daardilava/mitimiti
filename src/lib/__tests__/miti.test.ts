@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MITI_COLORS, MITI_FACES, mitiSvg, WORDMARK_ON_LIGHT, wordmarkHtml } from '../miti';
+import { MITI_COLORS, MITI_FACES, MITI_WAITING_DASH, mitiSvg, mitiWaitingSvg, WORDMARK_ON_LIGHT, wordmarkHtml } from '../miti';
 
 describe('mitiSvg', () => {
   it('draws Miti at the requested size, on the 200-unit artboard', () => {
@@ -39,5 +39,20 @@ describe('wordmarkHtml', () => {
   it('writes MitiMiti in Verde Miti then Coral texto, the colours that read on white', () => {
     expect(wordmarkHtml()).toBe(`<span style="color:${WORDMARK_ON_LIGHT.green}">Miti</span><span style="color:${WORDMARK_ON_LIGHT.coral}">Miti</span>`);
     expect(wordmarkHtml().replace(/<[^>]+>/g, '')).toBe('MitiMiti');
+  });
+});
+
+describe('mitiWaitingSvg', () => {
+  it('draws your teal half and only a dashed outline for the half still to come', () => {
+    const svg = mitiWaitingSvg(76);
+    expect(svg).toMatch(/^<svg [^>]*width="76" height="76" viewBox="0 0 200 200"/);
+    expect(svg).toContain(`fill="${MITI_COLORS.green}"`);
+    expect(svg).not.toContain(MITI_COLORS.coral);
+    expect(svg).toContain(`stroke="${MITI_WAITING_DASH}"`);
+    expect(svg).toContain('stroke-dasharray');
+  });
+
+  it('can tint the half still to come', () => {
+    expect(mitiWaitingSvg(76, { pendingFill: '#EFE4DA' })).toContain('fill="#EFE4DA" stroke');
   });
 });
